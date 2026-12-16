@@ -1,4 +1,3 @@
-
 // =============================================================================
 // Medical Concept Tunisia — Prisma schema (PostgreSQL)
 // Structure & relations only. All user-facing copy lives in locales/{fr,en}/*.json
@@ -16,17 +15,14 @@
 // Prisma 7+: connection URL is in prisma.config.ts, not in datasource.
 // =============================================================================
 
-
-
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
 }
-
 
 // ----------------------------------------------------------------------------
 // Enums
@@ -122,62 +118,62 @@ model AuditLog {
 // ----------------------------------------------------------------------------
 
 model Brand {
-  id                String  @id // slug: inbody, humantecar, mad-up...
+  id     String @id // slug: inbody, humantecar, mad-up...
   // Dual public path segments when FR/EN URLs differ; otherwise both = id
-  slugFr            String  @unique
-  slugEn            String  @unique
+  slugFr String @unique
+  slugEn String @unique
 
-  logoUrl           String  @default("")
-  coverImageUrl     String?
-  heroImageUrl      String  @default("")
-  heroLayout        String  @default("split-6") // split-6 | split-7
-  heroTitleLarge    Boolean @default(false)
-  heroImageFit      String  @default("contain") // contain | cover
-  heroImageAspectClass String @default("")
-  contactBrandParam String?
+  logoUrl              String  @default("")
+  coverImageUrl        String?
+  heroImageUrl         String  @default("")
+  heroLayout           String  @default("split-6") // split-6 | split-7
+  heroTitleLarge       Boolean @default(false)
+  heroImageFit         String  @default("contain") // contain | cover
+  heroImageAspectClass String  @default("")
+  contactBrandParam    String?
 
-  devicesLayout     String  @default("grid-2") // grid-2 | horizontal-list
-  externalSiteUrl   String?
-  brochurePdf       String  @default("")
+  devicesLayout   String  @default("grid-2") // grid-2 | horizontal-list
+  externalSiteUrl String?
+  brochurePdf     String  @default("")
 
   // Non-copy structured blobs (ids, layout keys, media refs). Copy in locale JSON.
-  clinicalBenefits  Json    @default("[]")
-  featureCards      Json    @default("[]")
-  audiences         Json    @default("[]")
-  gallery           Json    @default("[]")
-  techSheetsBanner  Json?
-  comparisonSection Json?
+  clinicalBenefits       Json  @default("[]")
+  featureCards           Json  @default("[]")
+  audiences              Json  @default("[]")
+  gallery                Json  @default("[]")
+  techSheetsBanner       Json?
+  comparisonSection      Json?
   catalogComparisonTable Json?
-  bottomCta         Json?
+  bottomCta              Json?
 
-  robotsIndex       Boolean @default(true)
-  active            Boolean @default(true)
-  order             Int     @default(0)
-  updatedAt         DateTime @updatedAt
+  robotsIndex Boolean  @default(true)
+  active      Boolean  @default(true)
+  order       Int      @default(0)
+  updatedAt   DateTime @updatedAt
 
-  products          Product[]
+  products Product[]
 
   @@index([active, order])
 }
 
 model Category {
-  id            String  @id
-  slug          String  @unique
+  id            String   @id
+  slug          String   @unique
   // subcategories: structural only { id, slug, order, active }[]
   // names/descriptions → locales
-  subcategories Json    @default("[]")
-  order         Int     @default(0)
-  active        Boolean @default(true)
+  subcategories Json     @default("[]")
+  order         Int      @default(0)
+  active        Boolean  @default(true)
   updatedAt     DateTime @updatedAt
 
-  products      Product[]
+  products Product[]
 
   @@index([active, order])
 }
 
 model Product {
-  id            String  @id // legacy: id == slug (e.g. inbody-770)
-  slug          String  @unique
+  id   String @id // legacy: id == slug (e.g. inbody-770)
+  slug String @unique
 
   brandId       String
   brand         Brand    @relation(fields: [brandId], references: [id], onDelete: Restrict)
@@ -186,32 +182,32 @@ model Product {
   subcategoryId String?
   professionIds String[] @default([])
 
-  image         String  @default("")
-  imageFit      String  @default("contain")
-  hasPhotoToggle Boolean @default(false)
-  contactQueryParam String @default("device") // device | care
-  gallery       String[] @default([])
+  image             String   @default("")
+  imageFit          String   @default("contain")
+  hasPhotoToggle    Boolean  @default(false)
+  contactQueryParam String   @default("device") // device | care
+  gallery           String[] @default([])
 
   // Specs / tables: store structure + value keys, or raw values if not translated.
   // Prefer locale JSON for any label the user sees.
-  specs         Json    @default("[]")
-  techTables    Json    @default("[]")
+  specs      Json @default("[]")
+  techTables Json @default("[]")
 
-  brochurePdfName String @default("")
-  brochurePdfSize String @default("")
+  brochurePdfName String  @default("")
+  brochurePdfSize String  @default("")
   brochureUrl     String?
   techSheetPdfUrl String?
   videoUrl        String?
 
   relatedProductIds String[] @default([])
 
-  showInCustomLayout Boolean @default(true)
-  showInCatalog      Boolean @default(true)
-  featured           Boolean @default(false)
+  showInCustomLayout Boolean       @default(true)
+  showInCatalog      Boolean       @default(true)
+  featured           Boolean       @default(false)
   status             PublishStatus @default(published)
   deletedAt          DateTime?
 
-  robotsIndex Boolean @default(true)
+  robotsIndex Boolean  @default(true)
   order       Int      @default(0)
   updatedAt   DateTime @updatedAt
 
@@ -222,26 +218,26 @@ model Product {
 }
 
 model Profession {
-  id       String @id
-  slugFr   String @unique
-  slugEn   String @unique
-  icon     String?
+  id     String  @id
+  slugFr String  @unique
+  slugEn String  @unique
+  icon   String?
 
-  heroVariant String @default("tint") // tint | plain
-  heroImageUrl String?
+  heroVariant   String  @default("tint") // tint | plain
+  heroImageUrl  String?
   coverImageUrl String?
-  heroCtaUrl String?
+  heroCtaUrl    String?
 
   expectationsBgClass        String?
   expectationsTopBorderClass String?
-  section4Variant String @default("testimonials") // testimonials | accompaniment
+  section4Variant            String  @default("testimonials") // testimonials | accompaniment
 
   // Structural / media / id lists only
-  expectations   Json @default("[]")
-  benefits       Json @default("[]")
-  solutionsItems Json @default("[]")
-  testimonials   Json @default("[]")
-  faqs           Json @default("[]")
+  expectations   Json  @default("[]")
+  benefits       Json  @default("[]")
+  solutionsItems Json  @default("[]")
+  testimonials   Json  @default("[]")
+  faqs           Json  @default("[]")
   testimonial    Json?
   bottomCta      Json?
   customConfig   Json?
@@ -249,9 +245,9 @@ model Profession {
   recommendedBrandIds  String[] @default([])
   recommendedDeviceIds String[] @default([])
 
-  robotsIndex Boolean @default(true)
-  active      Boolean @default(true)
-  order       Int     @default(0)
+  robotsIndex Boolean  @default(true)
+  active      Boolean  @default(true)
+  order       Int      @default(0)
   updatedAt   DateTime @updatedAt
 
   @@index([active, order])
@@ -283,7 +279,7 @@ model Article {
   status    PublishStatus @default(draft)
   deletedAt DateTime?
 
-  robotsIndex Boolean @default(true)
+  robotsIndex Boolean  @default(true)
   order       Int      @default(0)
   updatedAt   DateTime @updatedAt
 
@@ -310,27 +306,27 @@ model Event {
 }
 
 model Reference {
-  id              String  @id @default(cuid())
+  id              String   @id @default(cuid())
   // name/location can stay if treated as proper nouns; or move to locales
   name            String
-  location        String  @default("")
+  location        String   @default("")
   installedBrands String[] @default([])
   logoUrl         String?
   imageUrl        String?
-  year            String  @default("")
-  featured        Boolean @default(false)
-  active          Boolean @default(true)
-  order           Int     @default(0)
+  year            String   @default("")
+  featured        Boolean  @default(false)
+  active          Boolean  @default(true)
+  order           Int      @default(0)
   updatedAt       DateTime @updatedAt
 
   @@index([active, order])
 }
 
 model FaqItem {
-  id        String  @id @default(cuid())
-  scope     String  @default("general") // warranty | sav | general
-  order     Int     @default(0)
-  active    Boolean @default(true)
+  id        String   @id @default(cuid())
+  scope     String   @default("general") // warranty | sav | general
+  order     Int      @default(0)
+  active    Boolean  @default(true)
   updatedAt DateTime @updatedAt
 
   @@index([scope, active, order])
@@ -354,7 +350,7 @@ model Page {
   status    PublishStatus @default(published)
   deletedAt DateTime?
 
-  robotsIndex  Boolean @default(true)
+  robotsIndex  Boolean  @default(true)
   canonicalUrl String?
   order        Int      @default(0)
   updatedAt    DateTime @updatedAt
@@ -363,13 +359,13 @@ model Page {
 }
 
 model Slider {
-  id       String  @id @default(cuid())
-  key      String  @unique // home-hero, promo-showroom
-  location String  @default("")
-  active   Boolean @default(true)
+  id        String   @id @default(cuid())
+  key       String   @unique // home-hero, promo-showroom
+  location  String   @default("")
+  active    Boolean  @default(true)
   // slides: media + link structure; labels in locales keyed by slider.key + slide id
-  slides   Json    @default("[]")
-  order    Int     @default(0)
+  slides    Json     @default("[]")
+  order     Int      @default(0)
   updatedAt DateTime @updatedAt
 }
 
@@ -394,7 +390,7 @@ model MediaAsset {
   mediumUrl    String?
 
   // alt/title → locales (or keep short alt here if you prefer operational simplicity)
-  usedIn       Json     @default("[]")
+  usedIn Json @default("[]")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -404,24 +400,24 @@ model MediaAsset {
 }
 
 model Message {
-  id            String        @id @default(cuid())
-  referenceId   String        @unique
-  formCategory  FormCategory
-  status        MessageStatus @default(unread)
+  id           String        @id @default(cuid())
+  referenceId  String        @unique
+  formCategory FormCategory
+  status       MessageStatus @default(unread)
 
-  fullName     String
-  company      String?
-  phone        String?
-  email        String?
-  profession   String?
-  city         String?
-  device       String?
-  requestType  String?
-  serialNumber String?
-  urgency      String?
-  message      String        @default("")
+  fullName       String
+  company        String?
+  phone          String?
+  email          String?
+  profession     String?
+  city           String?
+  device         String?
+  requestType    String?
+  serialNumber   String?
+  urgency        String?
+  message        String  @default("")
   attachmentMeta Json?
-  smtpDelivered  Boolean     @default(false)
+  smtpDelivered  Boolean @default(false)
   adminNotes     String?
 
   createdAt DateTime @default(now())

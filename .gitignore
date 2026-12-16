@@ -50,3 +50,7 @@ next-env.d.ts
 .cursor/skills/
 .agents/skills/
 .devin/skills/
+
+# Generated files
+/src/generated
+/generated
