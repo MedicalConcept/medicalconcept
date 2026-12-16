@@ -6,9 +6,9 @@ services:
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_USER: medicalconcept
-      POSTGRES_PASSWORD: medicalconcept
-      POSTGRES_DB: medicalconcept
+      POSTGRES_USER: ${POSTGRES_USER:-medicalconcept}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-medicalconcept}
+      POSTGRES_DB: ${POSTGRES_DB:-medicalconcept}
     volumes:
       - postgres_data:/var/lib/postgresql/data
 

@@ -7,22 +7,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma skills sync || exit 0"
+    "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "@prisma/orm-family-sql": "^8.0.0-rc.28",
-    "@prisma/orm-framework": "^8.0.0-rc.28",
-    "@prisma/orm-postgres": "^8.0.0-rc.28",
-    "@prisma/orm-target-postgres": "^8.0.0-rc.28",
-    "@prisma/orm-toolchain": "^8.0.0-rc.28",
     "@types/pg": "^8.23.1",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
     "next": "16.5.1",
     "nodemailer": "^10.6.7",
     "pg": "^8.23.1",
-    "prisma": "^8.0.0-rc.43",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sanitize-html": "^2.18.2",
@@ -40,6 +35,7 @@
     "@types/sanitize-html": "^2.16.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
+    "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5"
