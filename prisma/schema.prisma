@@ -23,12 +23,6 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
-datasource db {
-  provider = "postgresql"
-  // no url here anymore
-}
-
-
 // ----------------------------------------------------------------------------
 // Enums
 // ----------------------------------------------------------------------------
