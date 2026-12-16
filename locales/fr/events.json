@@ -1,0 +1,17 @@
+{
+  "event-id": {
+    "badge": "…",
+    "title": "…",
+    "type": "…",
+    "date": "…",
+    "location": "…",
+    "duration": "…",
+    "instructorRole": "…",
+    "targetAudience": "…",
+    "price": "…",
+    "description": "…",
+    "objectives": ["…"],
+    "imageAlt": "…",
+    "ctaLabel": "…"
+  }
+}

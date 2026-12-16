@@ -1,0 +1,12 @@
+{
+  "diagnostics": {
+    "name": "Diagnostics",
+    "description": "…",
+    "subcategories": {
+      "body-composition": {
+        "name": "Composition corporelle",
+        "description": "…"
+      }
+    }
+  }
+}

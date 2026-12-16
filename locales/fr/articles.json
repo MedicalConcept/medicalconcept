@@ -1,0 +1,53 @@
+{
+    "1": {
+        "badge": "…",
+        "category": "…",
+        "categories": [
+            "…"
+        ],
+        "title": "…",
+        "subtitle": "…",
+        "meta": "…",
+        "publishedDateLabel": "…",
+        "imageAlt": "…",
+        "gallery": [
+            {
+                "alt": "…",
+                "caption": "…"
+            }
+        ],
+        "intro": "…",
+        "bodyHtml": "…",
+        "sections": [
+            {
+                "title": "…",
+                "content": "…",
+                "bullets": [
+                    "…"
+                ]
+            }
+        ],
+        "callout": {
+            "title": "…",
+            "description": "…",
+            "linkText": "…"
+        },
+        "ctaButtons": {
+            "primaryText": "…",
+            "secondaryText": "…"
+        },
+        "sidebarTitle": "…",
+        "tags": [
+            "…"
+        ],
+        "bottomBanner": {
+            "title": "…",
+            "description": "…",
+            "buttonText": "…",
+            "whatsappText": "…",
+            "whatsappMsg": "…"
+        },
+        "seoTitle": "…",
+        "seoDescription": "…"
+    }
+}

@@ -11,14 +11,23 @@
   },
   "dependencies": {
     "@prisma/client": "^7.10.1",
+    "@prisma/orm-family-sql": "^8.0.0-rc.28",
+    "@prisma/orm-framework": "^8.0.0-rc.28",
+    "@prisma/orm-postgres": "^8.0.0-rc.28",
+    "@prisma/orm-target-postgres": "^8.0.0-rc.28",
+    "@prisma/orm-toolchain": "^8.0.0-rc.28",
+    "@types/pg": "^8.23.1",
     "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
     "next": "16.5.1",
     "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
     "prisma": "^8.0.0-rc.43",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sanitize-html": "^2.18.2",
     "sharp": "^0.35.6",
+    "temporal-polyfill": "^1.0.9",
     "zod": "^4.6.7"
   },
   "devDependencies": {
