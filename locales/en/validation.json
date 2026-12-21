@@ -1,0 +1,13 @@
+{
+  "required": "This field is required.",
+  "invalid": "Invalid data.",
+  "rateLimited": "Too many requests. Please try again later.",
+  "requestType": "Invalid request type.",
+  "email": "Invalid email address.",
+  "phone": "Invalid phone number.",
+  "phoneRequired": "Phone number is required.",
+  "fullNameChars": "Name contains invalid characters.",
+  "consentRequired": "Consent is required.",
+  "minLength": "Minimum {min} characters required.",
+  "tooLong": "Text is too long (maximum {max} characters)."
+}

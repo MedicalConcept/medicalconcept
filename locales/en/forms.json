@@ -1,0 +1,10 @@
+{
+    "fullName": "Full name",
+    "phone": "Phone",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "success": "Your request has been sent.",
+    "error": "Something went wrong. Please try again."
+}

@@ -1,0 +1,13 @@
+{
+  "required": "Ce champ est requis.",
+  "invalid": "Données invalides.",
+  "rateLimited": "Trop de demandes. Veuillez réessayer plus tard.",
+  "requestType": "Type de demande invalide.",
+  "email": "Adresse e-mail invalide.",
+  "phone": "Numéro de téléphone invalide.",
+  "phoneRequired": "Le numéro de téléphone est requis.",
+  "fullNameChars": "Le nom contient des caractères invalides.",
+  "consentRequired": "Le consentement est requis.",
+  "minLength": "Minimum {min} caractères requis.",
+  "tooLong": "Texte trop long (maximum {max} caractères)."
+}

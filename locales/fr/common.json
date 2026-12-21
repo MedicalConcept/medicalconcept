@@ -1,32 +1,18 @@
 {
   "siteName": "Medical Concept",
-  "cta": {
-    "contact": "Nous contacter",
-    "demo": "Demander une démo",
-    "quote": "Demander un devis",
-    "brochure": "Télécharger la brochure",
-    "learnMore": "En savoir plus",
-    "viewAll": "Voir tout",
-    "back": "Retour"
-  },
-  "nav": {
-    "home": "Accueil",
-    "brands": "Marques",
-    "solutions": "Solutions",
-    "news": "Actualités",
-    "events": "Événements",
-    "references": "Références",
-    "contact": "Contact",
-    "sav": "SAV"
-  },
-  "status": {
-    "loading": "Chargement…",
-    "notFound": "Page introuvable",
-    "error": "Une erreur est survenue"
-  },
-  "footer": {
-    "rights": "Tous droits réservés",
-    "legal": "Mentions légales",
-    "privacy": "Confidentialité"
-  }
+  "readMore": "En savoir plus",
+  "requestDemo": "Demander une démo",
+  "requestQuote": "Demander un devis",
+  "contactUs": "Nous contacter",
+  "downloadBrochure": "Télécharger la brochure",
+  "viewAll": "Voir tout",
+  "back": "Retour",
+  "backToTop": "Retour en haut",
+  "language": "Langue",
+  "loading": "Chargement…",
+  "notFound": "Page introuvable",
+  "error": "Une erreur est survenue",
+  "rights": "Tous droits réservés",
+  "legal": "Mentions légales",
+  "privacy": "Confidentialité"
 }
