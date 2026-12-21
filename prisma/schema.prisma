@@ -1,6 +1,9 @@
 // =============================================================================
 // Medical Concept Tunisia — Prisma schema (PostgreSQL)
-// Structure & relations only. All user-facing copy lives in locales/{fr,en}/*.json
+// Bilingual entity content lives in the DB as *Fr / *En column pairs so each
+// record carries both the source word and its translation (SEO hreflang,
+// locale-aware queries). locales/{fr,en}/*.json is reserved for UI chrome only
+// (common, navigation, forms, validation) — never entity content.
 //
 // Conventions
 //  - Legacy ids preserved as String PKs (product id == slug, brand id == slug,
@@ -9,7 +12,6 @@
 //    display order is explicit. Integrity checked by Zod + seed.
 //  - Enums only where they drive logic/security. Presentation values stay Strings.
 //  - Optional dual slugs (slugFr / slugEn) only where public URLs differ by locale.
-//    Body copy, titles, descriptions, SEO text → locale JSON, not the DB.
 //
 // Prisma 7+: connection URL is in prisma.config.ts, not in datasource.
 // =============================================================================
@@ -144,6 +146,8 @@ model Brand {
 
   taglineFr              String   @default("")
   taglineEn              String   @default("")
+  // Overview filter bucket: diagnostic | reeducation | esthetique
+  category               String   @default("")
   shortDescFr            String   @default("")
   shortDescEn            String   @default("")
   fullDescFr             String   @default("")
@@ -647,9 +651,10 @@ model RedirectRule {
 // ----------------------------------------------------------------------------
 
 // keys: settings | homepage | header | footer | navigation | contact | seo
-// Store structure, feature flags, third-party ids, media refs.
-// Labels, menu titles, footer columns copy → locales.
-// Never store smtpPass here.
+// CMS-managed singleton documents seeded from legacy-data/*.json. Their Json
+// payloads keep the legacy shape, including bilingual *Fr/*En/*Ar copy fields —
+// these are content documents, not UI chrome (chrome lives in locales/).
+// Never store smtpPass here — mail secrets come from env vars only.
 model SiteConfig {
   key       String   @id
   data      Json
