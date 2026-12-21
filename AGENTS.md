@@ -36,3 +36,18 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+<!-- BEGIN:project-notes -->
+
+## Project notes
+
+### Deferred: dark mode
+
+Decided against dark mode for now (light-only B2B medical site, matching legacy). If ever requested, scope it as a `prefers-color-scheme`-only pass on header/footer chrome first — full `dark:` coverage across all page types is a large job. The create-next-app dark-mode block in `globals.css` was already removed.
+
+### Known pending items
+
+- `[slug]` route returns HTTP 200 for unknown slugs (soft-404 under Cache Components + Suspense). Planned fix: `export const instant = false` on that route.
+- Brand `brochurePdf` files are not in the repo (documents dir is empty even in legacy storage) — PDF catalog buttons will 404 until files are provided/uploaded.
+
+<!-- END:project-notes -->
