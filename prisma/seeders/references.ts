@@ -1,5 +1,6 @@
 import type { PrismaClient } from '../../generated/prisma/client';
 import { collectionItems, str, strOrNull, bool, num, strArr } from './helpers';
+import restored from '../content/references-restored.json';
 
 interface LegacyReference {
   id: string;
@@ -8,7 +9,16 @@ interface LegacyReference {
 }
 
 export async function seedReferences(prisma: PrismaClient) {
-  const items = collectionItems<LegacyReference>('references.json');
+  // English texts (the CMS export repeats the French) and practitioners' testimonials, from the old source code.
+  const overrides = restored as Record<string, Partial<LegacyReference>>;
+  const exported = collectionItems<LegacyReference>('references.json');
+  const known = new Set(exported.map((r) => r.id));
+  const items: LegacyReference[] = [
+    ...exported.map((r) => ({ ...r, ...overrides[r.id] })),
+    ...Object.entries(overrides)
+      .filter(([id]) => !known.has(id))
+      .map(([id, r]) => ({ ...r, id })),
+  ];
 
   for (const r of items) {
     const data = {

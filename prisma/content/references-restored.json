@@ -1,0 +1,127 @@
+{
+  "ref-1": {
+    "categoryEn": "Clinic & Hospital",
+    "quoteEn": "The precision of the InBody BWA 2.0 in intensive care and the robustness of Lojer equipment meet our strictest clinical standards.",
+    "representativeEn": "Prof. M. Ben Salem — Head of Department"
+  },
+  "ref-2": {
+    "categoryEn": "Elite Sports",
+    "quoteEn": "Combining Humantecar with Zamar cryotherapy helps our professional players recover twice as fast between Champions League fixtures.",
+    "representativeEn": "EST Pro Medical Staff"
+  },
+  "ref-3": {
+    "categoryEn": "Clinic",
+    "quoteEn": "An exemplary, reliable partner with responsive after-sales support and rigorous clinical training.",
+    "representativeEn": "Dr. S. Karray — Medical Direction"
+  },
+  "ref-4": {
+    "categoryEn": "Elite Sports",
+    "quoteEn": "Our national squads benefit from the world’s most advanced return-to-play and diagnostic protocols.",
+    "representativeEn": "Federal Medical Commission"
+  },
+  "ref-7": {
+    "categoryEn": "Elite Sports",
+    "quoteEn": "Medical Concept technologies support our daily preparation and rapid rehabilitation for our professional squads.",
+    "representativeEn": "Dr. M. Gharbi — Club Physician"
+  },
+  "ref-8": {
+    "categoryEn": "Nutrition & Wellness",
+    "quoteEn": "Omeoenergetica delivers visible tightening results from the very first session. Our premium clientele is delighted.",
+    "representativeEn": "Mrs. N. Chaouch — Director"
+  },
+  "ref-5": {
+    "categoryEn": "Clinic",
+    "quoteEn": "Post-operative care with Zamar thermo-cryotherapy has transformed patient comfort in our orthopedic department.",
+    "representativeEn": "Orthopedic Surgery Department"
+  },
+  "ref-6": {
+    "categoryEn": "Rehab Center",
+    "quoteEn": "The Manuthera 242 table and Tecar therapy propelled our clinic to the forefront of manual therapy nationwide.",
+    "representativeEn": "M. T. Trabelsi — Lead Physiotherapist"
+  },
+  "practitioner-1": {
+    "name": "Emna Ben Khalifa",
+    "categoryFr": "Nutritionniste",
+    "categoryEn": "Clinical Nutritionist",
+    "location": "",
+    "installedBrands": [
+      "InBody"
+    ],
+    "quoteFr": "InBody me permet d'obtenir une analyse précise de la composition corporelle et d'assurer un meilleur suivi de mes patients.",
+    "quoteEn": "InBody gives me an accurate analysis of body composition and helps me deliver far better follow-up for my patients.",
+    "representativeFr": "Nutrition & Diététique Clinique",
+    "representativeEn": "Clinical Nutrition & Dietetics",
+    "year": "",
+    "featured": false,
+    "active": true,
+    "order": 10
+  },
+  "practitioner-2": {
+    "name": "Dr. Mariem Trabelsi",
+    "categoryFr": "Médecin Angiologue",
+    "categoryEn": "Angiologist & Vascular Physician",
+    "location": "",
+    "installedBrands": [
+      "Humantecar"
+    ],
+    "quoteFr": "Human Tecar est un véritable allié dans la prise en charge du lymphœdème, en complément de mes protocoles thérapeutiques.",
+    "quoteEn": "Human Tecar is a true clinical ally in managing lymphedema alongside my therapeutic protocols.",
+    "representativeFr": "Cabinet de médecine vasculaire et lymphologie",
+    "representativeEn": "Vascular Medicine & Lymphology Practice",
+    "year": "",
+    "featured": false,
+    "active": true,
+    "order": 11
+  },
+  "practitioner-3": {
+    "name": "Amina Zammit",
+    "categoryFr": "Kinésithérapeute",
+    "categoryEn": "Physiotherapist",
+    "location": "",
+    "installedBrands": [
+      "Lojer"
+    ],
+    "quoteFr": "La table Lojer offre un confort optimal au patient et facilite considérablement le travail quotidien au cabinet.",
+    "quoteEn": "The Lojer table delivers outstanding comfort for patients and makes our daily manual work significantly easier.",
+    "representativeFr": "Cabinet de kinésithérapie",
+    "representativeEn": "Physiotherapy Clinic",
+    "year": "",
+    "featured": false,
+    "active": true,
+    "order": 12
+  },
+  "practitioner-4": {
+    "name": "Mariem Dghaies",
+    "categoryFr": "Nutritionniste",
+    "categoryEn": "Nutritionist",
+    "location": "",
+    "installedBrands": [
+      "Omeoenergetica"
+    ],
+    "quoteFr": "Omeoenergetica représente une approche complémentaire intéressante pour accompagner les personnes présentant un métabolisme ralenti et enrichir leur parcours de prise en charge.",
+    "quoteEn": "Omeoenergetica provides a valuable complementary approach for patients with a slowed metabolism and enriches their care journey.",
+    "representativeFr": "Prise en charge Métabolique & Bien-être",
+    "representativeEn": "Metabolic Care & Wellness",
+    "year": "",
+    "featured": false,
+    "active": true,
+    "order": 13
+  },
+  "practitioner-5": {
+    "name": "Salle de sport Alta Fit",
+    "categoryFr": "Club de Fitness & Studio Training",
+    "categoryEn": "Fitness Club & Training Studio",
+    "location": "",
+    "installedBrands": [
+      "ProIcon"
+    ],
+    "quoteFr": "ProIcon est un véritable atout pour le renforcement musculaire, en permettant de compléter et de diversifier les entraînements de nos adhérents.",
+    "quoteEn": "ProIcon is a major asset for muscle conditioning, allowing us to complement and diversify our members’ training routines.",
+    "representativeFr": "Équipé en technologie PRO-icon EMS",
+    "representativeEn": "Equipped with PRO-icon EMS technology",
+    "year": "",
+    "featured": false,
+    "active": true,
+    "order": 14
+  }
+}
