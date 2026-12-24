@@ -1,6 +1,9 @@
+import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/i18n/pick';
 import { entityHref } from '@/lib/i18n/paths';
+import { mediaSrcSet } from '@/lib/media';
+import type { MediaVariants } from '@/lib/queries';
 import type { AppLocale } from '@/i18n/routing';
 
 const TYPE_LABELS: Record<string, { fr: string; en: string }> = {
@@ -10,13 +13,15 @@ const TYPE_LABELS: Record<string, { fr: string; en: string }> = {
 };
 
 /** Card grid for published articles — used by /blog and /articles. */
-export function ArticleGrid({ articles, locale, showType = false }: {
+export function ArticleGrid({ articles, locale, variants = {}, showType = false, showFeatured = true }: {
   articles: any[];
   locale: AppLocale;
+  variants?: Record<string, MediaVariants>;
   showType?: boolean;
+  showFeatured?: boolean;
 }) {
   if (!articles.length) {
-    return <p className="py-16 text-center text-slate-400">Aucun article pour le moment.</p>;
+    return <p className="py-16 text-center text-slate-400">{locale === 'en' ? 'No articles yet.' : 'Aucun article pour le moment.'}</p>;
   }
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -28,19 +33,24 @@ export function ArticleGrid({ articles, locale, showType = false }: {
           <Link
             key={a.id}
             href={href}
-            className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-shadow hover:shadow-md"
           >
-            {image && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={image}
-                alt={pick(a.imageAltFr, a.imageAltEn, locale) || pick(a.titleFr, a.titleEn, locale)}
-                className="aspect-[16/9] w-full object-cover"
-              />
-            )}
-            <div className="flex flex-1 flex-col p-5">
-              <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
-                {a.featured && (
+            <div className="aspect-[16/10] overflow-hidden bg-[#e3f0f7]">
+              {image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={image}
+                  srcSet={mediaSrcSet(image, variants)}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  alt={pick(a.imageAltFr, a.imageAltEn, locale) || pick(a.titleFr, a.titleEn, locale)}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              )}
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                {showFeatured && a.featured && (
                   <span className="rounded-full bg-[#007DA5]/10 px-2.5 py-0.5 font-semibold text-[#007DA5]">
                     {locale === 'en' ? 'Featured' : 'À la une'}
                   </span>
@@ -50,23 +60,29 @@ export function ArticleGrid({ articles, locale, showType = false }: {
                     {typeLabel[locale === 'en' ? 'en' : 'fr']}
                   </span>
                 )}
-                {(pick(a.categoryFr, a.categoryEn, locale)) && (
-                  <span className="text-[#007DA5]">{pick(a.categoryFr, a.categoryEn, locale)}</span>
+                {pick(a.categoryFr, a.categoryEn, locale) && (
+                  <span className="font-bold uppercase tracking-wider text-[#007DA5]">
+                    {pick(a.categoryFr, a.categoryEn, locale)}
+                  </span>
                 )}
               </div>
-              <h3 className="font-bold text-[#102B3B] group-hover:text-[#007DA5]">
+              <h3 className="mt-2 text-base font-bold leading-snug text-[#102B3B] transition-colors group-hover:text-[#007DA5] sm:text-lg">
                 {pick(a.titleFr, a.titleEn, locale)}
               </h3>
               {pick(a.subtitleFr, a.subtitleEn, locale) && (
-                <p className="mt-1 line-clamp-2 text-sm text-slate-500">
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
                   {pick(a.subtitleFr, a.subtitleEn, locale)}
                 </p>
               )}
-              {(pick(a.publishedDateLabelFr, a.publishedDateLabelEn, locale)) && (
-                <p className="mt-auto pt-3 text-xs text-slate-400">
+              <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-sm">
+                <span className="inline-flex items-center gap-1.5 font-bold text-[#007DA5] group-hover:underline">
+                  {locale === 'en' ? 'Read more' : 'Lire la suite'}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="text-xs text-slate-500">
                   {pick(a.publishedDateLabelFr, a.publishedDateLabelEn, locale)}
-                </p>
-              )}
+                </span>
+              </div>
             </div>
           </Link>
         );

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { getAllArticles, getPageBySystemKey } from '@/lib/queries';
+import { getAllArticles, getMediaVariants, getPageBySystemKey } from '@/lib/queries';
+import { articleTime } from '@/lib/events';
 import { pick } from '@/lib/i18n/pick';
+import { PageHero } from '@/components/common/page-hero';
 import { ArticleGrid } from '@/components/listing/article-grid';
 import type { AppLocale } from '@/i18n/routing';
 
@@ -17,23 +19,30 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ArticlesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const loc = locale as AppLocale;
-  const [articles, page] = await Promise.all([getAllArticles(), getPageBySystemKey('articles-overview')]);
+  const tt = (fr: string, en: string) => (loc === 'en' ? en : fr);
+  const [articles, page, variants] = await Promise.all([
+    getAllArticles(),
+    getPageBySystemKey('articles-overview'),
+    getMediaVariants(),
+  ]);
+  // Order by the date visitors see on the cards.
+  const sorted = [...articles].sort((a, b) => articleTime(b) - articleTime(a));
 
   return (
     <>
-      <section className="bg-[#102B3B] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-16">
-          <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
-            {page ? pick(page.titleFr, page.titleEn, loc) : 'Tous les articles'}
-          </h1>
-          {page && pick(page.subtitleFr, page.subtitleEn, loc) && (
-            <p className="mt-3 max-w-2xl text-slate-300">{pick(page.subtitleFr, page.subtitleEn, loc)}</p>
-          )}
-        </div>
-      </section>
+      <PageHero
+        badge={pick(page?.heroBadgeFr, page?.heroBadgeEn, loc)}
+        title={pick(page?.titleFr, page?.titleEn, loc) || tt('Tous les articles', 'All articles')}
+        subtitle={pick(page?.subtitleFr, page?.subtitleEn, loc)}
+        crumbs={[
+          { label: tt('Accueil', 'Home'), href: '/' },
+          { label: 'Blog', href: '/blog' },
+          { label: tt('Tous les articles', 'All articles') },
+        ]}
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-        <ArticleGrid articles={articles} locale={loc} showType />
+        <ArticleGrid articles={sorted} locale={loc} variants={variants} showType />
       </section>
     </>
   );
