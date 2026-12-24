@@ -1,5 +1,6 @@
 import type { PrismaClient } from '../../generated/prisma/client';
 import { collectionItems, str, strOrNull, bool, num, strArr, jsonArr } from './helpers';
+import restored from '../content/brands-restored.json';
 
 interface LegacyProduct {
   id: string;
@@ -10,7 +11,16 @@ interface LegacyProduct {
 const PRODUCT_STATUSES = new Set(['published', 'draft', 'archived', 'scheduled', 'trash']);
 
 export async function seedProducts(prisma: PrismaClient) {
-  const items = collectionItems<LegacyProduct>('products.json');
+  // Same recovery as for brands: some products are corrected, others only existed in the old source code.
+  const overrides = restored.products as Record<string, Partial<LegacyProduct>>;
+  const exported = collectionItems<LegacyProduct>('products.json');
+  const known = new Set(exported.map((p) => p.id));
+  const items: LegacyProduct[] = [
+    ...exported.map((p) => ({ ...p, ...overrides[p.id] })),
+    ...Object.entries(overrides)
+      .filter(([id]) => !known.has(id))
+      .map(([id, p]) => ({ ...p, id })),
+  ];
 
   for (const p of items) {
     const data = {

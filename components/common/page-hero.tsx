@@ -17,6 +17,8 @@ interface PageHeroProps {
   children?: ReactNode;
   /** Optional visual shown beside the text on large screens, below it on mobile. */
   media?: ReactNode;
+  /** Give the visual as much room as the text. */
+  evenSplit?: boolean;
   /** Small link or action aligned right of the title on large screens. */
   aside?: ReactNode;
   /** Let a long title use the full page width. */
@@ -27,7 +29,7 @@ interface PageHeroProps {
  * Shared inner-page hero: tinted band + breadcrumb + CMS badge/title/subtitle.
  * Used by all public inner pages (listings, system, CMS and detail pages).
  */
-export function PageHero({ badge, title, subtitle, crumbs, children, media, aside, wideTitle }: PageHeroProps) {
+export function PageHero({ badge, title, subtitle, crumbs, children, media, evenSplit, aside, wideTitle }: PageHeroProps) {
   const content = (
     <>
       <div className="space-y-3">
@@ -86,8 +88,8 @@ export function PageHero({ badge, title, subtitle, crumbs, children, media, asid
 
         {media ? (
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-4 sm:space-y-6 lg:col-span-7">{content}</div>
-            <div className="lg:col-span-5">{media}</div>
+            <div className={`space-y-4 sm:space-y-6 ${evenSplit ? 'lg:col-span-6' : 'lg:col-span-7'}`}>{content}</div>
+            <div className={evenSplit ? 'lg:col-span-6' : 'lg:col-span-5'}>{media}</div>
           </div>
         ) : aside ? (
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">

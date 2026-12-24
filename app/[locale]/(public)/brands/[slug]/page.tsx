@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { redirect } from '@/i18n/navigation';
 import { findBrandBySlug } from '@/lib/queries';
+import { pick } from '@/lib/i18n/pick';
 import { entityHref, entityUrl } from '@/lib/i18n/paths';
 import { BrandPage } from '@/components/entity/brand-page';
 import type { AppLocale } from '@/i18n/routing';
@@ -18,11 +19,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const brand = await resolve(slug);
   if (!brand || !brand.active) return {};
   const loc = locale as AppLocale;
+  const title = pick(brand.seoTitleFr, brand.seoTitleEn, loc) || brand.name;
+  const description =
+    pick(brand.seoDescriptionFr, brand.seoDescriptionEn, loc) ||
+    pick(brand.heroSubtitleFr || brand.shortDescFr, brand.heroSubtitleEn || brand.shortDescEn, loc) ||
+    undefined;
+  const image = brand.ogImage || brand.heroImageUrl || brand.coverImageUrl;
   return {
-    title: brand.seoTitleFr || brand.seoTitleEn
-      ? (loc === 'en' ? brand.seoTitleEn || brand.seoTitleFr : brand.seoTitleFr || brand.seoTitleEn)
-      : brand.name,
-    description: (loc === 'en' ? brand.seoDescriptionEn || brand.seoDescriptionFr : brand.seoDescriptionFr || brand.seoDescriptionEn) || undefined,
+    title,
+    description,
+    openGraph: { title, description, images: image ? [image] : undefined },
     alternates: {
       canonical: entityUrl('brand', brand.slugFr, brand.slugEn, loc),
       languages: {
@@ -35,7 +41,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default function BrandSlugPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-16 text-slate-400">Chargement…</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#f0f6fa]" />}>
       <BrandSlugContent params={params} />
     </Suspense>
   );

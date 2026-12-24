@@ -1,5 +1,6 @@
 import type { PrismaClient } from '../../generated/prisma/client';
 import { collectionItems, str, strOrNull, bool, num, strArr, jsonOrDbNull, jsonArr } from './helpers';
+import restored from '../content/brands-restored.json';
 
 interface LegacyBrand {
   id: string;
@@ -19,7 +20,11 @@ const BRAND_CATEGORY: Record<string, string> = {
 };
 
 export async function seedBrands(prisma: PrismaClient) {
-  const items = collectionItems<LegacyBrand>('brands.json');
+  // The CMS export lacks the detailed sections, recovered from the old site's source code.
+  const items = collectionItems<LegacyBrand>('brands.json').map((b) => ({
+    ...b,
+    ...(restored.brands as Record<string, Partial<LegacyBrand>>)[b.id],
+  }));
 
   for (const b of items) {
     const data = {

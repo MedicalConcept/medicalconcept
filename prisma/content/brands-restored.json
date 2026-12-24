@@ -1,0 +1,1449 @@
+{
+  "brands": {
+    "inbody": {
+      "breadcrumbName": "InBody",
+      "heroBadgeFr": "INBODY · DISTRIBUTEUR EXCLUSIF EN TUNISIE",
+      "heroBadgeEn": "INBODY · EXCLUSIVE DISTRIBUTOR IN TUNISIA",
+      "heroTitleFr": "L'analyse de composition corporelle de référence, pour les professionnels",
+      "heroTitleEn": "The clinical benchmark in body composition analysis, built for professionals",
+      "heroSubtitleFr": "Muscle, graisse, eau corporelle, analyse segmentaire : des résultats précis en quelques dizaines de secondes. Plus de 50 analyseurs installés en Tunisie depuis 2023.",
+      "heroSubtitleEn": "Skeletal muscle, body fat, body water, segmental analysis: accurate results in tens of seconds. Over 50 analyzers installed across Tunisia since 2023.",
+      "heroLayout": "split-6",
+      "heroTitleLarge": false,
+      "heroImageUrl": "/api/media/file/optimized/brand-inbody-hero.webp",
+      "heroImageAltFr": "InBody 270S Health Corner Fitness",
+      "heroImageAltEn": "InBody 270S Health Corner Fitness",
+      "heroImageFit": "contain",
+      "heroImageAspectClass": "1.92 / 1",
+      "contactBrandParam": "inbody",
+      "featureCards": [
+        {
+          "titleFr": "Des mesures précises",
+          "titleEn": "High-precision measurements",
+          "descriptionFr": "Analyse segment par segment : bras, jambes, tronc.",
+          "descriptionEn": "Direct segmental analysis across arms, legs, and trunk."
+        },
+        {
+          "titleFr": "Une feuille de résultats claire",
+          "titleEn": "Clear, actionable result sheets",
+          "descriptionFr": "Un support concret pour expliquer et motiver.",
+          "descriptionEn": "A clear visual report to explain findings and motivate patients."
+        },
+        {
+          "titleFr": "Un pack marketing offert",
+          "titleEn": "Complimentary marketing pack",
+          "descriptionFr": "Un pack marketing offert pour chaque achat de nos solutions.",
+          "descriptionEn": "A marketing starter pack included with every equipment purchase."
+        }
+      ],
+      "devicesSectionTitleFr": "La gamme",
+      "devicesSectionTitleEn": "The lineup",
+      "devicesLayout": "grid-2",
+      "externalSiteUrl": "https://www.inbodytunisie.tn/",
+      "externalSiteLabelFr": "Aller sur inbodytunisie.tn",
+      "externalSiteLabelEn": "Visit inbodytunisie.tn",
+      "audiences": [
+        {
+          "labelFr": "Nutritionnistes",
+          "labelEn": "Nutritionists",
+          "path": "/solutions-par-metier/nutritionnistes"
+        },
+        {
+          "labelFr": "Salles de sport",
+          "labelEn": "Gyms & studios",
+          "path": "/solutions-par-metier/salles-de-sport"
+        },
+        {
+          "labelFr": "Centres d'amincissement",
+          "labelEn": "Slimming centers",
+          "path": "/solutions-par-metier/amincissement"
+        },
+        {
+          "labelFr": "Médecine du sport",
+          "labelEn": "Sports medicine",
+          "path": "/solutions-par-metier/medecine-du-sport"
+        },
+        {
+          "labelFr": "Cliniques",
+          "labelEn": "Clinics",
+          "path": "/solutions-par-metier/cliniques"
+        }
+      ],
+      "techSheetsBanner": {
+        "titleFr": "Toutes les fiches techniques InBody",
+        "titleEn": "All InBody technical datasheets",
+        "subtitleFr": "Caractéristiques détaillées, brochures et vidéos sur le site officiel de la marque en Tunisie.",
+        "subtitleEn": "Detailed specifications, brochures, and videos on the official brand website in Tunisia.",
+        "buttonLabelFr": "Aller sur inbodytunisie.tn",
+        "buttonLabelEn": "Visit inbodytunisie.tn",
+        "url": "https://www.inbodytunisie.tn/"
+      },
+      "bottomCta": {
+        "titleFr": "Testez InBody dans votre établissement",
+        "titleEn": "Test InBody in your facility",
+        "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+        "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+        "whatsappMessageFr": "Bonjour, je souhaite tester InBody dans mon établissement",
+        "whatsappMessageEn": "Hello, I would like to test InBody in my facility"
+      },
+      "seoTitleFr": "InBody Tunisie — Leader Mondial de la Composition Corporelle",
+      "seoTitleEn": "InBody Tunisia — World Leader in Body Composition Analysis",
+      "seoDescriptionFr": "Analyseurs médicaux DSM-BIA à 8 points tactiles sans estimations empiriques : InBody 970S, 770S, 580, 380 et 270S.",
+      "seoDescriptionEn": "Medical DSM-BIA 8-point tactile analyzers with zero empirical estimations: InBody 970S, 770S, 580, 380, and 270S."
+    },
+    "humantecar": {
+      "breadcrumbName": "Humantecar",
+      "heroBadgeFr": "HUMANTECAR · DISTRIBUTEUR EXCLUSIF EN TUNISIE",
+      "heroBadgeEn": "HUMANTECAR · EXCLUSIVE DISTRIBUTOR IN TUNISIA",
+      "heroTitleFr": "La técarthérapie HydraFascia, pour les kinés et les cliniques",
+      "heroTitleEn": "HydraFascia Tecar therapy for physiotherapists and clinics",
+      "heroSubtitleFr": "Le HCR 1002 produit la chaleur directement dans les tissus pour des séances plus efficaces.",
+      "heroSubtitleEn": "The HCR 1002 generates controlled endogenous heat directly inside tissues for faster, deeper sessions.",
+      "heroLayout": "split-7",
+      "heroTitleLarge": false,
+      "heroImageUrl": "/api/media/file/optimized/brand-humantecar-hero.webp",
+      "heroImageAltFr": "Séance de rééducation de l'épaule et técarthérapie avec Human Tecar",
+      "heroImageAltEn": "Shoulder rehabilitation and tecar therapy session with Human Tecar",
+      "heroImageFit": "cover",
+      "heroImageAspectClass": "4 / 3",
+      "contactBrandParam": "humantecar",
+      "featureCards": [
+        {
+          "titleFr": "Les mains libres",
+          "titleEn": "Hands-free operation",
+          "descriptionFr": "Télécommande sans fil : vos deux mains restent sur le patient.",
+          "descriptionEn": "Wireless remote control: keep both hands on the patient throughout treatment."
+        },
+        {
+          "titleFr": "L'approche HydraFascia",
+          "titleEn": "The HydraFascia approach",
+          "descriptionFr": "Électrodes de 4e génération Lymphanova et Structuranova, pour travailler de façon sélective le fascia superficiel et profond.",
+          "descriptionEn": "4th-generation Lymphanova and Structuranova electrodes to selectively treat superficial and deep fascia."
+        },
+        {
+          "titleFr": "Deux modes, un seul appareil",
+          "titleEn": "Two modes, one device",
+          "descriptionFr": "Mode capacitif pour les tissus mous, mode résistif pour les tissus profonds, avec une gamme complète d'électrodes.",
+          "descriptionEn": "Capacitive mode for soft tissues, resistive mode for deep structures, with a full range of electrodes."
+        }
+      ],
+      "devicesSectionTitleFr": "L'appareil",
+      "devicesSectionTitleEn": "The device",
+      "devicesLayout": "horizontal-list",
+      "externalSiteUrl": "https://www.humantecar.tn/",
+      "externalSiteLabelFr": "Aller sur humantecar.tn",
+      "externalSiteLabelEn": "Visit humantecar.tn",
+      "audiences": [
+        {
+          "labelFr": "Kinésithérapeutes",
+          "labelEn": "Physiotherapists",
+          "path": "/solutions-par-metier/kinesitherapeutes"
+        },
+        {
+          "labelFr": "Médecine du sport",
+          "labelEn": "Sports medicine",
+          "path": "/solutions-par-metier/medecine-du-sport"
+        },
+        {
+          "labelFr": "Cliniques",
+          "labelEn": "Clinics",
+          "path": "/solutions-par-metier/cliniques"
+        },
+        {
+          "labelFr": "Chirurgiens plasticiens",
+          "labelEn": "Plastic surgeons",
+          "path": "/solutions-par-metier/esthetique"
+        },
+        {
+          "labelFr": "Médecins militaires",
+          "labelEn": "Military medicine",
+          "path": "/solutions-par-metier/medecine-du-sport"
+        },
+        {
+          "labelFr": "Angiologues / unités de phlébolymphologie",
+          "labelEn": "Angiologists & lymphology units",
+          "path": "/solutions-par-metier/esthetique"
+        },
+        {
+          "labelFr": "Préparateurs physiques de l'accompagnement sportif / équipes sportives",
+          "labelEn": "Strength & conditioning coaches / sports teams",
+          "path": "/solutions-par-metier/salles-de-sport"
+        },
+        {
+          "labelFr": "Vétérinaires",
+          "labelEn": "Veterinary rehab",
+          "path": "/solutions-par-metier/cliniques"
+        },
+        {
+          "labelFr": "Spécialistes de la rééducation du plancher pelvien",
+          "labelEn": "Pelvic floor rehab specialists",
+          "path": "/solutions-par-metier/kinesitherapeutes"
+        },
+        {
+          "labelFr": "Dermatologues",
+          "labelEn": "Dermatologists",
+          "path": "/solutions-par-metier/esthetique"
+        }
+      ],
+      "techSheetsBanner": {
+        "titleFr": "Toutes les fiches techniques Humantecar",
+        "titleEn": "All Humantecar technical datasheets",
+        "subtitleFr": "Caractéristiques détaillées, brochures et vidéos sur le site officiel de la marque en Tunisie.",
+        "subtitleEn": "Detailed specifications, brochures, and videos on the official brand website in Tunisia.",
+        "buttonLabelFr": "Aller sur humantecar.tn",
+        "buttonLabelEn": "Visit humantecar.tn",
+        "url": "https://www.humantecar.tn/"
+      },
+      "bottomCta": {
+        "titleFr": "Essayez le HCR 1002 dans votre cabinet",
+        "titleEn": "Try the HCR 1002 in your clinic",
+        "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+        "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+        "whatsappMessageFr": "Bonjour, je souhaite essayer le HCR 1002 dans mon cabinet",
+        "whatsappMessageEn": "Hello, I would like to try the HCR 1002 in my clinic"
+      },
+      "seoTitleFr": "Human Tecar Tunisie — Técarthérapie & Médecine Régénérative",
+      "seoTitleEn": "Human Tecar Tunisia — Tecar Therapy & Regenerative Medicine",
+      "seoDescriptionFr": "Pionnier mondial de la Tecarthérapie HCR 1002. Radiofréquence capacitive et résistive pour la rééducation et le sport de haut niveau.",
+      "seoDescriptionEn": "Global pioneer in HCR 1002 Tecar therapy. Capacitive and resistive radiofrequency for physiotherapy and elite sports."
+    },
+    "omeoenergetica": {
+      "breadcrumbName": "Omeoenergetica",
+      "heroBadgeFr": "OMEOENERGETICA · DISTRIBUTEUR EXCLUSIF EN TUNISIE",
+      "heroBadgeEn": "OMEOENERGETICA · EXCLUSIVE DISTRIBUTOR IN TUNISIA",
+      "heroTitleFr": "Le soin du fascia au service de la beauté et de la longévité",
+      "heroTitleEn": "Fascia care at the service of beauty and skin longevity",
+      "heroSubtitleFr": "Des technologies italiennes pour les soins visage et corps, destinées aux instituts et aux médecins esthétiques.",
+      "heroSubtitleEn": "Italian biophysical technologies for facial and body treatments, crafted for institutes and aesthetic physicians.",
+      "heroLayout": "split-7",
+      "heroTitleLarge": false,
+      "heroImageUrl": "/api/media/file/optimized/brand-omeo-hero.webp",
+      "heroImageAltFr": "Machine Omeoenergetica Cellutrim 954",
+      "heroImageAltEn": "Omeoenergetica Cellutrim 954 device",
+      "heroImageFit": "contain",
+      "heroImageAspectClass": "3 / 2",
+      "contactBrandParam": "omeoenergetica",
+      "featureCards": [
+        {
+          "titleFr": "Une méthode complète",
+          "titleEn": "A complete methodology",
+          "descriptionFr": "Appareils, gestes manuels et cosmétique professionnelle réunis dans un même protocole de soin.",
+          "descriptionEn": "Devices, manual techniques, and professional cosmetics unified in a single treatment protocol."
+        },
+        {
+          "titleFr": "Des protocoles cadrés",
+          "titleEn": "Structured treatment protocols",
+          "descriptionFr": "Soins visage de 30 min à 1 h, soins corps de 30 min à 1 h 30 : votre équipe est formée à chacun.",
+          "descriptionEn": "Facial protocols from 30 min to 1h, body treatments from 30 min to 1h30: full team training included."
+        },
+        {
+          "titleFr": "Une gamme à revendre",
+          "titleEn": "Retail skincare line",
+          "descriptionFr": "Une gamme visage, corps et solaire pour prolonger le soin à la maison et augmenter votre panier moyen.",
+          "descriptionEn": "Face, body, and sun-care retail line to extend results at home and boost average ticket value."
+        }
+      ],
+      "devicesSectionTitleFr": "Les soins",
+      "devicesSectionTitleEn": "Treatments & systems",
+      "devicesLayout": "horizontal-list",
+      "externalSiteUrl": "https://www.omeoenergetica.tn/",
+      "externalSiteLabelFr": "Aller sur omeoenergetica.tn",
+      "externalSiteLabelEn": "Visit omeoenergetica.tn",
+      "audiences": [
+        {
+          "labelFr": "Instituts et médecine esthétique",
+          "labelEn": "Institutes & aesthetic medicine",
+          "path": "/solutions-par-metier/esthetique"
+        },
+        {
+          "labelFr": "Centres d'amincissement",
+          "labelEn": "Slimming centers",
+          "path": "/solutions-par-metier/amincissement"
+        },
+        {
+          "labelFr": "Nutritionnistes",
+          "labelEn": "Nutritionists",
+          "path": "/solutions-par-metier/nutritionnistes"
+        }
+      ],
+      "techSheetsBanner": {
+        "titleFr": "Toutes les fiches techniques Omeoenergetica",
+        "titleEn": "All Omeoenergetica technical datasheets",
+        "subtitleFr": "Caractéristiques détaillées, brochures et vidéos sur le site officiel de la marque en Tunisie.",
+        "subtitleEn": "Detailed specifications, brochures, and videos on the official brand website in Tunisia.",
+        "buttonLabelFr": "Aller sur omeoenergetica.tn",
+        "buttonLabelEn": "Visit omeoenergetica.tn",
+        "url": "https://www.omeoenergetica.tn/"
+      },
+      "bottomCta": {
+        "titleFr": "Découvrez Omeoenergetica en démonstration",
+        "titleEn": "Experience Omeoenergetica in a live demo",
+        "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+        "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+        "whatsappMessageFr": "Bonjour, je souhaite découvrir Omeoenergetica en démonstration",
+        "whatsappMessageEn": "Hello, I would like to book an Omeoenergetica demonstration"
+      },
+      "seoTitleFr": "Omeoenergetica Tunisie — Biophysique Avancée & Anti-Âge",
+      "seoTitleEn": "Omeoenergetica Tunisia — Advanced Biophysics & Anti-Aging",
+      "seoDescriptionFr": "Technologies brevetées de régénération cellulaire, remodelage de la silhouette et soins faciaux d’exception.",
+      "seoDescriptionEn": "Patented cellular regeneration, body contouring, and neuro-tissular aesthetic rejuvenation technologies."
+    },
+    "zamar": {
+      "breadcrumbName": "Zamar",
+      "heroBadgeFr": "ZAMAR · DISTRIBUTEUR EXCLUSIF EN TUNISIE",
+      "heroBadgeEn": "ZAMAR · EXCLUSIVE DISTRIBUTOR IN TUNISIA",
+      "heroTitleFr": "La cryothérapie compressive sans glace, pour les kinés et les clubs",
+      "heroTitleEn": "Ice-free compressive cryotherapy for physiotherapists and sports clubs",
+      "heroSubtitleFr": "Froid et compression contrôlés au degré près, prêts à l'emploi : moins d'œdème, moins d'inflammation, une récupération plus rapide.",
+      "heroSubtitleEn": "Degree-accurate cooling and compression ready out of the box: less edema, less inflammation, faster athlete and post-op recovery.",
+      "heroLayout": "split-7",
+      "heroTitleLarge": false,
+      "heroImageUrl": "/api/media/file/optimized/brand-zamar-hero.webp",
+      "heroImageAltFr": "Séance de cryothérapie compressive ZAMAR Z-ONE sur le genou",
+      "heroImageAltEn": "ZAMAR Z-ONE compressive cryotherapy knee session",
+      "heroImageFit": "cover",
+      "heroImageAspectClass": "4 / 3",
+      "contactBrandParam": "zamar",
+      "featureCards": [
+        {
+          "titleFr": "Prêt en un geste",
+          "titleEn": "Ready in seconds",
+          "descriptionFr": "Circuit fermé pré-rempli : ni glace, ni eau, ni entretien. On branche et on traite.",
+          "descriptionEn": "Pre-filled closed circuit: no ice, no water refills, zero maintenance. Plug in and treat."
+        },
+        {
+          "titleFr": "Température au degré près",
+          "titleEn": "Degree-accurate thermal control",
+          "descriptionFr": "Réglage par pas de 1 °C, chaud et froid alternés sur le ZC3.",
+          "descriptionEn": "Adjustable in 1°C increments, with automated hot and cold contrast on ZC3."
+        },
+        {
+          "titleFr": "Compression réglable",
+          "titleEn": "Adjustable pneumatic compression",
+          "descriptionFr": "3 niveaux, de 40 à 90 mmHg, et jusqu'à 2 manchons en même temps.",
+          "descriptionEn": "3 selectable pressure levels and dual-cuff simultaneous operation."
+        }
+      ],
+      "devicesSectionTitleFr": "Deux modèles",
+      "devicesSectionTitleEn": "Two models",
+      "devicesLayout": "grid-2",
+      "comparisonSection": {
+        "titleFr": "Zamar face aux systèmes à glace",
+        "titleEn": "Zamar vs. ice-based systems",
+        "col1Fr": "Critère",
+        "col1En": "Criterion",
+        "col2Fr": "Zamar",
+        "col2En": "Zamar",
+        "col3Fr": "Système à glace",
+        "col3En": "Ice-based system",
+        "rows": [
+          {
+            "criteriaFr": "Préparation",
+            "criteriaEn": "Preparation",
+            "brandValueFr": "Aucune, prêt à l’emploi",
+            "brandValueEn": "None, instant plug & play",
+            "otherValueFr": "Glace et eau à chaque séance",
+            "otherValueEn": "Ice and water refills before every session"
+          },
+          {
+            "criteriaFr": "Température",
+            "criteriaEn": "Temperature",
+            "brandValueFr": "Réglée au degré près, stable",
+            "brandValueEn": "1°C precision, constant throughout treatment",
+            "otherValueFr": "Remonte quand la glace fond",
+            "otherValueEn": "Rises continuously as ice melts"
+          },
+          {
+            "criteriaFr": "Chaud et froid",
+            "criteriaEn": "Hot & cold contrast",
+            "brandValueFr": "Oui (ZC3)",
+            "brandValueEn": "Yes (ZC3)",
+            "otherValueFr": "Froid seulement",
+            "otherValueEn": "Cold only"
+          },
+          {
+            "criteriaFr": "Entretien",
+            "criteriaEn": "Maintenance",
+            "brandValueFr": "Aucun, raccords anti-fuite",
+            "brandValueEn": "Zero maintenance, drip-free quick connectors",
+            "otherValueFr": "Vidange et nettoyage réguliers",
+            "otherValueEn": "Frequent draining and tank cleaning"
+          }
+        ]
+      },
+      "audiences": [
+        {
+          "labelFr": "Kinésithérapeutes",
+          "labelEn": "Physiotherapists",
+          "path": "/solutions-par-metier/kinesitherapeutes"
+        },
+        {
+          "labelFr": "Médecine du sport et clubs",
+          "labelEn": "Sports medicine & clubs",
+          "path": "/solutions-par-metier/medecine-du-sport"
+        },
+        {
+          "labelFr": "Cliniques et centres de rééducation",
+          "labelEn": "Clinics & rehab centers",
+          "path": "/solutions-par-metier/cliniques"
+        }
+      ],
+      "bottomCta": {
+        "titleFr": "Testez Zamar dans votre cabinet",
+        "titleEn": "Test Zamar in your clinic",
+        "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+        "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+        "whatsappMessageFr": "Bonjour, je souhaite tester Zamar dans mon cabinet",
+        "whatsappMessageEn": "Hello, I would like to test Zamar in my clinic"
+      },
+      "seoTitleFr": "ZAMAR Tunisie — Cryo-Compression Médicale Sans Glace",
+      "seoTitleEn": "ZAMAR Tunisia — Ice-Free Medical Cryo-Compression",
+      "seoDescriptionFr": "Systèmes de cryothérapie et thermothérapie à température régulée Z-ONE et ZC3 pour traumatologie et post-opératoire.",
+      "seoDescriptionEn": "Closed-circuit temperature-regulated cryo-compression systems Z-ONE and ZC3 for traumatology and post-op care."
+    },
+    "mad-up": {
+      "breadcrumbName": "Mad-Up",
+      "heroBadgeFr": "MAD-UP · DISTRIBUTEUR EXCLUSIF EN TUNISIE",
+      "heroBadgeEn": "MAD-UP · EXCLUSIVE DISTRIBUTOR IN TUNISIA",
+      "heroTitleFr": "Le BFR pour renforcer le muscle sans charger l'articulation",
+      "heroTitleEn": "Connected BFR to build muscle strength without joint overload",
+      "heroSubtitleFr": "La restriction du flux sanguin, pilotée et sécurisée, pour la rééducation et la préparation physique.",
+      "heroSubtitleEn": "Automated, safety-calibrated blood flow restriction for rehabilitation and athletic conditioning.",
+      "heroLayout": "split-7",
+      "heroTitleLarge": false,
+      "heroImageUrl": "/api/media/file/optimized/brand-madup-hero.webp",
+      "heroImageAltFr": "Séance de physiothérapie et BFR avec Mad-Up Pro",
+      "heroImageAltEn": "Physiotherapy and BFR session with Mad-Up Pro",
+      "heroImageFit": "cover",
+      "heroImageAspectClass": "4 / 3",
+      "contactBrandParam": "mad-up",
+      "featureCards": [
+        {
+          "titleFr": "Moins de charge, autant d'effet",
+          "titleEn": "Lower load, equal hypertrophy",
+          "descriptionFr": "Travailler à faible charge en préservant l'articulation.",
+          "descriptionEn": "Achieve strength gains using light loads while protecting healing joints."
+        },
+        {
+          "titleFr": "1 ou 2 patients à la fois",
+          "titleEn": "1 or 2 patients simultaneously",
+          "descriptionFr": "Optimisez le temps de séance.",
+          "descriptionEn": "Dual independent channels optimize clinical throughput and session time."
+        },
+        {
+          "titleFr": "Un pilotage précis",
+          "titleEn": "Precision closed-loop control",
+          "descriptionFr": "L'appareil calcule la pression d'occlusion de chaque patient, puis la régule automatiquement pendant l'exercice.",
+          "descriptionEn": "Automatically measures each patient’s Limb Occlusion Pressure and regulates it dynamically during exercise."
+        }
+      ],
+      "devicesSectionTitleFr": "L'appareil",
+      "devicesSectionTitleEn": "The device",
+      "devicesLayout": "horizontal-list",
+      "audiences": [
+        {
+          "labelFr": "Kinésithérapeutes",
+          "labelEn": "Physiotherapists",
+          "path": "/solutions-par-metier/kinesitherapeutes"
+        },
+        {
+          "labelFr": "Médecine du sport",
+          "labelEn": "Sports medicine",
+          "path": "/solutions-par-metier/medecine-du-sport"
+        },
+        {
+          "labelFr": "Cliniques",
+          "labelEn": "Clinics",
+          "path": "/solutions-par-metier/cliniques"
+        }
+      ],
+      "bottomCta": {
+        "titleFr": "Essayez Mad-Up dans votre cabinet",
+        "titleEn": "Try Mad-Up in your clinic",
+        "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+        "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+        "whatsappMessageFr": "Bonjour, je souhaite essayer Mad-Up dans mon cabinet",
+        "whatsappMessageEn": "Hello, I would like to try Mad-Up in my clinic"
+      },
+      "seoTitleFr": "MAD-UP Tunisie — Blood Flow Restriction (BFR) Connecté",
+      "seoTitleEn": "MAD-UP Tunisia — Connected Medical Blood Flow Restriction",
+      "seoDescriptionFr": "Dispositif médical connecté de renforcement musculaire BFR sous occlusion contrôlée en réathlétisation.",
+      "seoDescriptionEn": "Connected medical BFR training system with real-time Limb Occlusion Pressure control for accelerated rehabilitation."
+    },
+    "lojer": {
+      "breadcrumbName": "Lojer",
+      "heroBadgeFr": "LOJER · DISTRIBUTEUR EXCLUSIF EN TUNISIE",
+      "heroBadgeEn": "LOJER · EXCLUSIVE DISTRIBUTOR IN TUNISIA",
+      "heroTitleFr": "Des tables de soin finlandaises, conçues pour durer",
+      "heroTitleEn": "Finnish clinical treatment tables built to last",
+      "heroSubtitleFr": "La Manuthera 242C pour la mobilisation et la thérapie manuelle, avec une structure garantie 10 ans.",
+      "heroSubtitleEn": "The Manuthera 242C for 3D mobilization and manual therapy, backed by a 10-year structural frame warranty.",
+      "heroLayout": "split-7",
+      "heroTitleLarge": false,
+      "heroImageUrl": "/api/media/file/optimized/brand-lojer-hero.webp",
+      "heroImageAltFr": "Cabinet de kinésithérapie avec table de soin Lojer Manuthera 242C",
+      "heroImageAltEn": "Physiotherapy clinic with Lojer Manuthera 242C treatment table",
+      "heroImageFit": "cover",
+      "heroImageAspectClass": "4 / 3",
+      "contactBrandParam": "lojer",
+      "featureCards": [
+        {
+          "titleFr": "Conçue pour la thérapie manuelle",
+          "titleEn": "Engineered for manual therapy",
+          "descriptionFr": "Sections réglables pour la mobilisation.",
+          "descriptionEn": "Multi-section articulated cushions built for effortless mobilization."
+        },
+        {
+          "titleFr": "Une structure garantie 10 ans",
+          "titleEn": "10-year structural warranty",
+          "descriptionFr": "Un investissement pour toute la vie du cabinet.",
+          "descriptionEn": "A long-term Scandinavian investment for the life of your clinic."
+        },
+        {
+          "titleFr": "Mobilisation motorisée en 3D",
+          "titleEn": "Motorized 3D mobilization",
+          "descriptionFr": "Traction, flexion latérale et rotation pilotées par moteur, pour des mobilisations précises et reproductibles.",
+          "descriptionEn": "Motor-assisted traction, lateral flexion, and rotation for precise, repeatable treatments."
+        }
+      ],
+      "devicesSectionTitleFr": "La table",
+      "devicesSectionTitleEn": "The table",
+      "devicesLayout": "horizontal-list",
+      "audiences": [
+        {
+          "labelFr": "Kinésithérapeutes",
+          "labelEn": "Physiotherapists",
+          "path": "/solutions-par-metier/kinesitherapeutes"
+        },
+        {
+          "labelFr": "Cliniques",
+          "labelEn": "Clinics",
+          "path": "/solutions-par-metier/cliniques"
+        }
+      ],
+      "bottomCta": {
+        "titleFr": "Venez essayer la Manuthera 242C",
+        "titleEn": "Come test the Manuthera 242C",
+        "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+        "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+        "whatsappMessageFr": "Bonjour, je souhaite essayer la Manuthera 242C",
+        "whatsappMessageEn": "Hello, I would like to try the Manuthera 242C"
+      },
+      "seoTitleFr": "Lojer Tunisie — Mobilier Médical Scandinave de Rééducation",
+      "seoTitleEn": "Lojer Tunisia — Scandinavian Medical & Rehab Tables",
+      "seoDescriptionFr": "Table de rééducation 3D Manuthera 242 et tables de traitement d’ergonomie scandinave haut de gamme.",
+      "seoDescriptionEn": "Manuthera 242 3D mobilization table and ergonomic Finnish medical treatment tables."
+    },
+    "proicon": {
+      "breadcrumbName": "ProIcon",
+      "heroBadgeFr": "PROICON · DISTRIBUTEUR EXCLUSIF EN TUNISIE",
+      "heroBadgeEn": "PROICON · EXCLUSIVE DISTRIBUTOR IN TUNISIA",
+      "heroTitleFr": "L'électrostimulation EMS pour les salles, les studios et les kinés",
+      "heroTitleEn": "Wireless EMS training for gyms, studios, and physiotherapy clinics",
+      "heroSubtitleFr": "Des séances d'électrostimulation pilotées depuis une tablette, pour l'entraînement comme pour la rééducation.",
+      "heroSubtitleEn": "Tablet-controlled full-body electrostimulation sessions tailored for both athletic training and rehabilitation.",
+      "heroLayout": "split-6",
+      "heroTitleLarge": true,
+      "heroImageUrl": "/api/media/file/optimized/brand-proicon-hero.webp",
+      "heroImageAltFr": "Séance d'entraînement électrostimulation EMS avec PRO-icon",
+      "heroImageAltEn": "PRO-icon EMS wireless training session",
+      "heroImageFit": "cover",
+      "heroImageAspectClass": "16 / 10",
+      "contactBrandParam": "pro-icon",
+      "featureCards": [
+        {
+          "titleFr": "Piloté depuis une tablette",
+          "titleEn": "Controlled from a tablet",
+          "descriptionFr": "Programmes prêts à l'emploi.",
+          "descriptionEn": "Ready-to-run coaching and rehabilitation protocols via wireless tablet."
+        },
+        {
+          "titleFr": "Entraînement et rééducation",
+          "titleEn": "Training and rehabilitation",
+          "descriptionFr": "Une offre pour les salles et pour les cabinets.",
+          "descriptionEn": "Dual capability built for fitness clubs and physiotherapy practices."
+        },
+        {
+          "titleFr": "Un nouveau service à vendre",
+          "titleEn": "A high-margin new service",
+          "descriptionFr": "Une séance d'électrostimulation à proposer à vos clients, en complément de vos cours.",
+          "descriptionEn": "Offer 20-minute guided EMS sessions alongside your existing memberships or care plans."
+        }
+      ],
+      "devicesSectionTitleFr": "Le système",
+      "devicesSectionTitleEn": "The system",
+      "devicesLayout": "horizontal-list",
+      "audiences": [
+        {
+          "labelFr": "Salles de sport",
+          "labelEn": "Gyms & fitness studios",
+          "path": "/solutions-par-metier/salles-de-sport"
+        },
+        {
+          "labelFr": "Kinésithérapeutes",
+          "labelEn": "Physiotherapists",
+          "path": "/solutions-par-metier/kinesitherapeutes"
+        },
+        {
+          "labelFr": "Nutritionnistes",
+          "labelEn": "Nutritionists",
+          "path": "/solutions-par-metier/nutritionnistes"
+        },
+        {
+          "labelFr": "Centres d'amincissement",
+          "labelEn": "Slimming centers",
+          "path": "/solutions-par-metier/amincissement"
+        },
+        {
+          "labelFr": "Instituts esthétiques",
+          "labelEn": "Aesthetic institutes",
+          "path": "/solutions-par-metier/esthetique"
+        }
+      ],
+      "bottomCta": {
+        "titleFr": "Testez une séance PRO-icon EMS",
+        "titleEn": "Experience a PRO-icon EMS session",
+        "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+        "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+        "whatsappMessageFr": "Bonjour, je souhaite tester une séance PRO-icon EMS",
+        "whatsappMessageEn": "Hello, I would like to book a PRO-icon EMS demo session"
+      },
+      "seoTitleFr": "PRO-icon Tunisie — Électrostimulation EMS & BodySculpt",
+      "seoTitleEn": "PRO-icon Tunisia — Wireless EMS & BodySculpt Solutions",
+      "seoDescriptionFr": "Électrostimulation globale EMS sans fil et stimulation électromagnétique supramaximale de 7 Teslas.",
+      "seoDescriptionEn": "Wireless whole-body EMS training and high-intensity electromagnetic sculpting technologies."
+    }
+  },
+  "products": {
+    "inbody-970s": {
+      "brandId": "inbody",
+      "categoryId": "diagnostics",
+      "nameFr": "InBody 970S",
+      "nameEn": "InBody 970S",
+      "subtitleFr": "Le haut de gamme, pour les cliniques et la recherche.",
+      "subtitleEn": "Flagship clinical and research-grade body composition analyzer.",
+      "image": "/api/media/file/optimized/product-inbody-970s.webp",
+      "altImage": null,
+      "imageAltFr": "InBody 970S",
+      "imageAltEn": "InBody 970S",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Mesure",
+          "labelEn": "Measurement",
+          "valueFr": "30 impédances, 6 fréquences, 5 segments",
+          "valueEn": "30 impedances, 6 frequencies, 5 segments"
+        },
+        {
+          "labelFr": "Fréquences",
+          "labelEn": "Frequencies",
+          "valueFr": "5 kHz à 3 MHz",
+          "valueEn": "5 kHz to 3 MHz"
+        },
+        {
+          "labelFr": "Durée du test",
+          "labelEn": "Test duration",
+          "valueFr": "environ 50 secondes",
+          "valueEn": "approx. 50 seconds"
+        },
+        {
+          "labelFr": "Plage",
+          "labelEn": "Weight range",
+          "valueFr": "2 à 300 kg, dès 3 ans",
+          "valueEn": "2 to 300 kg, ages 3+"
+        },
+        {
+          "labelFr": "Dimensions / poids",
+          "labelEn": "Dimensions / weight",
+          "valueFr": "614 × 964 × 1139 mm, 45,1 kg",
+          "valueEn": "614 × 964 × 1139 mm, 45.1 kg"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 1
+    },
+    "inbody-770s": {
+      "brandId": "inbody",
+      "categoryId": "diagnostics",
+      "nameFr": "InBody 770S",
+      "nameEn": "InBody 770S",
+      "subtitleFr": "La nouvelle génération du 770, pour les cabinets et centres exigeants.",
+      "subtitleEn": "Next-generation 770 built for demanding clinics and medical centers.",
+      "image": "/api/media/file/optimized/product-inbody-770s.webp",
+      "altImage": null,
+      "imageAltFr": "InBody 770S",
+      "imageAltEn": "InBody 770S",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Mesure",
+          "labelEn": "Measurement",
+          "valueFr": "15 impédances, 5 fréquences, 5 segments",
+          "valueEn": "15 impedances, 5 frequencies, 5 segments"
+        },
+        {
+          "labelFr": "Fréquences",
+          "labelEn": "Frequencies",
+          "valueFr": "5, 50, 250, 500, 1000 kHz",
+          "valueEn": "5, 50, 250, 500, 1000 kHz"
+        },
+        {
+          "labelFr": "Durée du test",
+          "labelEn": "Test duration",
+          "valueFr": "environ 30 secondes",
+          "valueEn": "approx. 30 seconds"
+        },
+        {
+          "labelFr": "Plage",
+          "labelEn": "Weight range",
+          "valueFr": "1 à 270 kg, dès 3 ans",
+          "valueEn": "1 to 270 kg, ages 3+"
+        },
+        {
+          "labelFr": "Dimensions / poids",
+          "labelEn": "Dimensions / weight",
+          "valueFr": "520 × 854 × 1175 mm, 38 kg",
+          "valueEn": "520 × 854 × 1175 mm, 38 kg"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 2
+    },
+    "inbody-580": {
+      "brandId": "inbody",
+      "categoryId": "diagnostics",
+      "nameFr": "InBody 580",
+      "nameEn": "InBody 580",
+      "subtitleFr": "Le modèle premium pour les cabinets médicaux et de nutrition qui suivent leurs patients en détail.",
+      "subtitleEn": "The premium analyzer for medical and nutrition practices tracking patient progress in detail.",
+      "image": "/api/media/file/optimized/product-inbody-580s.webp",
+      "altImage": null,
+      "imageAltFr": "InBody 580",
+      "imageAltEn": "InBody 580",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Mesure",
+          "labelEn": "Measurement",
+          "valueFr": "20 impédances, 4 fréquences, 5 segments",
+          "valueEn": "20 impedances, 4 frequencies, 5 segments"
+        },
+        {
+          "labelFr": "Fréquences",
+          "labelEn": "Frequencies",
+          "valueFr": "5, 50, 250, 500 kHz",
+          "valueEn": "5, 50, 250, 500 kHz"
+        },
+        {
+          "labelFr": "Durée du test",
+          "labelEn": "Test duration",
+          "valueFr": "environ 30 secondes",
+          "valueEn": "approx. 30 seconds"
+        },
+        {
+          "labelFr": "Écran",
+          "labelEn": "Display",
+          "valueFr": "couleur tactile 10,1 pouces",
+          "valueEn": "10.1-inch color touchscreen"
+        },
+        {
+          "labelFr": "Dimensions / poids",
+          "labelEn": "Dimensions / weight",
+          "valueFr": "662 × 862 × 1124 mm, 24,4 kg",
+          "valueEn": "662 × 862 × 1124 mm, 24.4 kg"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 3
+    },
+    "inbody-380": {
+      "brandId": "inbody",
+      "categoryId": "diagnostics",
+      "nameFr": "InBody 380",
+      "nameEn": "InBody 380",
+      "subtitleFr": "Compact et complet, pour les cabinets et les salles de sport : eau corporelle et angle de phase inclus.",
+      "subtitleEn": "Compact and comprehensive for clinics and gyms: body water and phase angle included.",
+      "image": "/api/media/file/optimized/product-inbody-380.webp",
+      "altImage": null,
+      "imageAltFr": "InBody 380",
+      "imageAltEn": "InBody 380",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Mesure",
+          "labelEn": "Measurement",
+          "valueFr": "15 impédances, 3 fréquences, 5 segments",
+          "valueEn": "15 impedances, 3 frequencies, 5 segments"
+        },
+        {
+          "labelFr": "Fréquences",
+          "labelEn": "Frequencies",
+          "valueFr": "5, 50, 500 kHz",
+          "valueEn": "5, 50, 500 kHz"
+        },
+        {
+          "labelFr": "Durée du test",
+          "labelEn": "Test duration",
+          "valueFr": "30 secondes",
+          "valueEn": "30 seconds"
+        },
+        {
+          "labelFr": "Résultats clés",
+          "labelEn": "Key outputs",
+          "valueFr": "ratio ECW, angle de phase, masse musculaire, masse grasse",
+          "valueEn": "ECW ratio, phase angle, skeletal muscle mass, body fat"
+        },
+        {
+          "labelFr": "Dimensions / poids",
+          "labelEn": "Dimensions / weight",
+          "valueFr": "426 × 872 × 1070 mm, 16 kg",
+          "valueEn": "426 × 872 × 1070 mm, 16 kg"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 4
+    },
+    "inbody-270s": {
+      "brandId": "inbody",
+      "categoryId": "diagnostics",
+      "nameFr": "InBody 270S",
+      "nameEn": "InBody 270S",
+      "subtitleFr": "L'entrée de gamme, pour des bilans rapides en salle de sport ou en cabinet.",
+      "subtitleEn": "Fast, portable entry-level analyzer ideal for gyms and consultation practices.",
+      "image": "/api/media/file/optimized/product-inbody-270s.webp",
+      "altImage": null,
+      "imageAltFr": "InBody 270S",
+      "imageAltEn": "InBody 270S",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Mesure",
+          "labelEn": "Measurement",
+          "valueFr": "15 impédances, 3 fréquences, 5 segments",
+          "valueEn": "15 impedances, 3 frequencies, 5 segments"
+        },
+        {
+          "labelFr": "Fréquences",
+          "labelEn": "Frequencies",
+          "valueFr": "20, 50, 100 kHz",
+          "valueEn": "20, 50, 100 kHz"
+        },
+        {
+          "labelFr": "Durée du test",
+          "labelEn": "Test duration",
+          "valueFr": "environ 15 secondes",
+          "valueEn": "approx. 15 seconds"
+        },
+        {
+          "labelFr": "Plage",
+          "labelEn": "Weight range",
+          "valueFr": "2 à 250 kg, dès 3 ans",
+          "valueEn": "2 to 250 kg, ages 3+"
+        },
+        {
+          "labelFr": "Dimensions / poids",
+          "labelEn": "Dimensions / weight",
+          "valueFr": "356 × 796 × 995 mm, 13,4 kg",
+          "valueEn": "356 × 796 × 995 mm, 13.4 kg"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 5
+    },
+    "inbody-tensiometre": {
+      "brandId": "inbody",
+      "categoryId": "diagnostics",
+      "nameFr": "Tensiomètre InBody",
+      "nameEn": "InBody Blood Pressure Monitor",
+      "subtitleFr": "Tensiomètre clinique automatique haute précision, pour un suivi cardiovasculaire intégré.",
+      "subtitleEn": "High-precision automated clinical blood pressure monitor for integrated cardiovascular tracking.",
+      "image": "/api/media/file/optimized/product-inbody-tensiometre.webp",
+      "altImage": null,
+      "imageAltFr": "Tensiomètre InBody",
+      "imageAltEn": "InBody Blood Pressure Monitor",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Mesure",
+          "labelEn": "Measurement",
+          "valueFr": "Pression artérielle (systole, diastole) & pouls",
+          "valueEn": "Blood pressure (systolic, diastolic) & pulse rate"
+        },
+        {
+          "labelFr": "Technologie",
+          "labelEn": "Technology",
+          "valueFr": "Méthode oscillométrique professionnelle avec guidage",
+          "valueEn": "Professional guided oscillometric measurement"
+        },
+        {
+          "labelFr": "Écran",
+          "labelEn": "Display",
+          "valueFr": "Affichage numérique LED rétroéclairé haute lisibilité",
+          "valueEn": "High-visibility backlit digital LED display"
+        },
+        {
+          "labelFr": "Connectivité",
+          "labelEn": "Connectivity",
+          "valueFr": "Synchronisation automatique avec les analyseurs InBody",
+          "valueEn": "Automatic sync with InBody analyzers"
+        },
+        {
+          "labelFr": "Utilisation",
+          "labelEn": "Usage",
+          "valueFr": "Auto-mesure guidée pour cabinet, clinique & centre",
+          "valueEn": "Guided self-measurement for clinics, practices & centers"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 6
+    },
+    "inbody-ingrip": {
+      "brandId": "inbody",
+      "categoryId": "diagnostics",
+      "nameFr": "InGrip",
+      "nameEn": "InGrip",
+      "subtitleFr": "Dynamomètre numérique de préhension pour évaluer la force musculaire et dépister la sarcopénie.",
+      "subtitleEn": "Digital handgrip dynamometer to assess muscle strength and screen for sarcopenia.",
+      "image": "/api/media/file/optimized/product-inbody-ingrip.webp",
+      "altImage": null,
+      "imageAltFr": "InGrip",
+      "imageAltEn": "InGrip Handgrip Dynamometer",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Mesure",
+          "labelEn": "Measurement",
+          "valueFr": "Force de préhension digitale (Handgrip strength)",
+          "valueEn": "Digital handgrip strength"
+        },
+        {
+          "labelFr": "Plage",
+          "labelEn": "Range",
+          "valueFr": "Jusqu'à 100 kg avec haute précision numérique",
+          "valueEn": "Up to 100 kg with digital precision"
+        },
+        {
+          "labelFr": "Affichage",
+          "labelEn": "Display",
+          "valueFr": "Écran numérique instantané avec mémoire de résultat",
+          "valueEn": "Instant digital display with result memory"
+        },
+        {
+          "labelFr": "Connectivité",
+          "labelEn": "Connectivity",
+          "valueFr": "Synchronisation directe aux bilans InBody",
+          "valueEn": "Direct sync with InBody assessment reports"
+        },
+        {
+          "labelFr": "Indication",
+          "labelEn": "Indications",
+          "valueFr": "Dépistage sarcopénie, bilan de forme & rééducation",
+          "valueEn": "Sarcopenia screening, fitness assessment & rehab"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 7
+    },
+    "inbody-stadiometre": {
+      "brandId": "inbody",
+      "categoryId": "diagnostics",
+      "nameFr": "Stadiomètre InBody",
+      "nameEn": "InBody Digital Stadiometer",
+      "subtitleFr": "Stadiomètre numérique de précision pour une mesure automatique et exacte de la taille.",
+      "subtitleEn": "Precision digital ultrasonic stadiometer for fast, automated height measurement.",
+      "image": "/api/media/file/optimized/product-inbody-stadiometre.webp",
+      "altImage": null,
+      "imageAltFr": "Stadiomètre InBody",
+      "imageAltEn": "InBody Digital Stadiometer",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Technologie",
+          "labelEn": "Technology",
+          "valueFr": "Mesure automatique sans contact haute précision",
+          "valueEn": "High-precision automated contactless measurement"
+        },
+        {
+          "labelFr": "Plage de mesure",
+          "labelEn": "Measuring range",
+          "valueFr": "35 cm à 210 cm (précision ±1 mm)",
+          "valueEn": "35 cm to 210 cm (±1 mm accuracy)"
+        },
+        {
+          "labelFr": "Inclinomètre",
+          "labelEn": "Inclinometer",
+          "valueFr": "Ajustement automatique du niveau d'aplomb",
+          "valueEn": "Automatic plumb-level calibration"
+        },
+        {
+          "labelFr": "Connectivité",
+          "labelEn": "Connectivity",
+          "valueFr": "Transfert instantané vers l'analyseur InBody",
+          "valueEn": "Instant wireless transfer to InBody analyzer"
+        },
+        {
+          "labelFr": "Conception",
+          "labelEn": "Design",
+          "valueFr": "Structure autoportante, portable et ergonomique",
+          "valueEn": "Freestanding, portable, ergonomic frame"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 8
+    },
+    "humantecar-hcr1002": {
+      "brandId": "humantecar",
+      "categoryId": "tecar",
+      "nameFr": "HCR 1002 HydraFascia",
+      "nameEn": "HCR 1002 HydraFascia",
+      "subtitleFr": "Técarthérapie pour cabinets de kinésithérapie et plateaux de rééducation.",
+      "subtitleEn": "Tecar therapy system for physiotherapy clinics and rehabilitation departments.",
+      "image": "/api/media/file/optimized/product-hcr1002.webp",
+      "altImage": null,
+      "imageAltFr": "Appareil HCR 1002 HydraFascia Human Tecar",
+      "imageAltEn": "Human Tecar HCR 1002 HydraFascia device",
+      "imageFit": "cover",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Fréquence",
+          "labelEn": "Frequency",
+          "valueFr": "447 à 660 kHz (moyenne fréquence)",
+          "valueEn": "447 to 660 kHz (medium frequency)"
+        },
+        {
+          "labelFr": "Modes",
+          "labelEn": "Modes",
+          "valueFr": "capacitif et résistif",
+          "valueEn": "capacitive and resistive"
+        },
+        {
+          "labelFr": "Électrodes capacitives",
+          "labelEn": "Capacitive electrodes",
+          "valueFr": "5 tailles, Ø 30 à 60 mm",
+          "valueEn": "5 sizes, Ø 30 to 60 mm"
+        },
+        {
+          "labelFr": "Électrodes résistives",
+          "labelEn": "Resistive electrodes",
+          "valueFr": "4 tailles, Ø 35 à 90 mm",
+          "valueEn": "4 sizes, Ø 35 to 90 mm"
+        },
+        {
+          "labelFr": "Électrodes HydraFascia",
+          "labelEn": "HydraFascia electrodes",
+          "valueFr": "Lymphanova et Structuranova",
+          "valueEn": "Lymphanova and Structuranova"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 9
+    },
+    "omeo-cellutrim-954": {
+      "brandId": "omeoenergetica",
+      "categoryId": "therapeuthics",
+      "nameFr": "Cellutrim 954 — Visage & Corps",
+      "nameEn": "Cellutrim 954 — Face & Body",
+      "subtitleFr": "Une plateforme unique (avec Thermotrim) regroupant les protocoles Visage (Intensif, Combiné) et Corps (Body Sculpture, Cellulite, Jambes légères, Tonicité).",
+      "subtitleEn": "A unified platform (with Thermotrim) combining Facial protocols (Intensive, Combined) and Body programs (Body Sculpture, Cellulite, Light Legs, Firming).",
+      "image": "/api/media/file/optimized/product-omeo-facial.webp",
+      "altImage": "/api/media/file/optimized/product-omeo-body.webp",
+      "imageAltFr": "Cellutrim 954 — Visage & Corps",
+      "imageAltEn": "Cellutrim 954 — Face & Body application",
+      "imageFit": "cover",
+      "hasPhotoToggle": true,
+      "contactQueryParam": "care",
+      "specs": [
+        {
+          "labelFr": "Appareils",
+          "labelEn": "Devices",
+          "valueFr": "Cellutrim 954 et Thermotrim",
+          "valueEn": "Cellutrim 954 and Thermotrim"
+        },
+        {
+          "labelFr": "Zones & applications",
+          "labelEn": "Zones & applications",
+          "valueFr": "Visage (Intensif, Combiné) · Corps (fessiers, cuisses, bras, hanches)",
+          "valueEn": "Face (Intensive, Combined) · Body (glutes, thighs, arms, hips)"
+        },
+        {
+          "labelFr": "Modes & énergie",
+          "labelEn": "Modes & energy",
+          "valueFr": "capacitif et résistif · 3 niveaux d’énergie (bas, moyen, haut)",
+          "valueEn": "capacitive & resistive · 3 energy levels (low, medium, high)"
+        },
+        {
+          "labelFr": "Température de soin",
+          "labelEn": "Treatment temperature",
+          "valueFr": "37 à 37,5 °C, contrôlée par 2 capteurs",
+          "valueEn": "37 to 37.5°C, monitored by dual sensors"
+        },
+        {
+          "labelFr": "Protocoles Corps",
+          "labelEn": "Body protocols",
+          "valueFr": "Body Sculpture, Cellulite, Jambes légères, Tonicité",
+          "valueEn": "Body Sculpture, Cellulite, Light Legs, Firming"
+        },
+        {
+          "labelFr": "Durée",
+          "labelEn": "Duration",
+          "valueFr": "Visage : 30 min (intensif) ou 1 h (combiné) · Corps : 30 min à 1 h 30",
+          "valueEn": "Face: 30 min (intensive) or 1h (combined) · Body: 30 min to 1h30"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 10
+    },
+    "omeo-cosmetique": {
+      "brandId": "omeoenergetica",
+      "categoryId": "therapeuthics",
+      "nameFr": "Cosmétique professionnelle",
+      "nameEn": "Professional Skincare Line",
+      "subtitleFr": "Gamme visage, corps et solaire, pour la cabine et la revente.",
+      "subtitleEn": "Face, body, and sun-care range for treatment rooms and client retail.",
+      "image": "/api/media/file/optimized/product-omeo-cosmetique.webp",
+      "altImage": null,
+      "imageAltFr": "Gamme cosmétique professionnelle Omeoenergetica",
+      "imageAltEn": "Omeoenergetica professional skincare collection",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "care",
+      "specs": [
+        {
+          "labelFr": "Visage",
+          "labelEn": "Face",
+          "valueFr": "crèmes, sérums, masques, contour des yeux",
+          "valueEn": "creams, serums, masks, eye contour care"
+        },
+        {
+          "labelFr": "Corps",
+          "labelEn": "Body",
+          "valueFr": "laits, gommage, soins Liposolve",
+          "valueEn": "lotions, exfoliators, Liposolve treatments"
+        },
+        {
+          "labelFr": "Solaire",
+          "labelEn": "Sun care",
+          "valueFr": "laits SPF 15, 30 et 50, après-soleil",
+          "valueEn": "SPF 15, 30 & 50 lotions, after-sun care"
+        },
+        {
+          "labelFr": "En cabine",
+          "labelEn": "In-clinic",
+          "valueFr": "Émulsion Électrolytique, avec les appareils",
+          "valueEn": "Electrolytic Emulsion paired with devices"
+        },
+        {
+          "labelFr": "Vente",
+          "labelEn": "Distribution",
+          "valueFr": "réservée aux professionnels",
+          "valueEn": "exclusive to professionals"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 11
+    },
+    "zamar-z-one": {
+      "brandId": "zamar",
+      "categoryId": "cryo",
+      "nameFr": "Z-ONE",
+      "nameEn": "Z-ONE",
+      "subtitleFr": "Le plus compact : cryothérapie compressive portable, idéale au cabinet et sur le terrain.",
+      "subtitleEn": "Ultra-compact portable compressive cryotherapy unit ideal for clinic and pitch-side recovery.",
+      "image": "/api/media/file/optimized/product-zamar-zone.webp",
+      "altImage": null,
+      "imageAltFr": "Zamar Z-ONE",
+      "imageAltEn": "Zamar Z-ONE",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Température",
+          "labelEn": "Temperature",
+          "valueFr": "+5 à +15 °C",
+          "valueEn": "+5 to +15°C"
+        },
+        {
+          "labelFr": "Compression",
+          "labelEn": "Compression",
+          "valueFr": "40 / 60 / 80 mmHg",
+          "valueEn": "40 / 60 / 80 mmHg"
+        },
+        {
+          "labelFr": "Manchons simultanés",
+          "labelEn": "Simultaneous cuffs",
+          "valueFr": "jusqu'à 2",
+          "valueEn": "up to 2"
+        },
+        {
+          "labelFr": "Poids",
+          "labelEn": "Weight",
+          "valueFr": "9 kg",
+          "valueEn": "9 kg"
+        },
+        {
+          "labelFr": "Classe médicale",
+          "labelEn": "Medical class",
+          "valueFr": "IIa (CE)",
+          "valueEn": "Class IIa (CE)"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 12
+    },
+    "zamar-zc3": {
+      "brandId": "zamar",
+      "categoryId": "cryo",
+      "nameFr": "ZC3",
+      "nameEn": "ZC3",
+      "subtitleFr": "Chaud et froid en plusieurs phases, pour les cabinets et plateaux de rééducation.",
+      "subtitleEn": "Multi-phase hot and cold contrast therapy for rehabilitation centers and clinics.",
+      "image": "/api/media/file/optimized/product-zamar-zc3.webp",
+      "altImage": null,
+      "imageAltFr": "Zamar ZC3",
+      "imageAltEn": "Zamar ZC3",
+      "imageFit": "contain",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Température",
+          "labelEn": "Temperature",
+          "valueFr": "0 à +40 °C, chaud et froid",
+          "valueEn": "0 to +40°C, hot & cold"
+        },
+        {
+          "labelFr": "Compression",
+          "labelEn": "Compression",
+          "valueFr": "3 niveaux",
+          "valueEn": "3 levels"
+        },
+        {
+          "labelFr": "Manchons simultanés",
+          "labelEn": "Simultaneous cuffs",
+          "valueFr": "jusqu'à 2",
+          "valueEn": "up to 2"
+        },
+        {
+          "labelFr": "Écran",
+          "labelEn": "Display",
+          "valueFr": "tactile couleur 7 pouces",
+          "valueEn": "7-inch color touchscreen"
+        },
+        {
+          "labelFr": "Poids",
+          "labelEn": "Weight",
+          "valueFr": "14 kg",
+          "valueEn": "14 kg"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 13
+    },
+    "mad-up-pro": {
+      "brandId": "mad-up",
+      "categoryId": "therapeuthics",
+      "nameFr": "Mad-Up Pro",
+      "nameEn": "Mad-Up Pro",
+      "subtitleFr": "BFR pour cabinets, centres de rééducation et clubs.",
+      "subtitleEn": "Medical BFR system for physiotherapy clinics, rehab centers, and sports clubs.",
+      "image": "/api/media/file/optimized/product-madup-pro.webp",
+      "altImage": null,
+      "imageAltFr": "Appareil Mad-Up Pro BFR",
+      "imageAltEn": "Mad-Up Pro BFR device",
+      "imageFit": "cover",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Pression",
+          "labelEn": "Pressure",
+          "valueFr": "personnalisée (LOP), régulée en temps réel",
+          "valueEn": "personalized (LOP), real-time auto-regulation"
+        },
+        {
+          "labelFr": "Voies",
+          "labelEn": "Channels",
+          "valueFr": "2 : deux patients ou deux membres",
+          "valueEn": "2 independent channels (2 patients or 2 limbs)"
+        },
+        {
+          "labelFr": "Écran",
+          "labelEn": "Display",
+          "valueFr": "tactile 7 pouces, utilisable avec des gants",
+          "valueEn": "7-inch glove-compatible touchscreen"
+        },
+        {
+          "labelFr": "Autonomie",
+          "labelEn": "Battery life",
+          "valueFr": "plus de 4 h sur batterie",
+          "valueEn": "over 4 hours on internal battery"
+        },
+        {
+          "labelFr": "Sécurité",
+          "labelEn": "Safety",
+          "valueFr": "Dispositif médical certifié CE · calibration automatique",
+          "valueEn": "CE certified medical device · automatic LOP calibration"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 14
+    },
+    "lojer-manuthera-242c": {
+      "brandId": "lojer",
+      "categoryId": "tables",
+      "nameFr": "Manuthera 242C",
+      "nameEn": "Manuthera 242C",
+      "subtitleFr": "Table de mobilisation et de traitement.",
+      "subtitleEn": "3D mobilization and manual therapy treatment table.",
+      "image": "/api/media/file/optimized/product-lojer-manuthera.webp",
+      "altImage": null,
+      "imageAltFr": "Table de traitement Lojer Manuthera 242C dans un cabinet",
+      "imageAltEn": "Lojer Manuthera 242C treatment table in clinic",
+      "imageFit": "cover",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Dimensions",
+          "labelEn": "Dimensions",
+          "valueFr": "190 × 54 cm",
+          "valueEn": "190 × 54 cm"
+        },
+        {
+          "labelFr": "Hauteur",
+          "labelEn": "Height range",
+          "valueFr": "réglable de 51 à 106 cm",
+          "valueEn": "adjustable from 51 to 106 cm"
+        },
+        {
+          "labelFr": "Mobilisation",
+          "labelEn": "Mobilization",
+          "valueFr": "traction, flexion latérale 0-18°, rotation 0-30°",
+          "valueEn": "traction, lateral flexion 0-18°, rotation 0-30°"
+        },
+        {
+          "labelFr": "Motorisation",
+          "labelEn": "Motorization",
+          "valueFr": "2 vérins électriques 24V synchronisés",
+          "valueEn": "2 synchronized 24V electric actuators"
+        },
+        {
+          "labelFr": "Charge maximale",
+          "labelEn": "Safe working load",
+          "valueFr": "150 kg",
+          "valueEn": "150 kg"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 15
+    },
+    "proicon-ems": {
+      "brandId": "proicon",
+      "categoryId": "therapeuthics",
+      "nameFr": "PRO-icon EMS",
+      "nameEn": "PRO-icon EMS",
+      "subtitleFr": "Électrostimulation globale.",
+      "subtitleEn": "Wireless full-body electrostimulation.",
+      "image": "/api/media/file/optimized/product-proicon-ems.webp",
+      "altImage": null,
+      "imageAltFr": "Système PRO-icon EMS en studio",
+      "imageAltEn": "PRO-icon EMS system in studio",
+      "imageFit": "cover",
+      "hasPhotoToggle": false,
+      "contactQueryParam": "device",
+      "specs": [
+        {
+          "labelFr": "Système",
+          "labelEn": "System",
+          "valueFr": "combinaisons EMS et boîtiers sans fil",
+          "valueEn": "EMS suits with wireless impulse packs"
+        },
+        {
+          "labelFr": "Pilotage",
+          "labelEn": "Control",
+          "valueFr": "Via application compatible iOS et Android",
+          "valueEn": "Dedicated iOS and Android tablet app"
+        },
+        {
+          "labelFr": "Clients par séance",
+          "labelEn": "Clients per session",
+          "valueFr": "Jusqu'à 6 clients",
+          "valueEn": "Up to 6 clients simultaneously"
+        },
+        {
+          "labelFr": "Programmes",
+          "labelEn": "Programs",
+          "valueFr": "Tonification, hypertrophie, drainage...",
+          "valueEn": "Toning, hypertrophy, drainage, recovery..."
+        },
+        {
+          "labelFr": "Fabricant",
+          "labelEn": "Manufacturer",
+          "valueFr": "go-pro icon EMS GmbH, Vienne (Autriche)",
+          "valueEn": "go-pro icon EMS GmbH, Vienna (Austria)"
+        }
+      ],
+      "showInCustomLayout": true,
+      "order": 16
+    },
+    "inbody-270": {
+      "showInCustomLayout": false,
+      "order": 103
+    },
+    "inbody-bwa2": {
+      "showInCustomLayout": false,
+      "order": 104
+    },
+    "inbody-570": {
+      "showInCustomLayout": false,
+      "order": 102
+    },
+    "humantecar-vissman": {
+      "showInCustomLayout": false,
+      "order": 107
+    },
+    "omeo-anatomie-energetique": {
+      "showInCustomLayout": false,
+      "order": 108
+    },
+    "humantecar-synergist": {
+      "showInCustomLayout": false,
+      "order": 106
+    },
+    "lojer-capre": {
+      "showInCustomLayout": false,
+      "order": 112
+    },
+    "inbody-770": {
+      "showInCustomLayout": false,
+      "order": 101
+    },
+    "proicon-sculpt-pro": {
+      "showInCustomLayout": false,
+      "order": 114
+    },
+    "zamar-care": {
+      "showInCustomLayout": false,
+      "order": 109
+    }
+  }
+}
