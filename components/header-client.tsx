@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { usePathname as useNextPathname } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { useParams, useSelectedLayoutSegments } from 'next/navigation';
 import {
   Activity,
   Apple,
@@ -21,7 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { Link, usePathname } from '@/i18n/navigation';
+import { Link, getPathname } from '@/i18n/navigation';
 import { CmsLink } from '@/components/cms-link';
 import { CountryFlag } from '@/components/common/country-flag';
 import { localizePath, entityHref } from '@/lib/i18n/paths';
@@ -82,15 +82,57 @@ const PROFESSION_ICONS: Record<string, LucideIcon> = {
 const pick = (fr: string | null | undefined, en: string | null | undefined, isEn: boolean) =>
   isEn ? en || fr || '' : fr || en || '';
 
-export function HeaderClient({ locale, header: h, contact: c, mainLinks, extraLinks, professions, brands }: Props) {
+type SwitchHref = string | { pathname: string; params: { slug: string } };
+
+interface ViewProps extends Props {
+  /** Current URL path, or null while it is unknown (static shell of [slug] routes). */
+  rawPath: string | null;
+  switchHref: SwitchHref;
+}
+
+/**
+ * The URL is unknown while prerendering [slug] routes, so reading it must sit
+ * under Suspense or the build fails. The fallback is the full header minus the
+ * active-link highlight, so nothing shifts when the real one streams in.
+ */
+export function HeaderClient(props: Props) {
+  return (
+    <Suspense fallback={<HeaderView {...props} rawPath={null} switchHref="/" />}>
+      <HeaderWithPath {...props} />
+    </Suspense>
+  );
+}
+
+function HeaderWithPath(props: Props) {
+  // Built from route segments, not usePathname(): static pages are prerendered
+  // under their internal path (/about), so usePathname() would differ from the
+  // public URL (/a-propos) and bake wrong links into the HTML.
+  const segments = useSelectedLayoutSegments();
+  const { slug } = useParams<{ slug?: string }>();
+  const route = `/${(slug ? [...segments.slice(0, -1), '[slug]'] : segments).join('/')}`;
+  // Detail routes need their slug to build the URL; pages redirect to the locale's own slug.
+  const switchHref = slug ? { pathname: route, params: { slug } } : route;
+  const rawPath = getPathname({ href: switchHref as never, locale: props.locale });
+  return <HeaderView {...props} rawPath={rawPath} switchHref={switchHref} />;
+}
+
+function HeaderView({
+  locale,
+  header: h,
+  contact: c,
+  mainLinks,
+  extraLinks,
+  professions,
+  brands,
+  rawPath,
+  switchHref,
+}: ViewProps) {
   const isEn = locale === 'en';
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expanded, setExpanded] = useState<'metiers' | 'marques' | null>(null);
 
-  const rawPath = useNextPathname();
-  const intlPath = usePathname();
-  const path = rawPath.replace(/^\/en(?=\/|$)/, '') || '/';
+  const path = rawPath === null ? '' : rawPath.replace(/^\/en(?=\/|$)/, '') || '/';
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 20);
@@ -193,7 +235,7 @@ export function HeaderClient({ locale, header: h, contact: c, mainLinks, extraLi
         {(['fr', 'en'] as const).map((l) => (
           <Link
             key={l}
-            href={intlPath as never}
+            href={switchHref as never}
             locale={l}
             hrefLang={l}
             aria-current={locale === l ? 'page' : undefined}
