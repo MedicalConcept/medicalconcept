@@ -138,8 +138,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {tt(
-                  'Démonstration dans votre établissement, formation incluse, SAV le jour même ou sous 24 h.',
-                  'On-site demos at your facility, included clinical training, same-day or under 24h after-sales response.'
+                  'Démonstration dans votre établissement, formation incluse, SAV sous 24-48 h.',
+                  'On-site demos at your facility, included clinical training, 24-48h after-sales response.'
                 )}
               </p>
             </div>

@@ -97,7 +97,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
     },
     {
       icon: ICONS.sav,
-      title: tt('Le SAV sous 24 h', '24h after-sales support'),
+      title: tt('Le SAV sous 24-48 h', '24-48h after-sales support'),
       text: tt(
         'Notre technicien intervient le jour même dans la plupart des cas. Garantie 2 ans.',
         'Our technician intervenes the same day in most cases. 2-year warranty included.'
@@ -153,8 +153,8 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
     {
       title: tt('Le suivi', 'Ongoing follow-up'),
       text: tt(
-        'SAV sous 24 h, garantie 2 ans, et un pack marketing offert pour chaque achat de nos solutions.',
-        '24h technical support, 2-year warranty, and a complimentary marketing pack with every purchase.'
+        'SAV sous 24-48 h, garantie 2 ans, et un pack marketing offert pour chaque achat de nos solutions.',
+        '24-48h technical support, 2-year warranty, and a complimentary marketing pack with every purchase.'
       ),
     },
   ];
