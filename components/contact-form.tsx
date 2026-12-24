@@ -86,17 +86,6 @@ export function ContactForm({
     }
 
     try {
-      try {
-        localStorage.setItem(
-          'medical_concept_last_submission',
-          JSON.stringify({
-            ...formData,
-            submittedAt: new Date().toISOString(),
-            referenceId: `MC-${Date.now().toString().slice(-6)}`,
-          })
-        );
-      } catch {}
-
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
