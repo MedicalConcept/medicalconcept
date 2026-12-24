@@ -5,6 +5,7 @@ import { CtaBanner } from '@/components/common/cta-banner';
 import { PageHero } from '@/components/common/page-hero';
 import { SocialIcon } from '@/components/common/social-icons';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
+import { InstagramSection } from '@/components/instagram-section';
 import { ArticleGrid } from '@/components/listing/article-grid';
 import { EventCard } from '@/components/listing/event-card';
 import { articleTime, getEventsTimeline } from '@/lib/events';
@@ -116,6 +117,8 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
+
+      <InstagramSection locale={loc} />
 
       {/* Social accounts */}
       {socials.length > 0 && (

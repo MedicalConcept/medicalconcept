@@ -13,6 +13,9 @@
 # legacy data
 /legacy-data
 
+# runtime data (Instagram token and photos)
+/.data
+
 # testing
 /coverage
 
