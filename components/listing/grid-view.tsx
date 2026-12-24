@@ -9,21 +9,22 @@ const STORAGE_KEY = 'mc-grid-columns';
 
 /**
  * Grid density preference, persisted across listing pages. `defaultValue` is
- * only used until the visitor picks a layout (stored in localStorage).
+ * only used until the visitor picks a layout (stored in localStorage). Pass a
+ * `storageKey` for a list that should remember its own layout.
  */
-export function useGridColumns(defaultValue: GridColumns) {
+export function useGridColumns(defaultValue: GridColumns, storageKey = STORAGE_KEY) {
   const [cols, setCols] = useState<GridColumns>(defaultValue);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
+    const saved = window.localStorage.getItem(storageKey);
     if (saved === '1' || saved === '2' || saved === '3') {
       setCols(Number(saved) as GridColumns);
     }
-  }, []);
+  }, [storageKey]);
 
   const update = (next: GridColumns) => {
     setCols(next);
-    window.localStorage.setItem(STORAGE_KEY, String(next));
+    window.localStorage.setItem(storageKey, String(next));
   };
 
   return [cols, update] as const;
