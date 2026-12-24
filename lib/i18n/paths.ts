@@ -13,6 +13,8 @@ const FR_TO_EN: Record<string, string> = {
   '/a-propos': '/about',
   '/pourquoi-medical-concept': '/why-medical-concept',
   '/sav-garantie': '/after-sales-warranty',
+  '/temoignages': '/testimonials',
+  '/references': '/testimonials',
   '/mentions-legales': '/legal-notice',
   '/confidentialite': '/privacy-policy',
   '/merci': '/thank-you',

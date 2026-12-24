@@ -1,13 +1,13 @@
 {
-    "home": "Home",
-    "solutions": "Solutions by profession",
-    "brands": "Brands",
-    "references": "References",
-    "news": "News",
-    "blog": "Blog",
-    "events": "Events",
-    "about": "About",
-    "sav": "After-sales",
-    "warranty": "After-sales & warranty",
-    "contact": "Contact"
+  "home": "Home",
+  "solutions": "Solutions by profession",
+  "brands": "Brands",
+  "references": "Testimonials",
+  "news": "News",
+  "blog": "Blog",
+  "events": "Events",
+  "about": "About",
+  "sav": "After-sales",
+  "warranty": "After-sales & warranty",
+  "contact": "Contact"
 }
