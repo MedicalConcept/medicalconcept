@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ImageOff } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SECTOR_TABS, type ProfessionSector } from '@/lib/professions-meta';
 import { GRID_COLS_CLASS, GridViewToggle, useGridColumns } from '@/components/listing/grid-view';
@@ -88,22 +88,28 @@ export function SolutionsExplorer({ items, isEn, recommendedPrefix }: Props) {
                 cols === 1 ? 'md:aspect-auto md:w-2/5 md:self-stretch' : ''
               }`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={item.image}
-                srcSet={item.srcSet}
-                sizes={
-                  cols === 1
-                    ? '(max-width: 768px) 100vw, 40vw'
-                    : cols === 2
-                      ? '(max-width: 768px) 100vw, 50vw'
-                      : '(max-width: 768px) 100vw, 33vw'
-                }
-                alt={item.title}
-                className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              />
+              {item.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={item.image}
+                  srcSet={item.srcSet}
+                  sizes={
+                    cols === 1
+                      ? '(max-width: 768px) 100vw, 40vw'
+                      : cols === 2
+                        ? '(max-width: 768px) 100vw, 50vw'
+                        : '(max-width: 768px) 100vw, 33vw'
+                  }
+                  alt={item.title}
+                  className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center text-slate-300">
+                  <ImageOff className="h-10 w-10" aria-hidden="true" />
+                </div>
+              )}
             </Link>
 
             <div className="flex flex-1 flex-col justify-between space-y-5 p-6">

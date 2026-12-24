@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ImageOff } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { CmsLink } from '@/components/cms-link';
 import { CountryFlag } from '@/components/common/country-flag';
@@ -79,21 +80,27 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
                 cols === 1 ? 'md:aspect-auto md:w-2/5 md:self-stretch' : ''
               }`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={b.image}
-                srcSet={b.srcSet}
-                sizes={
-                  cols === 1
-                    ? '(max-width: 768px) 100vw, 40vw'
-                    : cols === 2
-                      ? '(max-width: 768px) 100vw, 50vw'
-                      : '(max-width: 768px) 100vw, 33vw'
-                }
-                alt={`${b.name} — ${b.categoryLabel}`}
-                className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                loading="lazy"
-              />
+              {b.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={b.image}
+                  srcSet={b.srcSet}
+                  sizes={
+                    cols === 1
+                      ? '(max-width: 768px) 100vw, 40vw'
+                      : cols === 2
+                        ? '(max-width: 768px) 100vw, 50vw'
+                        : '(max-width: 768px) 100vw, 33vw'
+                  }
+                  alt={`${b.name} — ${b.categoryLabel}`}
+                  className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center text-slate-300">
+                  <ImageOff className="h-10 w-10" aria-hidden="true" />
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent" />
               <div
                 className={`absolute left-4 top-4 flex h-11 items-center justify-center rounded-xl border border-slate-200/80 bg-white/95 px-3.5 py-2 shadow-sm ${
