@@ -97,18 +97,20 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
   const details = (p: Product) => {
     const features = list(p.keyFeaturesFr, p.keyFeaturesEn);
     const indications = list(p.clinicalIndicationsFr, p.clinicalIndicationsEn);
-    // Without extra content the sheet would only repeat the card.
-    if (!features.length && !indications.length) return null;
+    const description = pick(p.descriptionFr, p.descriptionEn, locale) || pick(p.subtitleFr, p.subtitleEn, locale);
+    const name = pick(p.nameFr, p.nameEn, locale);
+    if (!description && !features.length && !indications.length && !arr(p.specs).length) return null;
     const heading = 'mb-2.5 text-xs font-bold uppercase tracking-wider text-[#102B3B]';
     return (
       <ProductDetails
-        name={pick(p.nameFr, p.nameEn, locale)}
+        name={name}
         category={pick(p.categoryFr, p.categoryEn, locale)}
         buttonLabel={tt('Plus de détails', 'More details')}
         closeLabel={tt('Fermer', 'Close')}
       >
         <div className="space-y-6 p-6 text-sm text-slate-700">
-          <p className="leading-relaxed">{pick(p.descriptionFr, p.descriptionEn, locale)}</p>
+          <div className="relative h-56 overflow-hidden rounded-xl border border-slate-100 bg-white sm:h-72">{photo(p)}</div>
+          {description && <p className="leading-relaxed">{description}</p>}
           {features.length > 0 && (
             <div>
               <h4 className={heading}>{tt('Points forts', 'Key features')}</h4>
@@ -122,10 +124,12 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
               </ul>
             </div>
           )}
-          <div>
-            <h4 className={heading}>{tt('Caractéristiques techniques', 'Technical specifications')}</h4>
-            {specs(p)}
-          </div>
+          {arr(p.specs).length > 0 && (
+            <div>
+              <h4 className={heading}>{tt('Caractéristiques techniques', 'Technical specifications')}</h4>
+              {specs(p)}
+            </div>
+          )}
           {indications.length > 0 && (
             <div>
               <h4 className={heading}>{tt('Indications', 'Indications')}</h4>
@@ -140,6 +144,13 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
             <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
             {tt('Garantie 2 ans · SAV en Tunisie · Formation sur site', '2-year warranty · After-sales support in Tunisia · On-site training')}
           </p>
+          <div className="flex flex-wrap gap-3">
+            <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={PRIMARY}>
+              {tt('Nous contacter', 'Contact us')}
+              <span className="sr-only"> : {name}</span>
+            </CmsLink>
+            {b.externalSiteUrl && <OutsideLink href={b.externalSiteUrl}>{siteLabel}</OutsideLink>}
+          </div>
         </div>
       </ProductDetails>
     );
