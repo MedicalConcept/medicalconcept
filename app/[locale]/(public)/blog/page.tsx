@@ -7,6 +7,7 @@ import { SocialIcon } from '@/components/common/social-icons';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
 import { InstagramSection } from '@/components/instagram-section';
 import { ArticleGrid } from '@/components/listing/article-grid';
+import { FeaturedArticles } from '@/components/listing/featured-articles';
 import { EventCard } from '@/components/listing/event-card';
 import { articleTime, getEventsTimeline } from '@/lib/events';
 import { getAllArticles, getContact, getMediaVariants, getPageBySystemKey } from '@/lib/queries';
@@ -46,8 +47,8 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 
   // Event recaps have their own section below.
   const articles = allArticles.filter((a) => a.type === 'article').sort((a, b) => articleTime(b) - articleTime(a));
-  const flagged = articles.filter((a) => a.featured).slice(0, 3);
-  const featured = flagged.length ? flagged : articles.slice(0, 3);
+  // Articles marked as featured come first; recent ones fill the four places.
+  const featured = [...articles.filter((a) => a.featured), ...articles.filter((a) => !a.featured)].slice(0, 4);
   const latest = articles.filter((a) => !featured.includes(a)).slice(0, 3);
   const events = [...upcoming, ...past].slice(0, 3);
 
@@ -74,7 +75,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       {/* Featured */}
       <section className="mx-auto max-w-7xl space-y-6 px-4 py-12 sm:py-16 md:px-8">
         <h2 className={h2}>{tt('À la une', 'Featured')}</h2>
-        <ArticleGrid articles={featured} locale={loc} variants={variants} showFeatured={false} />
+        <FeaturedArticles articles={featured} locale={loc} variants={variants} />
       </section>
 
       {/* Latest */}
