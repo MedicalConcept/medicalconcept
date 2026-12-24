@@ -32,6 +32,17 @@ const nextConfig: NextConfig = {
       ['/en/references', '/en/testimonials'],
       ['/en/trainings', '/en/events'],
       ['/en/events-and-trainings', '/en/events'],
+      ['/metiers', '/solutions-par-metier'],
+      ['/metiers/:slug', '/solutions-par-metier/:slug'],
+      ['/en/professions', '/en/solutions-by-profession'],
+      ['/en/professions/:slug', '/en/solutions-by-profession/:slug'],
+      ['/sav', '/sav-garantie'],
+      ['/support-technique', '/sav-garantie'],
+      ['/en/sav', '/en/after-sales-warranty'],
+      ['/en/support', '/en/after-sales-warranty'],
+      ['/en/why-us', '/en/why-medical-concept'],
+      ['/en/legal', '/en/legal-notice'],
+      ['/en/privacy', '/en/privacy-policy'],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
   },
   experimental: {
