@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { CmsLink } from '@/components/cms-link';
 import { ContactForm } from '@/components/contact-form';
 import { AnimatedCounter } from '@/components/common/animated-counter';
+import { LogoMarquee } from '@/components/common/logo-marquee';
 import { CountryFlag } from '@/components/common/country-flag';
 import { getHomepage, getHeroSlider, getContact, getProfessions, getBrands } from '@/lib/queries';
 import { pick } from '@/lib/i18n/pick';
@@ -285,7 +286,7 @@ function Stats({ hp, locale }: { hp: Json; locale: AppLocale }) {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:gap-8 md:grid-cols-4 md:px-8 lg:gap-10">
         {items.map((st: Json) => (
           <div key={st.id}>
-            <p className="text-3xl font-extrabold tracking-tight text-[#38BDF8] tabular-nums sm:text-5xl md:text-6xl">
+            <p className="whitespace-nowrap text-3xl font-extrabold tracking-tight text-[#38BDF8] tabular-nums sm:text-5xl md:text-4xl lg:text-5xl xl:text-6xl">
               {typeof st.value === 'number' ? (
                 <AnimatedCounter end={st.value} prefix={st.prefix ?? ''} suffix={st.suffix ?? ''} />
               ) : (
@@ -345,27 +346,7 @@ function Partners({ hp, locale }: { hp: Json; locale: AppLocale }) {
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-7xl overflow-hidden px-4 py-4 md:px-8">
-        <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-16 bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/65 to-transparent backdrop-blur-[1.5px] sm:w-32" />
-        <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-16 bg-gradient-to-l from-[#F8FAFC] via-[#F8FAFC]/65 to-transparent backdrop-blur-[1.5px] sm:w-32" />
-
-        <div className="animate-marquee-logos flex items-center gap-4 sm:gap-5">
-          {[...logos, ...logos].map((logo: Json, idx: number) => (
-            <div
-              key={`partner-logo-${logo.id}-${idx}`}
-              className="flex h-[148px] w-[126px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-2 shadow-xs transition-all duration-300 hover:border-[#007DA5]/40 hover:shadow-md group sm:h-[172px] sm:w-[148px]"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={logo.src}
-                alt={pick(logo.altFr, logo.altEn, locale)}
-                className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+      <LogoMarquee logos={logos} locale={locale} />
     </section>
   );
 }
@@ -398,7 +379,7 @@ function Testimonials({ hp, locale }: { hp: Json; locale: AppLocale }) {
                   {t.initials || '—'}
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold text-[#102B3B]">{t.name}</span>
+                  <span className="block text-sm font-semibold text-[#102B3B]">{pick(t.name, t.nameEn, locale)}</span>
                   <span className="block text-xs text-slate-500">
                     {pick(t.roleFr, t.roleEn, locale)}
                     {t.specialtyFr ? ` — ${pick(t.specialtyFr, t.specialtyEn, locale)}` : ''}
@@ -441,7 +422,7 @@ function News({ hp, locale }: { hp: Json; locale: AppLocale }) {
         {cards.map((card: Json) => (
           <Link
             key={card.id}
-            href={entityHref('article', card.slug, card.slug, locale)}
+            href={entityHref('article', card.slug, card.slugEn || card.slug, locale)}
             className="group overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md"
           >
             {card.imageUrl && (
