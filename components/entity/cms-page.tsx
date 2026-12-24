@@ -1,5 +1,6 @@
 import sanitizeHtml from 'sanitize-html';
 import { CmsLink } from '@/components/cms-link';
+import { PageHero } from '@/components/common/page-hero';
 import { pick } from '@/lib/i18n/pick';
 import { localizePath } from '@/lib/i18n/paths';
 import type { AppLocale } from '@/i18n/routing';
@@ -191,36 +192,31 @@ export function CmsPage({ page, locale }: { page: any; locale: AppLocale }) {
     .filter((b: Json) => b.active !== false)
     .sort((a: Json, b: Json) => (a.order ?? 0) - (b.order ?? 0));
 
+  const title = pick(p.titleFr, p.titleEn, locale);
+
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 md:px-8 md:py-14">
+    <>
       {/* Page hero */}
-      {(pick(p.heroBadgeFr, p.heroBadgeEn, locale) || pick(p.titleFr, p.titleEn, locale)) && (
-        <header className="space-y-3 text-center">
-          {pick(p.heroBadgeFr, p.heroBadgeEn, locale) && (
-            <span className="inline-block rounded-full bg-[#007DA5]/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-[#007DA5]">
-              {pick(p.heroBadgeFr, p.heroBadgeEn, locale)}
-            </span>
-          )}
-          <h1 className="text-3xl font-bold text-[#102B3B] md:text-4xl">
-            {pick(p.titleFr, p.titleEn, locale)}
-          </h1>
-          {pick(p.subtitleFr, p.subtitleEn, locale) && (
-            <p className="mx-auto max-w-2xl text-lg text-slate-600">
-              {pick(p.subtitleFr, p.subtitleEn, locale)}
-            </p>
-          )}
-        </header>
+      {title && (
+        <PageHero
+          badge={pick(p.heroBadgeFr, p.heroBadgeEn, locale)}
+          title={title}
+          subtitle={pick(p.subtitleFr, p.subtitleEn, locale)}
+          crumbs={[{ label: locale === 'en' ? 'Home' : 'Accueil', href: '/' }, { label: title }]}
+        />
       )}
 
-      {/* Body HTML */}
-      {pick(p.bodyHtmlFr, p.bodyHtmlEn, locale) && (
-        <Rich html={pick(p.bodyHtmlFr, p.bodyHtmlEn, locale)} className="prose max-w-none text-slate-600" />
-      )}
+      <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 md:px-8 md:py-14">
+        {/* Body HTML */}
+        {pick(p.bodyHtmlFr, p.bodyHtmlEn, locale) && (
+          <Rich html={pick(p.bodyHtmlFr, p.bodyHtmlEn, locale)} className="prose max-w-none text-slate-600" />
+        )}
 
-      {/* Blocks */}
-      {blocks.map((b: Json) => (
-        <Block key={b.id} block={b} locale={locale} />
-      ))}
-    </div>
+        {/* Blocks */}
+        {blocks.map((b: Json) => (
+          <Block key={b.id} block={b} locale={locale} />
+        ))}
+      </div>
+    </>
   );
 }

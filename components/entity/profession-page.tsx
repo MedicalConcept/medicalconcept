@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CmsLink } from '@/components/cms-link';
-import { getProductsByIds, getBrands } from '@/lib/queries';
+import { PageHero } from '@/components/common/page-hero';
+import { getProductsByIds, getBrands, getContact } from '@/lib/queries';
 import { pick } from '@/lib/i18n/pick';
 import { localizePath, entityHref } from '@/lib/i18n/paths';
 import type { AppLocale } from '@/i18n/routing';
@@ -12,57 +13,65 @@ const strArr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typ
 /** Profession detail page — /{slugFr|slugEn} */
 export async function ProfessionPage({ profession, locale }: { profession: any; locale: AppLocale }) {
   const p = profession as any;
-  const recommendedProducts = await getProductsByIds(arr(p.recommendedDeviceIds).map(String));
+  const [recommendedProducts, contact] = await Promise.all([
+    getProductsByIds(arr(p.recommendedDeviceIds).map(String)),
+    getContact(),
+  ]);
   const brands = p.recommendedBrandIds?.length ? await getBrands() : [];
   const recommendedBrands = brands.filter((b) => strArr(p.recommendedBrandIds).includes(b.id));
 
   const heroImage = p.heroImageUrl || p.coverImageUrl;
+  const isEn = locale === 'en';
+  const name = pick(p.nameFr, p.nameEn, locale);
+  const ctaLabel = pick(p.heroCtaLabelFr, p.heroCtaLabelEn, locale) || (isEn ? 'Request a demo' : 'Demander une démo');
+  const ctaUrl = p.heroCtaUrl || `/contact?profession=${encodeURIComponent(p.nameFr || name)}&type=demo`;
+  const whatsapp = String(contact?.whatsapp || '').replace(/\D/g, '');
+  const whatsappIntro = pick(p.whatsappIntroFr, p.whatsappIntroEn, locale);
 
   return (
     <article>
       {/* Hero */}
-      <section className="bg-[#102B3B] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20">
-          {pick(p.heroBadgeFr, p.heroBadgeEn, locale) && (
-            <span className="mb-3 inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-[#4FC3E8]">
-              {pick(p.heroBadgeFr, p.heroBadgeEn, locale)}
-            </span>
-          )}
-          <div className="grid items-center gap-8 md:grid-cols-2">
-            <div>
-              <h1 className="text-3xl font-bold md:text-4xl">
-                {pick(p.heroHeadlineFr || p.nameFr, p.heroHeadlineEn || p.nameEn, locale)}
-              </h1>
-              {pick(p.heroSubheadlineFr, p.heroSubheadlineEn, locale) && (
-                <p className="mt-4 text-slate-300">{pick(p.heroSubheadlineFr, p.heroSubheadlineEn, locale)}</p>
-              )}
-              <div className="mt-6 flex flex-wrap gap-3">
-                {p.heroCtaUrl && pick(p.heroCtaLabelFr, p.heroCtaLabelEn, locale) && (
-                  <CmsLink
-                    href={localizePath(p.heroCtaUrl, locale)}
-                    className="rounded-md bg-[#007DA5] px-6 py-3 text-sm font-semibold hover:bg-[#006589]"
-                  >
-                    {pick(p.heroCtaLabelFr, p.heroCtaLabelEn, locale)}
-                  </CmsLink>
-                )}
-                {pick(p.whatsappIntroFr, p.whatsappIntroEn, locale) && (
-                  <span className="rounded-md border border-white/30 px-6 py-3 text-sm text-slate-200">
-                    {pick(p.whatsappIntroFr, p.whatsappIntroEn, locale)}
-                  </span>
-                )}
-              </div>
-            </div>
-            {heroImage && (
-              // eslint-disable-next-line @next/next/no-img-element
+      <PageHero
+        badge={pick(p.heroBadgeFr, p.heroBadgeEn, locale)}
+        title={pick(p.heroHeadlineFr || p.nameFr, p.heroHeadlineEn || p.nameEn, locale)}
+        subtitle={pick(p.heroSubheadlineFr, p.heroSubheadlineEn, locale)}
+        crumbs={[
+          { label: isEn ? 'Home' : 'Accueil', href: '/' },
+          { label: isEn ? 'Solutions by profession' : 'Solutions par métier', href: '/solutions' },
+          { label: name },
+        ]}
+        media={
+          heroImage && (
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={heroImage}
                 alt={pick(p.heroImageAltFr, p.heroImageAltEn, locale)}
-                className="mx-auto max-h-80 w-full rounded-xl object-cover"
+                className="h-full w-full object-cover"
               />
-            )}
-          </div>
+            </div>
+          )
+        }
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <CmsLink
+            href={localizePath(ctaUrl, locale)}
+            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#007DA5] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#006687]"
+          >
+            {ctaLabel}
+          </CmsLink>
+          {whatsapp && (
+            <a
+              href={`https://wa.me/${whatsapp}${whatsappIntro ? `?text=${encodeURIComponent(whatsappIntro)}` : ''}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#007DA5] bg-white/60 px-6 py-3 text-sm font-semibold text-[#007DA5] transition-colors hover:bg-sky-50"
+            >
+              WhatsApp
+            </a>
+          )}
         </div>
-      </section>
+      </PageHero>
 
       {/* Overview */}
       {pick(p.overviewFr, p.overviewEn, locale) && (

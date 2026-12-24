@@ -4,6 +4,7 @@ import { mediaSrcSet } from '@/lib/media';
 import { pick } from '@/lib/i18n/pick';
 import { entityHref } from '@/lib/i18n/paths';
 import { Link } from '@/i18n/navigation';
+import { PageHero } from '@/components/common/page-hero';
 import { BrandsExplorer, type BrandCardData } from '@/components/listing/brands-explorer';
 import type { AppLocale } from '@/i18n/routing';
 
@@ -98,44 +99,34 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
   return (
     <div className="pb-0">
       {/* Hero */}
-      <section className="border-b border-slate-200/60 bg-[#f0f6fa] pb-12 pt-8 sm:pb-14">
-        <div className="mx-auto max-w-7xl space-y-5 px-4 md:px-8">
-          <nav className="flex items-center gap-2 text-xs text-slate-500" aria-label="Breadcrumb">
-            <Link href="/" className="text-[#007DA5] hover:underline">
-              {isEn ? 'Home' : 'Accueil'}
-            </Link>
-            <span className="text-slate-400">›</span>
-            <span className="font-medium text-slate-700">{isEn ? 'Our brands' : 'Nos marques'}</span>
-          </nav>
-
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#007DA5]">{badge}</p>
-            <h1 className="text-balance text-3xl font-extrabold leading-[1.18] tracking-tight text-[#102B3B] sm:text-4xl md:text-[40px]">
-              {title}
-            </h1>
-            <p className="max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base">{subtitle}</p>
-
-            <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
-              {whatsapp && (
-                <a
-                  href={`https://wa.me/${whatsapp}?text=${waText}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1eb856]"
-                >
-                  WhatsApp {whatsappDisplay}
-                </a>
-              )}
-              <Link
-                href="/solutions"
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#102B3B] transition-colors hover:bg-slate-50"
-              >
-                {isEn ? 'Explore by profession' : 'Explorer par métier'}
-              </Link>
-            </div>
-          </div>
+      <PageHero
+        badge={badge}
+        title={title}
+        subtitle={subtitle}
+        crumbs={[
+          { label: isEn ? 'Home' : 'Accueil', href: '/' },
+          { label: isEn ? 'Our brands' : 'Nos marques' },
+        ]}
+      >
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          {whatsapp && (
+            <a
+              href={`https://wa.me/${whatsapp}?text=${waText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1eb856]"
+            >
+              WhatsApp {whatsappDisplay}
+            </a>
+          )}
+          <Link
+            href="/solutions"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#102B3B] transition-colors hover:bg-slate-50"
+          >
+            {isEn ? 'Explore by profession' : 'Explorer par métier'}
+          </Link>
         </div>
-      </section>
+      </PageHero>
 
       {/* Brands explorer (filter + grid) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:py-16 md:px-8">

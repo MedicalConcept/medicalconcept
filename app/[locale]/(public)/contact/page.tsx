@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import sanitizeHtml from 'sanitize-html';
 import { ContactForm } from '@/components/contact-form';
+import { PageHero } from '@/components/common/page-hero';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
 import { SocialIcon } from '@/components/common/social-icons';
 import {
@@ -107,26 +108,15 @@ export default async function ContactPage({
   return (
     <div className="bg-white min-h-screen">
       {/* Hero — static, prerendered */}
-      <section className="bg-[#f4f8fa] py-8 md:py-12 border-b border-slate-200/60 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-4">
-          <nav className="text-xs text-[#007DA5] font-medium flex items-center gap-1.5">
-            <Link href="/" className="hover:underline">{tt('Accueil', 'Home')}</Link>
-            <span className="text-slate-400">·</span>
-            <span className="text-slate-600">{tt('Contact et SAV', 'Contact & Support')}</span>
-          </nav>
-          <div className="max-w-3xl space-y-3">
-            {heroBadge && (
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#007DA5] uppercase tracking-wider">
-                {heroBadge}
-              </div>
-            )}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#102B3B] tracking-tight text-balance">
-              {heroTitle}
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{heroSubtitle}</p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        badge={heroBadge}
+        title={heroTitle}
+        subtitle={heroSubtitle}
+        crumbs={[
+          { label: tt('Accueil', 'Home'), href: '/' },
+          { label: tt('Contact et SAV', 'Contact & Support') },
+        ]}
+      />
 
       {/* Dynamic section — reads searchParams (prefill + SAV redirect), streams in */}
       <Suspense fallback={<ContactSkeleton />}>

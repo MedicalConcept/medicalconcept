@@ -4,8 +4,8 @@ import { mediaSrcSet } from '@/lib/media';
 import { pick } from '@/lib/i18n/pick';
 import { localizePath, entityHref } from '@/lib/i18n/paths';
 import { PROFESSIONS_META } from '@/lib/professions-meta';
-import { Link } from '@/i18n/navigation';
 import { CmsLink } from '@/components/cms-link';
+import { PageHero } from '@/components/common/page-hero';
 import { SolutionsExplorer, type SolutionCardItem } from '@/components/listing/solutions-explorer';
 import type { AppLocale } from '@/i18n/routing';
 
@@ -73,6 +73,19 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
     };
   });
 
+  const badge =
+    pick(page?.heroBadgeFr, page?.heroBadgeEn, loc) ||
+    (isEn
+      ? `${items.length} specialties · Turnkey clinical support`
+      : `${items.length} spécialités · Accompagnement clé en main`);
+  const title =
+    pick(page?.titleFr, page?.titleEn, loc) || (isEn ? 'Solutions by profession' : 'Solutions par métier');
+  const subtitle =
+    pick(page?.subtitleFr, page?.subtitleEn, loc) ||
+    (isEn
+      ? 'Select your specialty to discover equipment tailored to your clinical, sports, or aesthetic practice across all our partner brands.'
+      : 'Sélectionnez votre spécialité pour découvrir les équipements adaptés à votre pratique clinique, sportive ou esthétique, toutes marques confondues.');
+
   const whatsappNum = String(contact?.whatsapp || '').replace(/[^\d]/g, '');
   const whatsappDisplay = contact?.whatsappDisplay || '+216 58 866 619';
   const primaryCtaLabel = pick(page?.heroPrimaryCtaLabelFr, page?.heroPrimaryCtaLabelEn, loc) || (isEn ? 'Request an equipment study' : 'Demander une étude d’équipement');
@@ -83,52 +96,30 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
   return (
     <div className="pb-0">
       {/* Hero */}
-      <section className="border-b border-slate-200/60 bg-[#f0f6fa] pb-12 pt-8 sm:pb-14">
-        <div className="mx-auto max-w-7xl space-y-5 px-4 md:px-8">
-          <nav className="flex items-center gap-2 text-xs text-slate-500" aria-label="breadcrumb">
-            <Link href="/" className="text-[#007DA5] hover:underline">
-              {isEn ? 'Home' : 'Accueil'}
-            </Link>
-            <span className="text-slate-400">›</span>
-            <span className="font-medium text-slate-700">
-              {isEn ? 'Solutions by profession' : 'Solutions par métier'}
-            </span>
-          </nav>
-
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#007DA5]">
-              {pick(page?.heroBadgeFr, page?.heroBadgeEn, loc) ||
-                (isEn
-                  ? `${items.length} specialties · Turnkey clinical support`
-                  : `${items.length} spécialités · Accompagnement clé en main`)}
-            </p>
-            <h1 className="text-balance text-3xl font-extrabold leading-[1.18] tracking-tight text-[#102B3B] sm:text-4xl md:text-[40px]">
-              {pick(page?.titleFr, page?.titleEn, loc) || (isEn ? 'Solutions by profession' : 'Solutions par métier')}
-            </h1>
-            <p className="max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base">
-              {pick(page?.subtitleFr, page?.subtitleEn, loc) ||
-                (isEn
-                  ? 'Select your specialty to discover equipment tailored to your clinical, sports, or aesthetic practice across all our partner brands.'
-                  : 'Sélectionnez votre spécialité pour découvrir les équipements adaptés à votre pratique clinique, sportive ou esthétique, toutes marques confondues.')}
-            </p>
-
-            <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
-              <CmsLink
-                href={localizePath(primaryCtaUrl, loc)}
-                className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#007DA5] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#006687] sm:w-auto"
-              >
-                {primaryCtaLabel}
-              </CmsLink>
-              <CmsLink
-                href={localizePath(secondaryCtaUrl, loc)}
-                className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#102B3B] transition-colors hover:bg-slate-50 sm:w-auto"
-              >
-                {secondaryCtaLabel}
-              </CmsLink>
-            </div>
-          </div>
+      <PageHero
+        badge={badge}
+        title={title}
+        subtitle={subtitle}
+        crumbs={[
+          { label: isEn ? 'Home' : 'Accueil', href: '/' },
+          { label: isEn ? 'Solutions by profession' : 'Solutions par métier' },
+        ]}
+      >
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <CmsLink
+            href={localizePath(primaryCtaUrl, loc)}
+            className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#007DA5] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#006687] sm:w-auto"
+          >
+            {primaryCtaLabel}
+          </CmsLink>
+          <CmsLink
+            href={localizePath(secondaryCtaUrl, loc)}
+            className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#102B3B] transition-colors hover:bg-slate-50 sm:w-auto"
+          >
+            {secondaryCtaLabel}
+          </CmsLink>
         </div>
-      </section>
+      </PageHero>
 
       {/* Professions grid + sector filter */}
       <section className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:py-16 md:px-8">
