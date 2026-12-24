@@ -1,0 +1,1004 @@
+{
+  "medecine-du-sport": {
+    "heroVariant": "tint",
+    "heroBadgeFr": "RÉCUPÉRATION ET SUIVI DES SPORTIFS",
+    "heroBadgeEn": "ATHLETE RECOVERY & MONITORING",
+    "heroHeadlineFr": "Récupérer plus vite et suivre chaque joueur, du soin au retour au jeu",
+    "heroHeadlineEn": "Accelerate recovery and monitor every athlete from pitch-side to return-to-play",
+    "heroSubheadlineFr": "Cryothérapie compressive, BFR, técarthérapie et composition corporelle : une chaîne complète pour les staffs médicaux.",
+    "heroSubheadlineEn": "Compressive cryotherapy, BFR, tecar therapy, and body composition analysis: an integrated clinical chain for sports medical staffs.",
+    "heroCtaLabelFr": "Demander une démo",
+    "heroCtaLabelEn": "Request a demo",
+    "whatsappIntroFr": "Bonjour Medical Concept, je suis médecin du sport ou staff club et je souhaite des informations.",
+    "whatsappIntroEn": "Hello Medical Concept, I am a sports physician / club medical staff member and would like information.",
+    "heroImageAltFr": "Staff médical et récupération des sportifs avec ZAMAR Therapy",
+    "heroImageAltEn": "Medical staff and athlete recovery with ZAMAR Therapy",
+    "expectations": [
+      {
+        "titleFr": "Accélérer la récupération",
+        "titleEn": "Accelerate recovery",
+        "descriptionFr": "Froid et compression contrôlés après l'effort ou la blessure.",
+        "descriptionEn": "Controlled cold and dynamic compression immediately after effort or injury."
+      },
+      {
+        "titleFr": "Renforcer sans charger",
+        "titleEn": "Strengthen without joint load",
+        "descriptionFr": "Le BFR pour garder le muscle pendant la rééducation.",
+        "descriptionEn": "Connected BFR preserves muscle mass and strength throughout rehab."
+      },
+      {
+        "titleFr": "Suivre l'état de forme",
+        "titleEn": "Track fitness & readiness",
+        "descriptionFr": "Composition corporelle et segmentaire du joueur au fil de la saison.",
+        "descriptionEn": "Track each player’s segmental muscle, hydration, and fat mass across the season."
+      }
+    ],
+    "solutionsSectionTitleFr": "Nos solutions pour vous",
+    "solutionsSectionTitleEn": "Our solutions for you",
+    "solutionsItems": [
+      {
+        "brandId": "zamar",
+        "imageUrl": "/api/media/file/optimized/product-zamar-zone.webp",
+        "imageAltFr": "Zamar Z-ONE et ZC3",
+        "imageAltEn": "Zamar Z-ONE and ZC3",
+        "badgeFr": "ZAMAR · CRYOTHÉRAPIE COMPRESSIVE",
+        "badgeEn": "ZAMAR · COMPRESSIVE CRYOTHERAPY",
+        "titleFr": "Z-ONE et ZC3",
+        "titleEn": "Z-ONE & ZC3",
+        "descriptionFr": "Froid et compression sans glace ni eau, température réglée au degré près.",
+        "descriptionEn": "Ice-free, water-free cold and compression with 1°C temperature accuracy.",
+        "linkUrl": "/marques/zamar",
+        "linkLabelFr": "Voir les appareils",
+        "linkLabelEn": "View devices"
+      },
+      {
+        "brandId": "mad-up",
+        "imageUrl": "/api/media/file/optimized/prod3-madup.webp",
+        "imageAltFr": "Mad-Up Pro",
+        "imageAltEn": "Mad-Up Pro",
+        "badgeFr": "MAD-UP · BFR",
+        "badgeEn": "MAD-UP · BFR",
+        "titleFr": "Mad-Up Pro",
+        "titleEn": "Mad-Up Pro",
+        "descriptionFr": "Renforcer le muscle sans charger l'articulation, 1 ou 2 patients à la fois.",
+        "descriptionEn": "Build muscle strength without overloading joints, for 1 or 2 athletes at once.",
+        "linkUrl": "/marques/mad-up",
+        "linkLabelFr": "Voir l'appareil",
+        "linkLabelEn": "View device"
+      },
+      {
+        "brandId": "humantecar",
+        "imageUrl": "/api/media/file/optimized/prod1-hcr1002.webp",
+        "imageAltFr": "Humantecar HCR 1002 HydraFascia",
+        "imageAltEn": "Humantecar HCR 1002 HydraFascia",
+        "badgeFr": "HUMANTECAR · TÉCARTHÉRAPIE",
+        "badgeEn": "HUMANTECAR · TECAR THERAPY",
+        "titleFr": "HCR 1002 HydraFascia",
+        "titleEn": "HCR 1002 HydraFascia",
+        "descriptionFr": "Chaleur produite dans les tissus, télécommande sans fil : vos deux mains restent sur le patient.",
+        "descriptionEn": "Deep endogenous heat with wireless remote so both hands stay on the athlete.",
+        "linkUrl": "/marques/humantecar",
+        "linkLabelFr": "Voir l'appareil",
+        "linkLabelEn": "View device"
+      },
+      {
+        "brandId": "inbody",
+        "imageUrl": "/api/media/file/optimized/inbody-gammes.webp",
+        "imageAltFr": "Gamme InBody",
+        "imageAltEn": "InBody lineup",
+        "badgeFr": "INBODY · COMPOSITION CORPORELLE",
+        "badgeEn": "INBODY · BODY COMPOSITION",
+        "titleFr": "Gamme InBody",
+        "titleEn": "InBody Lineup",
+        "descriptionFr": "Masse musculaire, masse grasse, eau corporelle et analyse segmentaire : 970S, 770S, 580, 380, 270S.",
+        "descriptionEn": "Muscle mass, fat mass, body water, and segmental balance: 970S, 770S, 580, 380, 270S.",
+        "linkUrl": "/marques/inbody",
+        "linkLabelFr": "Voir la gamme",
+        "linkLabelEn": "View lineup"
+      }
+    ],
+    "section4Variant": "testimonials",
+    "testimonials": [
+      {
+        "name": "Dr. Mariem Trabelsi",
+        "initials": "MT",
+        "roleFr": "Médecin Angiologue",
+        "roleEn": "Angiologist & Vascular Physician",
+        "specialtyFr": "Cabinet de médecine vasculaire et lymphologie",
+        "specialtyEn": "Vascular Medicine & Lymphology Practice",
+        "quoteFr": "« Human Tecar est un véritable allié dans la prise en charge du lymphœdème, en complément de mes protocoles thérapeutiques. »",
+        "quoteEn": "“Human Tecar is a true clinical ally in managing lymphedema alongside my therapeutic protocols.”"
+      }
+    ],
+    "accompanimentTextFr": null,
+    "accompanimentTextEn": null,
+    "faqs": [
+      {
+        "questionFr": "Les appareils sont-ils transportables sur le terrain ?",
+        "questionEn": "Can the devices be transported to pitch-side and training camps?",
+        "answerFr": "Oui, la majorité de nos dispositifs comme Humantecar HCR 1002, Zamar Care Z-Clyo / Z-ONE et Mad-Up Pro disposent de valises de transport antichoc rigides spécifiquement conçues pour suivre les staffs médicaux et les athlètes lors de leurs déplacements, compétitions et stages.",
+        "answerEn": "Yes. Systems like Humantecar HCR 1002, Zamar Z-ONE, and Mad-Up Pro come with rugged flight cases designed for traveling medical teams, away fixtures, and training camps."
+      },
+      {
+        "questionFr": "Peut-on essayer l'appareil avant d'acheter ?",
+        "questionEn": "Can we test the equipment before purchasing?",
+        "answerFr": "Absolument. Nous organisons des démonstrations et des essais pratiques gratuits directement dans vos installations sportives, au showroom de Tunis ou lors d'une session de test avec votre staff médical et vos athlètes.",
+        "answerEn": "Absolutely. We organize free on-site demonstrations at your club facilities or at our La Soukra showroom in Tunis with your medical staff and athletes."
+      },
+      {
+        "questionFr": "Que se passe-t-il en cas de panne ?",
+        "questionEn": "What happens in case of a technical breakdown?",
+        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24 à 48h ouvrées. En cas d'immobilisation prolongée de l'équipement, nous mettons à votre disposition un appareil de prêt de remplacement pour ne jamais interrompre la prise en charge et la préparation de vos sportifs.",
+        "answerEn": "Our Tunisia-based biomedical after-sales team responds within 24–48 business hours and provides a replacement loaner unit whenever needed so athlete care never stops."
+      },
+      {
+        "questionFr": "Existe-t-il des solutions de financement ?",
+        "questionEn": "Do you offer financing options?",
+        "answerFr": "Oui, nous proposons des facilités de paiement échelonné, des solutions de leasing médical adaptées et des formules de location avec option d’achat en partenariat avec les établissements financiers.",
+        "answerEn": "Yes, we provide staged payment plans, medical leasing packages, and lease-to-own arrangements with partner financial institutions."
+      }
+    ],
+    "bottomCta": {
+      "titleFr": "Équipez votre staff médical",
+      "titleEn": "Equip your sports medical staff",
+      "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+      "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+      "whatsappMsgFr": "Bonjour, je souhaite des informations sur les équipements médecine du sport",
+      "whatsappMsgEn": "Hello, I would like information about sports medicine equipment"
+    },
+    "customConfig": {
+      "heroImageRatio": "4 / 3"
+    },
+    "seoTitleFr": "Médecine du Sport & Performance Athlétique",
+    "seoTitleEn": "Sports Medicine & Athletic Performance",
+    "seoDescriptionFr": "Technologies adoptées par les staffs médicaux d’élite pour réduire l’indisponibilité et optimiser la réathlétisation.",
+    "seoDescriptionEn": "Technologies trusted by elite medical staffs to speed recovery, protect athletes, and optimize return-to-play."
+  },
+  "cliniques": {
+    "heroVariant": "tint",
+    "heroBadgeFr": "PLATEAUX TECHNIQUES EN TUNISIE",
+    "heroBadgeEn": "CLINICAL REHABILITATION UNITS IN TUNISIA",
+    "heroHeadlineFr": "Un plateau technique complet, avec un seul interlocuteur",
+    "heroHeadlineEn": "A complete rehabilitation platform, backed by one dedicated partner",
+    "heroSubheadlineFr": "Técarthérapie, cryothérapie, BFR, tables de soin et composition corporelle : nos marques en exclusivité, installées et suivies par la même équipe.",
+    "heroSubheadlineEn": "Tecar therapy, cryotherapy, BFR, treatment tables, and body composition analyzers: our exclusive brands, installed and serviced by one local team.",
+    "heroCtaLabelFr": "Demander une démo",
+    "heroCtaLabelEn": "Request a demo",
+    "whatsappIntroFr": "Bonjour Medical Concept, je représente une clinique ou un centre de rééducation et je souhaite des informations.",
+    "whatsappIntroEn": "Hello Medical Concept, I represent a clinic or rehabilitation center and would like information.",
+    "heroImageAltFr": "Plateau technique moderne équipé par Medical Concept - Cliniques et centres de rééducation",
+    "heroImageAltEn": "Modern rehabilitation suite equipped by Medical Concept for clinics and rehab centers",
+    "expectations": [
+      {
+        "titleFr": "Un seul fournisseur",
+        "titleEn": "One dedicated supplier",
+        "descriptionFr": "Cinq marques pour votre plateau, une seule équipe pour l'installation, la formation et le SAV.",
+        "descriptionEn": "Five leading brands for your technical floor, one local team for installation, training, and maintenance."
+      },
+      {
+        "titleFr": "Une disponibilité maximale",
+        "titleEn": "Maximum clinical uptime",
+        "descriptionFr": "Intervention sous 24-48h, souvent le jour même.",
+        "descriptionEn": "Response within 24-48h, often the same day."
+      },
+      {
+        "titleFr": "Des équipements reconnus",
+        "titleEn": "Globally recognized devices",
+        "descriptionFr": "Des marques internationales distribuées en exclusivité en Tunisie.",
+        "descriptionEn": "International medical brands exclusively distributed and certified in Tunisia."
+      }
+    ],
+    "solutionsSectionTitleFr": "Nos solutions pour vous",
+    "solutionsSectionTitleEn": "Our solutions for you",
+    "solutionsItems": [
+      {
+        "brandId": "humantecar",
+        "imageUrl": "/api/media/file/optimized/prod1-hcr1002.webp",
+        "imageAltFr": "Humantecar HCR 1002 HydraFascia",
+        "imageAltEn": "Humantecar HCR 1002 HydraFascia",
+        "badgeFr": "HUMANTECAR · TÉCARTHÉRAPIE",
+        "badgeEn": "HUMANTECAR · TECAR THERAPY",
+        "titleFr": "HCR 1002 HydraFascia",
+        "titleEn": "HCR 1002 HydraFascia",
+        "descriptionFr": "Chaleur produite dans les tissus, télécommande sans fil : vos deux mains restent sur le patient.",
+        "descriptionEn": "Deep endogenous heat with wireless control so both hands stay on the patient.",
+        "linkUrl": "/marques/humantecar",
+        "linkLabelFr": "Voir l'appareil",
+        "linkLabelEn": "View device"
+      },
+      {
+        "brandId": "zamar",
+        "imageUrl": "/api/media/file/optimized/product-zamar-zone.webp",
+        "imageAltFr": "Zamar Z-ONE et ZC3",
+        "imageAltEn": "Zamar Z-ONE and ZC3",
+        "badgeFr": "ZAMAR · CRYOTHÉRAPIE COMPRESSIVE",
+        "badgeEn": "ZAMAR · COMPRESSIVE CRYOTHERAPY",
+        "titleFr": "Z-ONE et ZC3",
+        "titleEn": "Z-ONE & ZC3",
+        "descriptionFr": "Froid et compression sans glace ni eau, température réglée au degré près.",
+        "descriptionEn": "Ice-free, water-free cold and compression with 1°C temperature accuracy.",
+        "linkUrl": "/marques/zamar",
+        "linkLabelFr": "Voir les appareils",
+        "linkLabelEn": "View devices"
+      },
+      {
+        "brandId": "mad-up",
+        "imageUrl": "/api/media/file/optimized/prod3-madup.webp",
+        "imageAltFr": "Mad-Up Pro",
+        "imageAltEn": "Mad-Up Pro",
+        "badgeFr": "MAD-UP · BFR",
+        "badgeEn": "MAD-UP · BFR",
+        "titleFr": "Mad-Up Pro",
+        "titleEn": "Mad-Up Pro",
+        "descriptionFr": "Renforcer le muscle sans charger l'articulation, 1 ou 2 patients à la fois.",
+        "descriptionEn": "Build muscle strength without overloading joints, for 1 or 2 patients at once.",
+        "linkUrl": "/marques/mad-up",
+        "linkLabelFr": "Voir l'appareil",
+        "linkLabelEn": "View device"
+      },
+      {
+        "brandId": "lojer",
+        "imageUrl": "/api/media/file/optimized/prod6-manuthera.webp",
+        "imageAltFr": "Lojer Manuthera 242",
+        "imageAltEn": "Lojer Manuthera 242",
+        "badgeFr": "LOJER · TABLE DE SOIN",
+        "badgeEn": "LOJER · TREATMENT TABLE",
+        "titleFr": "Manuthera 242",
+        "titleEn": "Manuthera 242",
+        "descriptionFr": "Table finlandaise de mobilisation et de thérapie manuelle, structure garantie 10 ans.",
+        "descriptionEn": "Finnish 3D mobilization and manual therapy table with a 10-year structural warranty.",
+        "linkUrl": "/marques/lojer",
+        "linkLabelFr": "Voir la table",
+        "linkLabelEn": "View table"
+      },
+      {
+        "brandId": "inbody",
+        "imageUrl": "/api/media/file/optimized/inbody-gammes.webp",
+        "imageAltFr": "Gamme InBody",
+        "imageAltEn": "InBody lineup",
+        "badgeFr": "INBODY · COMPOSITION CORPORELLE",
+        "badgeEn": "INBODY · BODY COMPOSITION",
+        "titleFr": "Gamme InBody",
+        "titleEn": "InBody Lineup",
+        "descriptionFr": "Masse musculaire, masse grasse, eau corporelle et analyse segmentaire : 970S, 770S, 580, 380, 270S.",
+        "descriptionEn": "Muscle mass, fat mass, body water, and segmental analysis: 970S, 770S, 580, 380, 270S.",
+        "linkUrl": "/marques/inbody",
+        "linkLabelFr": "Voir la gamme",
+        "linkLabelEn": "View lineup"
+      }
+    ],
+    "section4Variant": "accompaniment",
+    "testimonials": [],
+    "accompanimentTextFr": "Vous n'achetez pas seulement une machine : vous êtes accompagné de la démo jusqu'au suivi",
+    "accompanimentTextEn": "You aren't just buying a machine: we support you from the initial demo all the way through ongoing follow-up",
+    "faqs": [
+      {
+        "questionFr": "Pouvez-vous équiper tout un plateau ?",
+        "questionEn": "Can you outfit an entire rehabilitation floor?",
+        "answerFr": "Oui, nous concevons et équipons des plateaux techniques complets en combinant técarthérapie, cryothérapie compressive, BFR, tables de rééducation Lojer et analyseurs InBody, avec un accompagnement global de l'implantation à la formation de vos équipes.",
+        "answerEn": "Yes. We design and equip complete technical suites combining tecar therapy, compressive cryotherapy, BFR, Lojer mobilization tables, and InBody analyzers, from layout planning to full team training."
+      },
+      {
+        "questionFr": "Peut-on essayer l'appareil avant d'acheter ?",
+        "questionEn": "Can we test the equipment before buying?",
+        "answerFr": "Absolument. Nous organisons des démonstrations et des essais pratiques gratuits directement dans votre établissement ou au showroom de Tunis pour vos équipes soignantes et cadres de santé.",
+        "answerEn": "Yes. We arrange free on-site demonstrations at your clinic or at our Tunis showroom for your medical directors and care teams."
+      },
+      {
+        "questionFr": "Que se passe-t-il en cas de panne ?",
+        "questionEn": "What happens if a unit requires servicing?",
+        "answerFr": "Notre service après-vente biomédical intervient sous 24 à 48h ouvrées partout en Tunisie. En cas d'immobilisation de l'appareil, un équipement de prêt équivalent est mis à disposition pour garantir la continuité des soins.",
+        "answerEn": "Our biomedical technicians intervene within 24–48 business hours across Tunisia and provide a loaner unit whenever workshop service is needed."
+      },
+      {
+        "questionFr": "Existe-t-il des solutions de financement ?",
+        "questionEn": "Are institutional financing options available?",
+        "answerFr": "Oui, nous proposons des facilités de paiement adaptées aux budgets hospitaliers, des solutions de leasing médical et des formules locatives avec option d'achat en partenariat avec les institutions financières.",
+        "answerEn": "Yes, we offer payment schedules tailored to clinic budgets, medical leasing options, and lease-to-own solutions with partner institutions."
+      }
+    ],
+    "bottomCta": {
+      "titleFr": "Parlons de votre plateau technique",
+      "titleEn": "Let's discuss your clinical suite",
+      "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+      "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+      "whatsappMsgFr": "Bonjour, je souhaite des informations sur les équipements pour cliniques et plateaux techniques",
+      "whatsappMsgEn": "Hello, I would like information about equipment for clinics and rehabilitation centers"
+    },
+    "customConfig": {
+      "heroImageRatio": "1 / 1"
+    },
+    "seoTitleFr": "Cliniques & Centres de Rééducation — Dispositifs Médicaux CE",
+    "seoTitleEn": "Clinics & Rehabilitation Centers — Medical Grade Systems",
+    "seoDescriptionFr": "Équipements pour plateaux de rééducation, néphrologie et hôpitaux avec InBody, Humantecar, Lojer et Zamar.",
+    "seoDescriptionEn": "Hospital and rehab center solutions with InBody, Human Tecar, Lojer, Mad-Up, and Zamar."
+  },
+  "nutritionnistes": {
+    "heroVariant": "tint",
+    "heroBadgeFr": "ANALYSE DE COMPOSITION CORPORELLE EN TUNISIE",
+    "heroBadgeEn": "CLINICAL BODY COMPOSITION IN TUNISIA",
+    "heroHeadlineFr": "Objectivez chaque consultation avec une mesure précise de la composition corporelle",
+    "heroHeadlineEn": "Objectify every consultation with clinical body composition analysis",
+    "heroSubheadlineFr": "Nutritionnistes, diététiciens, diabétologues et pharmacies : montrez à vos patients ce que la balance ne dit pas.",
+    "heroSubheadlineEn": "Nutritionists, dietitians, endocrinologists, and pharmacies: show patients what an ordinary scale never reveals.",
+    "heroCtaLabelFr": "Demander une démo",
+    "heroCtaLabelEn": "Request a demo",
+    "whatsappIntroFr": "Bonjour Medical Concept, je suis nutritionniste ou diététicien et je souhaite des informations.",
+    "whatsappIntroEn": "Hello Medical Concept, I am a nutritionist / dietitian and would like information.",
+    "heroImageAltFr": "Nutritionniste qui commente une feuille de résultats InBody avec un patient",
+    "heroImageAltEn": "Nutritionist reviewing an InBody result sheet with a patient",
+    "expectations": [
+      {
+        "titleFr": "Des résultats qui motivent",
+        "titleEn": "Results that motivate patients",
+        "descriptionFr": "Le patient voit l'évolution de son muscle et de sa masse grasse, pas seulement de son poids.",
+        "descriptionEn": "Patients track real changes in skeletal muscle and body fat rather than just scale weight."
+      },
+      {
+        "titleFr": "Un suivi chiffré",
+        "titleEn": "Quantified follow-up over time",
+        "descriptionFr": "Historique des mesures sur la feuille de résultats pour ajuster le programme à chaque visite.",
+        "descriptionEn": "Built-in measurement history on the result sheet lets you fine-tune nutrition plans every visit."
+      },
+      {
+        "titleFr": "Une consultation qui se démarque",
+        "titleEn": "A standout consultation",
+        "descriptionFr": "Une technologie reconnue dans le monde, et nos contenus offerts pour vos réseaux sociaux avec les 770S et 970S.",
+        "descriptionEn": "World-renowned diagnostics plus complimentary social media visibility content with the 770S and 970S."
+      }
+    ],
+    "solutionsSectionTitleFr": "Nos solutions pour vous",
+    "solutionsSectionTitleEn": "Our solutions for you",
+    "solutionsItems": [
+      {
+        "brandId": "inbody",
+        "imageUrl": "/api/media/file/optimized/inbody-gammes.webp",
+        "imageAltFr": "Gamme InBody",
+        "imageAltEn": "InBody lineup",
+        "badgeFr": "INBODY · COMPOSITION CORPORELLE",
+        "badgeEn": "INBODY · BODY COMPOSITION",
+        "titleFr": "Gamme InBody",
+        "titleEn": "InBody Lineup",
+        "descriptionFr": "Masse musculaire, masse grasse, eau corporelle et analyse segmentaire : 970S, 770S, 580, 380, 270S.",
+        "descriptionEn": "Muscle mass, fat mass, body water, and segmental analysis: 970S, 770S, 580, 380, 270S.",
+        "linkUrl": "/marques/inbody",
+        "linkLabelFr": "Voir la gamme",
+        "linkLabelEn": "View lineup"
+      },
+      {
+        "brandId": "omeoenergetica",
+        "imageUrl": "/api/media/file/optimized/omeo-collection.webp",
+        "imageAltFr": "Omeoenergetica Beauty Device Collection",
+        "imageAltEn": "Omeoenergetica device collection",
+        "badgeFr": "OMEOENERGETICA · ESTHÉTIQUE ET BIEN-ÊTRE",
+        "badgeEn": "OMEOENERGETICA · AESTHETICS & WELLNESS",
+        "titleFr": "Gamme Omeoenergetica",
+        "titleEn": "Omeoenergetica Range",
+        "descriptionFr": "Soins visage et corps, approche fascia et longévité.",
+        "descriptionEn": "Facial and body biophysical care built around fascia health and longevity.",
+        "linkUrl": "/marques/omeoenergetica",
+        "linkLabelFr": "Voir la gamme",
+        "linkLabelEn": "View range"
+      },
+      {
+        "brandId": "proicon",
+        "imageUrl": "/api/media/file/optimized/prod5-proicon.webp",
+        "imageAltFr": "PRO-icon EMS",
+        "imageAltEn": "PRO-icon EMS",
+        "badgeFr": "PRO-ICON · EMS",
+        "badgeEn": "PRO-ICON · EMS",
+        "titleFr": "PRO-icon EMS",
+        "titleEn": "PRO-icon EMS",
+        "descriptionFr": "Électrostimulation avec programmes de rééducation et d'amincissement, pilotée depuis une tablette.",
+        "descriptionEn": "Tablet-controlled electrostimulation featuring slimming and rehabilitation programs.",
+        "linkUrl": "/marques/proicon",
+        "linkLabelFr": "Voir le système",
+        "linkLabelEn": "View system"
+      }
+    ],
+    "section4Variant": "testimonials",
+    "testimonials": [
+      {
+        "name": "Emna Ben Khalifa",
+        "initials": "EB",
+        "roleFr": "Nutritionniste",
+        "roleEn": "Clinical Nutritionist",
+        "specialtyFr": "Nutrition & Diététique Clinique",
+        "specialtyEn": "Clinical Nutrition & Dietetics",
+        "quoteFr": "« InBody me permet d'obtenir une analyse précise de la composition corporelle et d'assurer un meilleur suivi de mes patients. »",
+        "quoteEn": "“InBody gives me an accurate analysis of body composition and helps me deliver far better follow-up for my patients.”"
+      },
+      {
+        "name": "Mariem Dghaies",
+        "initials": "MD",
+        "roleFr": "Nutritionniste",
+        "roleEn": "Nutritionist",
+        "specialtyFr": "Prise en charge Métabolique & Bien-être",
+        "specialtyEn": "Metabolic Care & Wellness",
+        "quoteFr": "« Omeoenergetica représente une approche complémentaire intéressante pour accompagner les personnes présentant un métabolisme ralenti et enrichir leur parcours de prise en charge. »",
+        "quoteEn": "“Omeoenergetica provides a valuable complementary approach for patients with a slowed metabolism and enriches their care journey.”"
+      }
+    ],
+    "accompanimentTextFr": null,
+    "accompanimentTextEn": null,
+    "faqs": [
+      {
+        "questionFr": "Quel modèle InBody choisir pour un cabinet ?",
+        "questionEn": "Which InBody model is right for my nutrition clinic?",
+        "answerFr": "Pour un cabinet libéral de nutrition ou diététique, l'InBody 270S ou 380 offre un compromis idéal avec analyse segmentaire complète et mobilité. Pour les centres spécialisés, diabétologues et suivi des sportifs de haut niveau, les modèles InBody 580, 770S ou 970S apportent des biomarqueurs avancés comme l'eau extracellulaire (ECW/TBW) et l'angle de phase.",
+        "answerEn": "For a private nutrition practice, the InBody 270S or 380 provides an ideal balance of segmental metrics and portability. For specialized medical centers or diabetes/sports care, InBody 580, 770S, or 970S unlock advanced biomarkers like ECW/TBW water balance and 50 kHz phase angle."
+      },
+      {
+        "questionFr": "Peut-on essayer l'appareil avant d'acheter ?",
+        "questionEn": "Can I try the analyzer before buying?",
+        "answerFr": "Absolument. Nous organisons des démonstrations gratuites directement dans votre cabinet ou à notre showroom de Tunis. Vous pourrez tester l'appareil sur vous-même et analyser une feuille de résultats complète.",
+        "answerEn": "Yes. We organize free demonstrations right in your practice or at our Tunis showroom so you can run a live scan and review a complete InBody sheet."
+      },
+      {
+        "questionFr": "Que se passe-t-il en cas de panne ?",
+        "questionEn": "What happens in case of a technical issue?",
+        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24 à 48h ouvrées. En cas d'immobilisation de l'appareil, nous mettons à votre disposition un appareil de prêt de remplacement afin que vos consultations et bilans se poursuivent sans interruption.",
+        "answerEn": "Our local technical team intervenes within 24–48 business hours across Tunisia and supplies a loaner analyzer if workshop service is needed."
+      },
+      {
+        "questionFr": "Existe-t-il des solutions de financement ?",
+        "questionEn": "Do you provide financing plans?",
+        "answerFr": "Oui, nous proposons des facilités de paiement échelonné, des solutions de leasing médical adaptées ainsi que des formules locatives avec option d'achat en partenariat avec les banques et organismes financiers.",
+        "answerEn": "Yes, we offer installment plans, tailored medical leasing, and lease-to-own packages through partner banks."
+      }
+    ],
+    "bottomCta": {
+      "titleFr": "Recevez une démonstration InBody au cabinet",
+      "titleEn": "Book an InBody demo at your clinic",
+      "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+      "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+      "whatsappMsgFr": "Bonjour, je souhaite une démonstration InBody au cabinet",
+      "whatsappMsgEn": "Hello, I would like an InBody demonstration at my clinic"
+    },
+    "customConfig": {
+      "heroImageRatio": "1 / 1"
+    },
+    "seoTitleFr": "Nutritionnistes & Diététiciens — Impédancemétrie Médicale InBody",
+    "seoTitleEn": "Nutritionists & Dietitians — InBody Medical Bioimpedance",
+    "seoDescriptionFr": "L’étalon-or InBody pour valoriser vos bilans nutritionnels, fidéliser vos patients et objectiver la perte de masse grasse.",
+    "seoDescriptionEn": "The InBody gold standard to elevate nutritional consultations, track fat loss vs muscle mass, and retain patients."
+  },
+  "salles-de-sport": {
+    "heroVariant": "tint",
+    "heroBadgeFr": "ÉQUIPEMENTS POUR SALLES DE SPORT EN TUNISIE",
+    "heroBadgeEn": "GYM & STUDIO EQUIPMENT IN TUNISIA",
+    "heroHeadlineFr": "Fidélisez vos adhérents avec des bilans et des séances qui font la différence",
+    "heroHeadlineEn": "Boost member retention with quantifiable scans and high-value training sessions",
+    "heroSubheadlineFr": "Bilans de composition corporelle et électrostimulation : de nouveaux services à proposer, et de nouvelles raisons de revenir.",
+    "heroSubheadlineEn": "Body composition assessments and wireless EMS training: new revenue streams and stronger reasons for members to stay committed.",
+    "heroCtaLabelFr": "Demander une démo",
+    "heroCtaLabelEn": "Request a demo",
+    "whatsappIntroFr": "Bonjour Medical Concept, je représente une salle de sport ou un club de fitness et je souhaite des informations.",
+    "whatsappIntroEn": "Hello Medical Concept, I represent a gym or fitness studio and would like information.",
+    "heroImageAltFr": "Coach et adhérent analysant les résultats InBody dans une salle de sport",
+    "heroImageAltEn": "Coach and gym member reviewing InBody results",
+    "expectations": [
+      {
+        "titleFr": "Prouver les progrès",
+        "titleEn": "Prove visible progress",
+        "descriptionFr": "Un bilan régulier montre à l'adhérent le muscle gagné et la graisse perdue.",
+        "descriptionEn": "Regular scans show members exact skeletal muscle gained and fat mass lost."
+      },
+      {
+        "titleFr": "Créer un service premium",
+        "titleEn": "Launch a premium add-on",
+        "descriptionFr": "Bilans et séances EMS à proposer en plus de l'abonnement.",
+        "descriptionEn": "Monetize InBody checkups and 20-minute EMS coaching beyond base memberships."
+      },
+      {
+        "titleFr": "Se faire remarquer",
+        "titleEn": "Stand out locally",
+        "descriptionFr": "Des contenus en collaboration publiés sur nos réseaux avec les InBody 770S et 970S.",
+        "descriptionEn": "Co-branded social media visibility content included when equipping with InBody 770S or 970S."
+      }
+    ],
+    "solutionsSectionTitleFr": "Nos solutions pour vous",
+    "solutionsSectionTitleEn": "Our solutions for you",
+    "solutionsItems": [
+      {
+        "brandId": "inbody",
+        "imageUrl": "/api/media/file/optimized/inbody-gammes.webp",
+        "imageAltFr": "Gamme InBody",
+        "imageAltEn": "InBody lineup",
+        "badgeFr": "INBODY · COMPOSITION CORPORELLE",
+        "badgeEn": "INBODY · BODY COMPOSITION",
+        "titleFr": "Gamme InBody",
+        "titleEn": "InBody Lineup",
+        "descriptionFr": "Masse musculaire, masse grasse, eau corporelle et analyse segmentaire : 970S, 770S, 580, 380, 270S.",
+        "descriptionEn": "Muscle mass, fat mass, body water, and segmental analysis: 970S, 770S, 580, 380, 270S.",
+        "linkUrl": "/marques/inbody",
+        "linkLabelFr": "Voir la gamme",
+        "linkLabelEn": "View lineup"
+      },
+      {
+        "brandId": "proicon",
+        "imageUrl": "/api/media/file/optimized/prod5-proicon.webp",
+        "imageAltFr": "PRO-icon EMS",
+        "imageAltEn": "PRO-icon EMS",
+        "badgeFr": "PRO-ICON · EMS",
+        "badgeEn": "PRO-ICON · EMS",
+        "titleFr": "PRO-icon EMS",
+        "titleEn": "PRO-icon EMS",
+        "descriptionFr": "Électrostimulation avec programmes de rééducation et d'entraînement, pilotée depuis une tablette.",
+        "descriptionEn": "Tablet-controlled electrostimulation with strength, conditioning, and recovery programs.",
+        "linkUrl": "/marques/proicon",
+        "linkLabelFr": "Voir le système",
+        "linkLabelEn": "View system"
+      }
+    ],
+    "section4Variant": "testimonials",
+    "testimonials": [
+      {
+        "name": "Salle de sport Alta Fit",
+        "initials": "AF",
+        "roleFr": "Club de Fitness & Studio Training",
+        "roleEn": "Fitness Club & Training Studio",
+        "specialtyFr": "Équipé en technologie PRO-icon EMS",
+        "specialtyEn": "Equipped with PRO-icon EMS technology",
+        "quoteFr": "« ProIcon est un véritable atout pour le renforcement musculaire, en permettant de compléter et de diversifier les entraînements de nos adhérents. »",
+        "quoteEn": "“ProIcon is a major asset for muscle conditioning, allowing us to complement and diversify our members’ training routines.”"
+      }
+    ],
+    "accompanimentTextFr": null,
+    "accompanimentTextEn": null,
+    "faqs": [
+      {
+        "questionFr": "Faut-il un personnel formé ?",
+        "questionEn": "Do my trainers need special technical certification?",
+        "answerFr": "Non, l'utilisation des analyseurs InBody est extrêmement intuitive grâce à un guidage vocal et un écran tactile pas à pas. De plus, notre équipe assure une formation complète sur site de vos coachs et managers à la livraison, pour interpréter les bilans et conseiller au mieux vos adhérents.",
+        "answerEn": "No prior medical background is required. InBody guides users step by step via voice prompts, and our team trains your coaches and managers on site at delivery."
+      },
+      {
+        "questionFr": "Peut-on essayer l'appareil avant d'acheter ?",
+        "questionEn": "Can we test the devices at our gym first?",
+        "answerFr": "Absolument. Nous organisons des démonstrations et journées de tests gratuites dans votre salle de sport ou à notre showroom permanent de Tunis pour que votre staff et vos adhérents puissent tester l'expérience InBody ou PRO-icon EMS en conditions réelles.",
+        "answerEn": "Yes, we run free trial demos inside your fitness club or at our La Soukra showroom so coaches and members can try InBody and PRO-icon EMS firsthand."
+      },
+      {
+        "questionFr": "Que se passe-t-il en cas de panne ?",
+        "questionEn": "What if an analyzer or EMS unit breaks down?",
+        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24 à 48h ouvrées. En cas d'immobilisation de l'appareil, nous mettons à votre disposition un appareil de prêt de remplacement afin que vos bilans et vos prestations ne soient jamais interrompus.",
+        "answerEn": "Our local biomedical team responds within 24–48 business hours across Tunisia and provides a loaner unit if extended repair is needed."
+      },
+      {
+        "questionFr": "Existe-t-il des solutions de financement ?",
+        "questionEn": "Are leasing or installment plans available?",
+        "answerFr": "Oui, nous proposons des facilités de paiement échelonné, des solutions de leasing professionnel adaptées et des formules de location avec option d’achat en partenariat avec les organismes financiers.",
+        "answerEn": "Yes, we offer multi-month payment facilities, commercial leasing, and lease-to-own plans."
+      }
+    ],
+    "bottomCta": {
+      "titleFr": "Proposez des bilans InBody à vos adhérents",
+      "titleEn": "Offer InBody checkups to your members",
+      "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+      "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+      "whatsappMsgFr": "Bonjour, je souhaite des informations sur les équipements pour salles de sport et fitness",
+      "whatsappMsgEn": "Hello, I would like information on gym and fitness studio equipment"
+    },
+    "customConfig": {
+      "heroImageRatio": "1 / 1"
+    },
+    "seoTitleFr": "Salles de Sport & Studios Fitness — InBody & EMS",
+    "seoTitleEn": "Gyms & Fitness Studios — InBody & EMS Solutions",
+    "seoDescriptionFr": "Monétisez les bilans de composition corporelle et proposez l’entraînement EMS connecté PRO-icon.",
+    "seoDescriptionEn": "Upgrade member onboarding and retention with InBody body composition tracking and wireless PRO-icon EMS."
+  },
+  "amincissement": {
+    "heroVariant": "tint",
+    "heroBadgeFr": "ÉQUIPEMENTS MINCEUR EN TUNISIE",
+    "heroBadgeEn": "SLIMMING & CONTOURING EQUIPMENT IN TUNISIA",
+    "heroHeadlineFr": "Suivez la perte de graisse, pas seulement la perte de poids",
+    "heroHeadlineEn": "Track real fat loss, not just weight on a scale",
+    "heroSubheadlineFr": "Mesurez ce que vos soins changent vraiment et donnez à vos clients une raison de continuer leur programme.",
+    "heroSubheadlineEn": "Quantify the exact physiological impact of your treatments and motivate clients to complete full slimming programs.",
+    "heroCtaLabelFr": "Demander une démo",
+    "heroCtaLabelEn": "Request a demo",
+    "whatsappIntroFr": "Bonjour Medical Concept, je représente un centre d'amincissement ou spa et je souhaite des informations.",
+    "whatsappIntroEn": "Hello Medical Concept, I represent a slimming center or spa and would like information.",
+    "heroImageAltFr": "Bilan InBody et consultation de composition corporelle dans un centre d'amincissement en Tunisie",
+    "heroImageAltEn": "InBody scan and body composition consultation in a Tunisian slimming center",
+    "expectations": [
+      {
+        "titleFr": "Mesurer la masse grasse",
+        "titleEn": "Measure true fat mass",
+        "descriptionFr": "Distinguer la graisse perdue du muscle et de l'eau.",
+        "descriptionEn": "Separate true fat reduction from body water shifts and lean muscle preservation."
+      },
+      {
+        "titleFr": "Motiver vos clients",
+        "titleEn": "Keep clients motivated",
+        "descriptionFr": "Des résultats visibles à chaque séance de soin.",
+        "descriptionEn": "Objective, visual milestones at every step of the cure."
+      },
+      {
+        "titleFr": "Compléter vos soins",
+        "titleEn": "Combine complementary care",
+        "descriptionFr": "Associer la mesure InBody aux soins corps Omeoenergetica et à l'électrostimulation ProIcon.",
+        "descriptionEn": "Pair InBody assessments with Omeoenergetica body treatments and PRO-icon EMS toning."
+      }
+    ],
+    "solutionsSectionTitleFr": "Nos solutions pour vous",
+    "solutionsSectionTitleEn": "Our solutions for you",
+    "solutionsItems": [
+      {
+        "brandId": "inbody",
+        "imageUrl": "/api/media/file/optimized/inbody-gammes.webp",
+        "imageAltFr": "Gamme InBody",
+        "imageAltEn": "InBody lineup",
+        "badgeFr": "INBODY · COMPOSITION CORPORELLE",
+        "badgeEn": "INBODY · BODY COMPOSITION",
+        "titleFr": "Gamme InBody",
+        "titleEn": "InBody Lineup",
+        "descriptionFr": "Masse musculaire, masse grasse, eau corporelle et analyse segmentaire : 970S, 770S, 580, 380, 270S.",
+        "descriptionEn": "Muscle mass, fat mass, body water, and segmental analysis: 970S, 770S, 580, 380, 270S.",
+        "linkUrl": "/marques/inbody",
+        "linkLabelFr": "Voir la gamme",
+        "linkLabelEn": "View lineup"
+      },
+      {
+        "brandId": "omeoenergetica",
+        "imageUrl": "/api/media/file/optimized/omeo-collection.webp",
+        "imageAltFr": "Omeoenergetica Beauty Device Collection",
+        "imageAltEn": "Omeoenergetica device collection",
+        "badgeFr": "OMEOENERGETICA · ESTHÉTIQUE ET BIEN-ÊTRE",
+        "badgeEn": "OMEOENERGETICA · AESTHETICS & WELLNESS",
+        "titleFr": "Gamme Omeoenergetica",
+        "titleEn": "Omeoenergetica Range",
+        "descriptionFr": "Soins visage et corps, approche fascia et longévité.",
+        "descriptionEn": "Facial and body biophysical care built around fascia health and longevity.",
+        "linkUrl": "/marques/omeoenergetica",
+        "linkLabelFr": "Voir la gamme",
+        "linkLabelEn": "View range"
+      },
+      {
+        "brandId": "proicon",
+        "imageUrl": "/api/media/file/optimized/prod5-proicon.webp",
+        "imageAltFr": "PRO-icon EMS",
+        "imageAltEn": "PRO-icon EMS",
+        "badgeFr": "PRO-ICON · EMS",
+        "badgeEn": "PRO-ICON · EMS",
+        "titleFr": "PRO-icon EMS",
+        "titleEn": "PRO-icon EMS",
+        "descriptionFr": "Électrostimulation avec programmes de rééducation et d'entraînement, pilotée depuis une tablette.",
+        "descriptionEn": "Tablet-controlled electrostimulation with toning, contouring, and recovery modes.",
+        "linkUrl": "/marques/proicon",
+        "linkLabelFr": "Voir le système",
+        "linkLabelEn": "View system"
+      }
+    ],
+    "section4Variant": "accompaniment",
+    "testimonials": [],
+    "accompanimentTextFr": "Vous n'achetez pas seulement une machine : vous êtes accompagné de la démo jusqu'au suivi",
+    "accompanimentTextEn": "You aren't just buying a machine: we support you from the initial demo all the way through ongoing follow-up",
+    "faqs": [
+      {
+        "questionFr": "À quelle fréquence refaire un bilan ?",
+        "questionEn": "How often should clients repeat a body scan?",
+        "answerFr": "Dans le cadre d'une cure minceur ou remodelage, un bilan InBody est idéalement réalisé toutes les 2 à 4 semaines, ou à mi-parcours et en fin de protocole. Cela permet de mesurer avec certitude la baisse du taux de masse grasse et de la graisse viscérale tout en vérifiant la préservation de la masse musculaire.",
+        "answerEn": "During a slimming or body-contouring program, repeating an InBody assessment every 2 to 4 weeks clearly demonstrates reductions in body fat and visceral fat while confirming muscle retention."
+      },
+      {
+        "questionFr": "Peut-on essayer l'appareil avant d'acheter ?",
+        "questionEn": "Can our staff test the devices before buying?",
+        "answerFr": "Absolument. Nous organisons des démonstrations et des essais pratiques gratuits directement dans votre centre ou à notre showroom permanent de Tunis pour vous et vos praticiennes.",
+        "answerEn": "Yes, we provide free live demonstrations in your center or at our Tunis showroom for you and your practitioners."
+      },
+      {
+        "questionFr": "Que se passe-t-il en cas de panne ?",
+        "questionEn": "What support is included if a machine needs service?",
+        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24 à 48h ouvrées. En cas d'immobilisation de l'appareil, nous mettons à votre disposition un appareil de prêt de remplacement afin que vos cures et bilans ne soient jamais interrompus.",
+        "answerEn": "Our local service team intervenes within 24–48 business hours across Tunisia and supplies a loaner replacement unit whenever needed."
+      },
+      {
+        "questionFr": "Existe-t-il des solutions de financement ?",
+        "questionEn": "Do you offer financing solutions?",
+        "answerFr": "Oui, nous proposons des facilités de paiement échelonné, des solutions de leasing professionnel adaptées et des formules de location avec option d’achat en partenariat avec les organismes financiers.",
+        "answerEn": "Yes, we offer flexible installment schedules, leasing options, and lease-to-own plans."
+      }
+    ],
+    "bottomCta": {
+      "titleFr": "Essayez InBody dans votre centre",
+      "titleEn": "Test InBody in your slimming center",
+      "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+      "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+      "whatsappMsgFr": "Bonjour, je souhaite essayer InBody dans mon centre d'amincissement",
+      "whatsappMsgEn": "Hello, I would like to test InBody in my slimming center"
+    },
+    "customConfig": {
+      "heroImageRatio": "3 / 2"
+    },
+    "seoTitleFr": "Centres d’Amincissement — Remodelage Corporel Non-Invasif",
+    "seoTitleEn": "Slimming Centers — Non-Invasive Body Contouring",
+    "seoDescriptionFr": "Technologies Omeoenergetica, ProIcon BodySculpt et bilans InBody pour des cures minceur mesurables et rentables.",
+    "seoDescriptionEn": "Combine Omeoenergetica, PRO-icon BodySculpt, and InBody scans for measurable, high-ROI slimming programs."
+  },
+  "esthetique": {
+    "heroVariant": "tint",
+    "heroBadgeFr": "TECHNOLOGIES ESTHÉTIQUES EN TUNISIE",
+    "heroBadgeEn": "AESTHETIC TECHNOLOGIES IN TUNISIA",
+    "heroHeadlineFr": "Des soins visage et corps fondés sur le fascia, pour une clientèle exigeante",
+    "heroHeadlineEn": "Fascia-focused facial and body treatments for discerning clientele",
+    "heroSubheadlineFr": "Omeoenergetica pour les soins visage et corps, ProIcon pour l'électrostimulation : une offre complète pour les instituts et les médecins esthétiques.",
+    "heroSubheadlineEn": "Omeoenergetica for face and body rejuvenation, PRO-icon for EMS toning: a turnkey portfolio for institutes and aesthetic clinics.",
+    "heroCtaLabelFr": "Demander une démo",
+    "heroCtaLabelEn": "Request a demo",
+    "whatsappIntroFr": "Bonjour Medical Concept, je suis médecin esthétique ou gérant d'institut et je souhaite des informations.",
+    "whatsappIntroEn": "Hello Medical Concept, I am an aesthetic physician / institute owner and would like information.",
+    "heroImageAltFr": "Soin visage et corps Omeoenergetica en cabine esthétique en Tunisie",
+    "heroImageAltEn": "Omeoenergetica facial and body aesthetic treatment in Tunisia",
+    "expectations": [
+      {
+        "titleFr": "Des soins différenciants",
+        "titleEn": "Stand-out protocols",
+        "descriptionFr": "Une approche fascia et longévité encore rare en Tunisie.",
+        "descriptionEn": "A distinctive fascia and cellular longevity approach still rare in the region."
+      },
+      {
+        "titleFr": "Une offre corps complète",
+        "titleEn": "Complete body contouring menu",
+        "descriptionFr": "Associer les soins à des séances d'électrostimulation ProIcon.",
+        "descriptionEn": "Combine biophysical body care with targeted PRO-icon EMS sessions."
+      },
+      {
+        "titleFr": "Un accompagnement complet",
+        "titleEn": "End-to-end support",
+        "descriptionFr": "Installation, formation des praticiennes et SAV réactif.",
+        "descriptionEn": "Installation, practitioner certification training, and responsive after-sales service."
+      }
+    ],
+    "solutionsSectionTitleFr": "Nos solutions pour vous",
+    "solutionsSectionTitleEn": "Our solutions for you",
+    "solutionsItems": [
+      {
+        "brandId": "omeoenergetica",
+        "imageUrl": "/api/media/file/optimized/omeo-collection.webp",
+        "imageAltFr": "Omeoenergetica Beauty Device Collection",
+        "imageAltEn": "Omeoenergetica device collection",
+        "badgeFr": "OMEOENERGETICA · ESTHÉTIQUE ET BIEN-ÊTRE",
+        "badgeEn": "OMEOENERGETICA · AESTHETICS & WELLNESS",
+        "titleFr": "Gamme Omeoenergetica",
+        "titleEn": "Omeoenergetica Range",
+        "descriptionFr": "Soins visage et corps, approche fascia et longévité.",
+        "descriptionEn": "Facial and body biophysical care built around fascia health and longevity.",
+        "linkUrl": "/marques/omeoenergetica",
+        "linkLabelFr": "Voir la gamme",
+        "linkLabelEn": "View range"
+      },
+      {
+        "brandId": "proicon",
+        "imageUrl": "/api/media/file/optimized/prod5-proicon.webp",
+        "imageAltFr": "PRO-icon EMS",
+        "imageAltEn": "PRO-icon EMS",
+        "badgeFr": "PRO-ICON · EMS",
+        "badgeEn": "PRO-ICON · EMS",
+        "titleFr": "PRO-icon EMS",
+        "titleEn": "PRO-icon EMS",
+        "descriptionFr": "Électrostimulation avec programmes de rééducation et d'entraînement, pilotée depuis une tablette.",
+        "descriptionEn": "Tablet-controlled electrostimulation with toning, lifting, and recovery programs.",
+        "linkUrl": "/marques/proicon",
+        "linkLabelFr": "Voir le système",
+        "linkLabelEn": "View system"
+      }
+    ],
+    "section4Variant": "accompaniment",
+    "testimonials": [],
+    "accompanimentTextFr": "Vous n'achetez pas seulement une machine : vous êtes accompagné de la démo jusqu'au suivi",
+    "accompanimentTextEn": "You aren't just buying a machine: we support you from the initial demo all the way through ongoing follow-up",
+    "faqs": [
+      {
+        "questionFr": "Les soins Omeoenergetica conviennent-ils à un institut ?",
+        "questionEn": "Are Omeoenergetica treatments suited to beauty institutes?",
+        "answerFr": "Oui, parfaitement. Les protocoles Omeoenergetica sont conçus pour sublimer l'expérience cabine en institut de beauté haut de gamme comme en cabinet de médecine esthétique. Ils combinent thérapie cellulaire active, travail profond sur les fascias et cosmétique fonctionnelle pour des résultats spectaculaires dès la première séance.",
+        "answerEn": "Yes, completely. Omeoenergetica protocols are tailored for both luxury institutes and aesthetic medicine practices, combining active cellular stimulation, deep fascia work, and functional skincare with visible results from session one."
+      },
+      {
+        "questionFr": "Peut-on essayer l'appareil avant d'acheter ?",
+        "questionEn": "Can we book a live trial before deciding?",
+        "answerFr": "Absolument. Nous organisons des démonstrations et des soins tests gratuits directement dans votre institut, cabinet ou à notre showroom de Tunis pour vous et vos équipes de praticiennes.",
+        "answerEn": "Yes. We organize free test sessions directly in your institute/clinic or at our Tunis showroom for you and your practitioners."
+      },
+      {
+        "questionFr": "Que se passe-t-il en cas de panne ?",
+        "questionEn": "What happens if a unit requires service?",
+        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24 à 48h ouvrées. En cas d'immobilisation de l'appareil, nous mettons à votre disposition un équipement de prêt de remplacement pour ne jamais interrompre vos rendez-vous clients.",
+        "answerEn": "Our local service team intervenes within 24–48 business hours across Tunisia and supplies a loaner unit so client appointments are never canceled."
+      },
+      {
+        "questionFr": "Existe-t-il des solutions de financement ?",
+        "questionEn": "Are financing plans available?",
+        "answerFr": "Oui, nous proposons des facilités de paiement échelonné, des solutions de leasing professionnel adaptées et des formules de location avec option d’achat en partenariat avec les organismes financiers.",
+        "answerEn": "Yes, we provide staged payment plans, professional leasing, and lease-to-own solutions."
+      }
+    ],
+    "bottomCta": {
+      "titleFr": "Découvrez Omeoenergetica dans votre institut",
+      "titleEn": "Experience Omeoenergetica in your clinic or institute",
+      "subtitleFr": "Garantie 2 ans, SAV sous 24-48h, formation incluse, solutions de financement.",
+      "subtitleEn": "2-year warranty, 24-48h after-sales support, training included, financing options.",
+      "whatsappMsgFr": "Bonjour, je souhaite découvrir Omeoenergetica dans mon institut ou cabinet",
+      "whatsappMsgEn": "Hello, I would like to discover Omeoenergetica for my institute or clinic"
+    },
+    "customConfig": {
+      "heroImageRatio": "1 / 1"
+    },
+    "seoTitleFr": "Instituts & Médecins Esthétiques — Technologies Régénératives",
+    "seoTitleEn": "Aesthetic Clinics & Doctors — Regenerative Technologies",
+    "seoDescriptionFr": "Rajeunissement tissulaire, stimulation de collagène Omeoenergetica et remodelage corporel non-invasif.",
+    "seoDescriptionEn": "Tissue rejuvenation, Omeoenergetica collagen stimulation, and non-invasive facial and body sculpting."
+  },
+  "kinesitherapeutes": {
+    "heroVariant": "plain",
+    "heroBadgeFr": "MATÉRIEL DE KINÉSITHÉRAPIE EN TUNISIE",
+    "heroBadgeEn": "PHYSIOTHERAPY EQUIPMENT IN TUNISIA",
+    "heroHeadlineFr": "Équipez votre cabinet : des séances plus efficaces, des résultats plus rapides",
+    "heroHeadlineEn": "Equip your practice: more effective sessions, faster patient recovery",
+    "heroSubheadlineFr": "Cinq solutions complémentaires, une seule équipe pour l'installation, la formation et le SAV.",
+    "heroSubheadlineEn": "Five complementary clinical solutions, backed by one local team for installation, training, and after-sales support.",
+    "heroCtaLabelFr": "Demander une démo au cabinet",
+    "heroCtaLabelEn": "Request an in-clinic demo",
+    "whatsappIntroFr": "Bonjour Medical Concept, je suis kinésithérapeute et je souhaite des informations.",
+    "whatsappIntroEn": "Hello Medical Concept, I am a physiotherapist and would like information.",
+    "heroImageAltFr": "Séance de kinésithérapie avec équipement Medical Concept",
+    "heroImageAltEn": "Physiotherapy session with Medical Concept equipment",
+    "expectations": [
+      {
+        "titleFr": "Gagner du temps à chaque séance",
+        "titleEn": "Save time on every session",
+        "descriptionFr": "Plus de résultats en moins de temps, pour vous et pour votre patient.",
+        "descriptionEn": "Stronger clinical results in less time, for both practitioner and patient."
+      },
+      {
+        "titleFr": "Traiter plus de pathologies",
+        "titleEn": "Treat a wider range of pathologies",
+        "descriptionFr": "Douleur, œdème, rééducation post-opératoire, sport, gériatrie.",
+        "descriptionEn": "Acute pain, edema, post-op orthopedic care, sports injuries, and geriatrics."
+      },
+      {
+        "titleFr": "Vous différencier",
+        "titleEn": "Differentiate your practice",
+        "descriptionFr": "Un pack marketing offert pour chaque achat de nos solutions.",
+        "descriptionEn": "A complimentary marketing kit included with every equipment purchase."
+      }
+    ],
+    "solutionsSectionTitleFr": "Nos solutions pour les kinésithérapeutes",
+    "solutionsSectionTitleEn": "Our solutions for physiotherapists",
+    "solutionsItems": [
+      {
+        "brandId": "humantecar",
+        "imageUrl": "/api/media/file/optimized/prod1-hcr1002.webp",
+        "imageAltFr": "Humantecar HCR 1002 HydraFascia",
+        "imageAltEn": "Humantecar HCR 1002 HydraFascia",
+        "badgeFr": "HUMANTECAR · TÉCARTHÉRAPIE",
+        "badgeEn": "HUMANTECAR · TECAR THERAPY",
+        "titleFr": "HCR 1002 HydraFascia",
+        "titleEn": "HCR 1002 HydraFascia",
+        "descriptionFr": "Chaleur produite dans les tissus, télécommande sans fil : vos deux mains restent sur le patient.",
+        "descriptionEn": "Endogenous heat generation with wireless control so both hands stay on the patient.",
+        "linkUrl": "/marques/humantecar",
+        "linkLabelFr": "Voir l'appareil",
+        "linkLabelEn": "View device"
+      },
+      {
+        "brandId": "zamar",
+        "imageUrl": "/api/media/file/optimized/product-zamar-zone.webp",
+        "imageAltFr": "Zamar Z-ONE et ZC3",
+        "imageAltEn": "Zamar Z-ONE and ZC3",
+        "badgeFr": "ZAMAR · CRYOTHÉRAPIE COMPRESSIVE",
+        "badgeEn": "ZAMAR · COMPRESSIVE CRYOTHERAPY",
+        "titleFr": "Z-ONE et ZC3",
+        "titleEn": "Z-ONE & ZC3",
+        "descriptionFr": "Froid et compression sans glace ni eau, température réglée au degré près.",
+        "descriptionEn": "Ice-free, water-free cold and compression with 1°C temperature accuracy.",
+        "linkUrl": "/marques/zamar",
+        "linkLabelFr": "Voir les appareils",
+        "linkLabelEn": "View devices"
+      },
+      {
+        "brandId": "mad-up",
+        "imageUrl": "/api/media/file/optimized/prod3-madup.webp",
+        "imageAltFr": "Mad-Up Pro",
+        "imageAltEn": "Mad-Up Pro",
+        "badgeFr": "MAD-UP · BFR",
+        "badgeEn": "MAD-UP · BFR",
+        "titleFr": "Mad-Up Pro",
+        "titleEn": "Mad-Up Pro",
+        "descriptionFr": "Renforcer le muscle sans charger l'articulation, 1 ou 2 patients à la fois.",
+        "descriptionEn": "Build muscle strength without overloading joints, for 1 or 2 patients at once.",
+        "linkUrl": "/marques/mad-up",
+        "linkLabelFr": "Voir l'appareil",
+        "linkLabelEn": "View device"
+      },
+      {
+        "brandId": "lojer",
+        "imageUrl": "/api/media/file/optimized/prod4-manuthera.webp",
+        "imageAltFr": "Lojer Manuthera 242C",
+        "imageAltEn": "Lojer Manuthera 242C",
+        "badgeFr": "LOJER · TABLE DE SOIN",
+        "badgeEn": "LOJER · TREATMENT TABLE",
+        "titleFr": "Manuthera 242C",
+        "titleEn": "Manuthera 242C",
+        "descriptionFr": "Table finlandaise de mobilisation et de thérapie manuelle, structure garantie 10 ans.",
+        "descriptionEn": "Finnish 3D mobilization and manual therapy table with a 10-year structural warranty.",
+        "linkUrl": "/marques/lojer",
+        "linkLabelFr": "Voir la table",
+        "linkLabelEn": "View table"
+      },
+      {
+        "brandId": "proicon",
+        "imageUrl": "/api/media/file/optimized/prod5-proicon.webp",
+        "imageAltFr": "PRO-icon EMS",
+        "imageAltEn": "PRO-icon EMS",
+        "badgeFr": "PRO-ICON · EMS",
+        "badgeEn": "PRO-ICON · EMS",
+        "titleFr": "PRO-icon EMS",
+        "titleEn": "PRO-icon EMS",
+        "descriptionFr": "Électrostimulation avec programmes de rééducation, piloté depuis une tablette.",
+        "descriptionEn": "Wireless full-body electrostimulation with dedicated rehab modes via tablet.",
+        "linkUrl": "/marques/proicon",
+        "linkLabelFr": "Voir le système",
+        "linkLabelEn": "View system"
+      }
+    ],
+    "section4Variant": "testimonials",
+    "testimonials": [
+      {
+        "name": "Amina Zammit",
+        "initials": "AZ",
+        "roleFr": "Kinésithérapeute",
+        "roleEn": "Physiotherapist",
+        "specialtyFr": "Cabinet de kinésithérapie",
+        "specialtyEn": "Physiotherapy Clinic",
+        "quoteFr": "« La table Lojer offre un confort optimal au patient et facilite considérablement le travail quotidien au cabinet. »",
+        "quoteEn": "“The Lojer table delivers outstanding comfort for patients and makes our daily manual work significantly easier.”"
+      }
+    ],
+    "accompanimentTextFr": null,
+    "accompanimentTextEn": null,
+    "faqs": [
+      {
+        "questionFr": "Quelle différence entre la tecar et la cryothérapie ?",
+        "questionEn": "What is the difference between tecar therapy and cryotherapy?",
+        "answerFr": "La técarthérapie (notamment avec Humantecar) agit par transfert d'énergie capacitive et résistive pour générer une bio-stimulation cellulaire et une hyperthermie profonde, idéale pour relâcher les contractures musculaires, relancer la microcirculation et accélérer la cicatrisation tissulaire. La cryothérapie compressive (comme Zamar) associe un froid régulé sans glace ni eau à une pression dynamique pour juguler l'inflammation aiguë, réduire les œdèmes et procurer un effet antalgique immédiat. Les deux approches sont complémentaires selon la phase de prise en charge du patient.",
+        "answerEn": "Tecar therapy (like Human Tecar) uses capacitive and resistive energy transfer for deep cellular bio-stimulation, muscle relaxation, and microcirculation. Compressive cryotherapy (like Zamar) combines regulated ice-free cooling with dynamic pneumatic pressure to control acute inflammation, clear edema, and relieve pain. Both complement each other across rehab phases."
+      },
+      {
+        "questionFr": "Peut-on essayer l'appareil avant d'acheter ?",
+        "questionEn": "Can I test a device in my clinic before buying?",
+        "answerFr": "Absolument. Nous organisons des démonstrations gratuites et des essais personnalisés directement dans votre cabinet ou dans notre Showroom à La Soukra – Tunis. Cela vous permet d'évaluer concrètement l'ergonomie, la prise en main et la réponse thérapeutique sur vos propres patients avant tout engagement.",
+        "answerEn": "Yes. We schedule free hands-on trials directly in your practice or at our La Soukra showroom in Tunis so you can evaluate ergonomics and patient response firsthand."
+      },
+      {
+        "questionFr": "Que se passe-t-il en cas de panne ?",
+        "questionEn": "What happens in case of a breakdown?",
+        "answerFr": "Medical Concept dispose d'un service après-vente interne basé en Tunisie avec des ingénieurs et techniciens biomédicaux certifiés par nos marques partenaires. Nous intervenons en 24h à 48h ouvrées. Si une réparation en atelier est nécessaire, un appareil de prêt équivalent est mis à votre disposition pour assurer la continuité ininterrompue de vos séances.",
+        "answerEn": "Medical Concept maintains an in-house biomedical team certified by our partner manufacturers. We intervene within 24–48 business hours and provide an equivalent loaner unit whenever workshop service is needed."
+      },
+      {
+        "questionFr": "Existe-t-il des solutions de financement ?",
+        "questionEn": "Are payment or leasing options available?",
+        "answerFr": "Oui. Nous proposons des facilités de paiement échelonné ainsi que des formules de leasing médical en partenariat avec les banques et établissements financiers tunisiens, afin d'adapter les mensualités à vos rentrées d'honoraires et rentabiliser rapidement chaque équipement.",
+        "answerEn": "Yes. We offer installment plans and medical leasing packages through Tunisian partner banks so monthly payments align comfortably with clinic revenue."
+      }
+    ],
+    "bottomCta": {
+      "titleFr": "Essayez l'appareil dans votre cabinet",
+      "titleEn": "Test the device in your own clinic",
+      "subtitleFr": "Formulaire pré-rempli « Kinésithérapeute » : il ne reste que votre nom et votre téléphone.",
+      "subtitleEn": "Pre-filled “Physiotherapist” request form: just add your name and phone number.",
+      "whatsappMsgFr": "Bonjour Medical Concept, je suis kinésithérapeute et je souhaite essayer un appareil dans mon cabinet.",
+      "whatsappMsgEn": "Hello Medical Concept, I am a physiotherapist and would like to test a device in my clinic."
+    },
+    "customConfig": {
+      "heroImageRatio": "4 / 3"
+    },
+    "seoTitleFr": "Kinésithérapie & Rééducation — Équipements de Pointe",
+    "seoTitleEn": "Physiotherapists & Rehabilitation — Clinical Equipment",
+    "seoDescriptionFr": "Équipez votre cabinet : Tecarthérapie Humantecar, cryothérapie Zamar, table Manuthera 242, Mad-Up BFR et PRO-icon.",
+    "seoDescriptionEn": "Equip your clinic with Human Tecar therapy, Zamar cryo-compression, Manuthera 242, Mad-Up BFR, and PRO-icon."
+  }
+}

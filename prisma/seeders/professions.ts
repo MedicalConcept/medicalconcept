@@ -1,6 +1,8 @@
 import type { PrismaClient } from '../../generated/prisma/client';
 import { collectionItems, str, strOrNull, bool, num, strArr, jsonOrDbNull, jsonArr } from './helpers';
 
+import restored from '../content/professions-restored.json';
+
 interface LegacyProfession {
   id: string;
   slugFr?: string;
@@ -9,7 +11,11 @@ interface LegacyProfession {
 }
 
 export async function seedProfessions(prisma: PrismaClient) {
-  const items = collectionItems<LegacyProfession>('professions.json');
+  // The CMS export lacks the detailed sections, recovered from the old site's source code.
+  const items = collectionItems<LegacyProfession>('professions.json').map((p) => ({
+    ...p,
+    ...(restored as Record<string, Partial<LegacyProfession>>)[p.id],
+  }));
 
   for (const p of items) {
     const data = {

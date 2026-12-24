@@ -1,52 +1,125 @@
-import { Link } from '@/i18n/navigation';
+import { ChevronRight, Quote, Star } from 'lucide-react';
 import { CmsLink } from '@/components/cms-link';
+import { CtaBanner } from '@/components/common/cta-banner';
 import { PageHero } from '@/components/common/page-hero';
-import { getProductsByIds, getBrands, getContact } from '@/lib/queries';
+import { getBrands, getContact, getMediaVariants, getProductsByIds, getSettings } from '@/lib/queries';
 import { pick } from '@/lib/i18n/pick';
 import { localizePath, entityHref } from '@/lib/i18n/paths';
+import { mediaSrcSet } from '@/lib/media';
 import type { AppLocale } from '@/i18n/routing';
 
 type Json = Record<string, any>;
 const arr = (v: unknown): Json[] => (Array.isArray(v) ? v : []);
 const strArr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 
-/** Profession detail page — /{slugFr|slugEn} */
-export async function ProfessionPage({ profession, locale }: { profession: any; locale: AppLocale }) {
-  const p = profession as any;
-  const [recommendedProducts, contact] = await Promise.all([
-    getProductsByIds(arr(p.recommendedDeviceIds).map(String)),
+const H2 = 'text-balance text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl';
+
+interface SolutionCard {
+  image?: string | null;
+  alt: string;
+  badge: string;
+  title: string;
+  description: string;
+  href: React.ComponentProps<typeof CmsLink>['href'];
+  linkLabel: string;
+}
+
+/**
+ * Profession detail page. The sections follow the CMS content; a profession
+ * created without its own expectations or solutions falls back on its benefits
+ * and recommended products, so the page is never empty.
+ */
+export async function ProfessionPage({ profession: p, locale }: { profession: any; locale: AppLocale }) {
+  const isEn = locale === 'en';
+  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const [contact, settings, variants, brands, products] = await Promise.all([
     getContact(),
+    getSettings(),
+    getMediaVariants(),
+    getBrands(),
+    arr(p.solutionsItems).length ? [] : getProductsByIds(strArr(p.recommendedDeviceIds)),
   ]);
-  const brands = p.recommendedBrandIds?.length ? await getBrands() : [];
-  const recommendedBrands = brands.filter((b) => strArr(p.recommendedBrandIds).includes(b.id));
+
+  const name = pick(p.nameFr, p.nameEn, locale);
+  // The contact form lists professions by their French name.
+  const demoUrl = `/contact?profession=${encodeURIComponent(p.nameFr || name)}&type=demo`;
+  const whatsapp = String(contact?.whatsapp || '').replace(/\D/g, '');
+  const whatsappIntro =
+    pick(p.whatsappIntroFr, p.whatsappIntroEn, locale) ||
+    tt(`Bonjour Medical Concept, je souhaite des informations (${name}).`, `Hello Medical Concept, I would like information (${name}).`);
+  const responseTime = settings?.guaranteeResponseTime || '24-48h';
 
   const heroImage = p.heroImageUrl || p.coverImageUrl;
-  const isEn = locale === 'en';
-  const name = pick(p.nameFr, p.nameEn, locale);
-  const ctaLabel = pick(p.heroCtaLabelFr, p.heroCtaLabelEn, locale) || (isEn ? 'Request a demo' : 'Demander une démo');
-  const ctaUrl = p.heroCtaUrl || `/contact?profession=${encodeURIComponent(p.nameFr || name)}&type=demo`;
-  const whatsapp = String(contact?.whatsapp || '').replace(/\D/g, '');
-  const whatsappIntro = pick(p.whatsappIntroFr, p.whatsappIntroEn, locale);
+  const heroRatio = (p.customConfig as Json | null)?.heroImageRatio || '4 / 3';
+
+  const expectations = (arr(p.expectations).length ? arr(p.expectations) : arr(p.benefits)).map((e) => ({
+    title: pick(e.titleFr, e.titleEn, locale),
+    description: pick(e.descriptionFr, e.descriptionEn, locale),
+    metric: pick(e.metricFr, e.metricEn, locale),
+  }));
+
+  const brandHref = (id?: string): SolutionCard['href'] => {
+    const brand = brands.find((b) => b.id === id);
+    return brand ? entityHref('brand', brand.slugFr, brand.slugEn, locale) : localizePath('/marques', locale);
+  };
+  const solutions: SolutionCard[] = arr(p.solutionsItems).length
+    ? arr(p.solutionsItems).map((s) => ({
+        image: s.imageUrl,
+        alt: pick(s.imageAltFr, s.imageAltEn, locale) || pick(s.titleFr, s.titleEn, locale),
+        badge: pick(s.badgeFr, s.badgeEn, locale),
+        title: pick(s.titleFr, s.titleEn, locale),
+        description: pick(s.descriptionFr, s.descriptionEn, locale),
+        href: s.linkUrl && !s.brandId ? localizePath(s.linkUrl, locale) : brandHref(s.brandId),
+        linkLabel: pick(s.linkLabelFr, s.linkLabelEn, locale) || tt('Voir la solution', 'View solution'),
+      }))
+    : products.map((prod) => ({
+        image: prod.image,
+        alt: pick(prod.imageAltFr, prod.imageAltEn, locale) || pick(prod.nameFr, prod.nameEn, locale),
+        badge: brands.find((b) => b.id === prod.brandId)?.name ?? '',
+        title: pick(prod.nameFr, prod.nameEn, locale),
+        description: '',
+        href: brandHref(prod.brandId ?? undefined),
+        linkLabel: tt('Voir la marque', 'View brand'),
+      }));
+  const solutionsGrid =
+    solutions.length === 2 ? 'md:grid-cols-2' : solutions.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 lg:grid-cols-3';
+
+  const testimonials = p.section4Variant === 'accompaniment' ? [] : arr(p.testimonials);
+  const faqs = arr(p.faqs);
+
+  const guarantees = [
+    [tt('Garantie 2 ans', '2-year warranty'), tt('sur tous les équipements', 'across all devices')],
+    [tt(`SAV sous ${responseTime}`, `${responseTime} after-sales support`), tt('le jour même le plus souvent', 'same day in most cases')],
+    [tt('Formation incluse', 'Training included'), tt('pour rentabiliser vite', 'for a faster return on investment')],
+    [tt('Financement', 'Financing'), tt('solutions disponibles', 'flexible options available')],
+  ].map(([title, text]) => (
+    <div key={title} className="rounded-xl border border-slate-200/80 bg-white p-4">
+      <div className="text-sm font-bold text-[#102B3B]">{title}</div>
+      <div className="mt-0.5 text-[13px] text-slate-600">{text}</div>
+    </div>
+  ));
 
   return (
     <article>
-      {/* Hero */}
       <PageHero
         badge={pick(p.heroBadgeFr, p.heroBadgeEn, locale)}
         title={pick(p.heroHeadlineFr || p.nameFr, p.heroHeadlineEn || p.nameEn, locale)}
-        subtitle={pick(p.heroSubheadlineFr, p.heroSubheadlineEn, locale)}
+        subtitle={pick(p.heroSubheadlineFr || p.overviewFr, p.heroSubheadlineEn || p.overviewEn, locale)}
         crumbs={[
-          { label: isEn ? 'Home' : 'Accueil', href: '/' },
-          { label: isEn ? 'Solutions by profession' : 'Solutions par métier', href: '/solutions' },
-          { label: name },
+          { label: tt('Accueil', 'Home'), href: '/' },
+          { label: tt('Solutions par métier', 'Solutions by profession'), href: '/solutions' },
+          { label: pick(p.navTitleFr, p.navTitleEn, locale) || name },
         ]}
         media={
           heroImage && (
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
+            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-lg" style={{ aspectRatio: heroRatio }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={heroImage}
-                alt={pick(p.heroImageAltFr, p.heroImageAltEn, locale)}
+                srcSet={mediaSrcSet(heroImage, variants)}
+                sizes="(min-width: 1024px) 480px, 100vw"
+                alt={pick(p.heroImageAltFr, p.heroImageAltEn, locale) || name}
+                fetchPriority="high"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -55,14 +128,14 @@ export async function ProfessionPage({ profession, locale }: { profession: any; 
       >
         <div className="flex flex-wrap items-center gap-3">
           <CmsLink
-            href={localizePath(ctaUrl, locale)}
+            href={localizePath(p.heroCtaUrl || demoUrl, locale)}
             className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#007DA5] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#006687]"
           >
-            {ctaLabel}
+            {pick(p.heroCtaLabelFr, p.heroCtaLabelEn, locale) || tt('Demander une démo', 'Request a demo')}
           </CmsLink>
           {whatsapp && (
             <a
-              href={`https://wa.me/${whatsapp}${whatsappIntro ? `?text=${encodeURIComponent(whatsappIntro)}` : ''}`}
+              href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(whatsappIntro)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#007DA5] bg-white/60 px-6 py-3 text-sm font-semibold text-[#007DA5] transition-colors hover:bg-sky-50"
@@ -73,256 +146,140 @@ export async function ProfessionPage({ profession, locale }: { profession: any; 
         </div>
       </PageHero>
 
-      {/* Overview */}
-      {pick(p.overviewFr, p.overviewEn, locale) && (
-        <section className="mx-auto max-w-4xl px-4 py-12 md:px-8">
-          <p className="text-lg leading-relaxed text-slate-600">
-            {pick(p.overviewFr, p.overviewEn, locale)}
-          </p>
-        </section>
-      )}
-
-      {/* Expectations */}
-      {arr(p.expectations).length > 0 && (
-        <section className="bg-slate-50 py-12">
-          <div className="mx-auto max-w-7xl px-4 md:px-8">
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {arr(p.expectations).map((e: Json, i: number) => (
-                <div key={i} className="rounded-xl border border-slate-100 bg-white p-5 shadow-sm">
-                  <h3 className="font-semibold text-[#102B3B]">{pick(e.titleFr, e.titleEn, locale)}</h3>
-                  {pick(e.descriptionFr, e.descriptionEn, locale) && (
-                    <p className="mt-2 text-sm text-slate-600">{pick(e.descriptionFr, e.descriptionEn, locale)}</p>
-                  )}
+      <div className="mx-auto max-w-7xl space-y-16 px-4 py-14 sm:space-y-20 sm:py-20 md:px-8">
+        {expectations.length > 0 && (
+          <section className="space-y-6">
+            <h2 className={H2}>{tt('Ce que vous attendez de votre équipement', 'What you expect from your equipment')}</h2>
+            <div className={`grid gap-6 ${expectations.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
+              {expectations.map((e) => (
+                <div key={e.title} className="rounded-xl border border-t-4 border-slate-200/80 border-t-[#007DA5] bg-white p-6">
+                  {e.metric && <p className="mb-2 text-lg font-extrabold text-[#007DA5]">{e.metric}</p>}
+                  <h3 className="text-base font-bold text-[#102B3B] sm:text-lg">{e.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{e.description}</p>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-      )}
-
-      {/* Benefits */}
-      {arr(p.benefits).length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {arr(p.benefits).map((b: Json, i: number) => (
-              <div key={i} className="rounded-xl border border-[#007DA5]/20 bg-[#f0f9fc] p-5">
-                <h3 className="font-semibold text-[#102B3B]">{pick(b.titleFr, b.titleEn, locale)}</h3>
-                {pick(b.descriptionFr, b.descriptionEn, locale) && (
-                  <p className="mt-2 text-sm text-slate-600">{pick(b.descriptionFr, b.descriptionEn, locale)}</p>
-                )}
-                {pick(b.metricFr, b.metricEn, locale) && (
-                  <p className="mt-3 text-2xl font-bold text-[#007DA5]">{pick(b.metricFr, b.metricEn, locale)}</p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Solutions */}
-      {arr(p.solutionsItems).length > 0 && (
-        <section className="bg-[#102B3B] py-14 text-white">
-          <div className="mx-auto max-w-7xl px-4 md:px-8">
-            <h2 className="text-2xl font-bold md:text-3xl">
-              {pick(p.solutionsSectionTitleFr, p.solutionsSectionTitleEn, locale) ||
-                (locale === 'en' ? 'Recommended Solutions' : 'Solutions Recommandées')}
-            </h2>
-            {pick(p.solutionsSectionSubtitleFr, p.solutionsSectionSubtitleEn, locale) && (
-              <p className="mt-2 text-slate-300">
-                {pick(p.solutionsSectionSubtitleFr, p.solutionsSectionSubtitleEn, locale)}
-              </p>
-            )}
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {arr(p.solutionsItems).map((s: Json, i: number) => (
-                <div key={s.id ?? i} className="overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10">
-                  {s.imageUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.imageUrl} alt={pick(s.imageAltFr, s.imageAltEn, locale)} className="h-44 w-full object-cover" />
-                  )}
-                  <div className="p-5">
-                    {pick(s.badgeFr, s.badgeEn, locale) && (
-                      <span className="text-xs font-semibold uppercase tracking-wide text-[#4FC3E8]">
-                        {pick(s.badgeFr, s.badgeEn, locale)}
-                      </span>
-                    )}
-                    <h3 className="mt-1 font-semibold">{pick(s.titleFr, s.titleEn, locale)}</h3>
-                    {pick(s.subtitleFr, s.subtitleEn, locale) && (
-                      <p className="text-sm text-slate-300">{pick(s.subtitleFr, s.subtitleEn, locale)}</p>
-                    )}
-                    {pick(s.descriptionFr, s.descriptionEn, locale) && (
-                      <p className="mt-2 text-sm text-slate-400">{pick(s.descriptionFr, s.descriptionEn, locale)}</p>
-                    )}
-                    {strArr(s.highlightsFr).length > 0 && (
-                      <ul className="mt-3 space-y-1 text-sm">
-                        {(locale === 'en' ? strArr(s.highlightsEn) : strArr(s.highlightsFr)).map((h: string, j: number) => (
-                          <li key={j} className="flex gap-2 text-slate-300">
-                            <span className="text-[#4FC3E8]">✓</span> {h}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {(s.linkUrl || s.brandId) && (
-                      <CmsLink
-                        href={s.linkUrl
-                          ? localizePath(s.linkUrl, locale)
-                          : entityHref('brand', s.brandSlugFr ?? s.brandId ?? '', s.brandSlugEn ?? s.brandId ?? '', locale)}
-                        className="mt-4 inline-block text-sm font-medium text-[#4FC3E8] hover:underline"
-                      >
-                        {pick(s.linkLabelFr, s.linkLabelEn, locale) || (locale === 'en' ? 'Learn more' : 'En savoir plus')} →
-                      </CmsLink>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Recommended products */}
-      {recommendedProducts.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-          <h2 className="text-2xl font-bold text-[#102B3B]">
-            {locale === 'en' ? 'Recommended Equipment' : 'Équipements Recommandés'}
-          </h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {recommendedProducts.map((prod) => (
-              <Link
-                key={prod.id}
-                href={{ pathname: '/contact', query: { device: prod.nameFr } }}
-                className="rounded-xl border border-slate-100 bg-white p-4 text-center shadow-sm transition hover:shadow-md"
-              >
-                {prod.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={prod.image} alt={pick(prod.imageAltFr, prod.imageAltEn, locale)} className="mx-auto h-32 w-full object-contain" />
-                )}
-                <p className="mt-2 text-sm font-semibold text-[#102B3B]">
-                  {pick(prod.nameFr, prod.nameEn, locale)}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Recommended brands */}
-      {recommendedBrands.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 pb-12 md:px-8">
-          <div className="flex flex-wrap gap-3">
-            {recommendedBrands.map((b) => (
-              <Link
-                key={b.id}
-                href={entityHref('brand', b.slugFr, b.slugEn, locale)}
-                className="rounded-full border border-[#007DA5]/30 px-5 py-2 text-sm font-medium text-[#007DA5] hover:bg-[#007DA5] hover:text-white"
-              >
-                {b.name}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Why choose us */}
-      {strArr(locale === 'en' ? p.whyChooseUsEn : p.whyChooseUsFr).length > 0 && (
-        <section className="bg-slate-50 py-12">
-          <div className="mx-auto max-w-4xl px-4 md:px-8">
-            <h2 className="text-2xl font-bold text-[#102B3B]">
-              {locale === 'en' ? 'Why Medical Concept' : 'Pourquoi Medical Concept'}
-            </h2>
-            <ul className="mt-5 space-y-3">
-              {strArr(locale === 'en' ? p.whyChooseUsEn : p.whyChooseUsFr).map((w: string, i: number) => (
-                <li key={i} className="flex gap-3 text-slate-600">
-                  <span className="mt-0.5 text-[#007DA5]">✓</span> {w}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {/* Section 4: testimonials or accompaniment */}
-      {p.section4Variant === 'accompaniment' ? (
-        pick(p.accompanimentTextFr, p.accompanimentTextEn, locale) && (
-          <section className="mx-auto max-w-4xl px-4 py-12 md:px-8">
-            <p className="text-lg leading-relaxed text-slate-600">
-              {pick(p.accompanimentTextFr, p.accompanimentTextEn, locale)}
-            </p>
           </section>
-        )
-      ) : arr(p.testimonials).length > 0 ? (
-        <section className="bg-slate-50 py-12">
-          <div className="mx-auto grid max-w-7xl gap-6 px-4 md:grid-cols-2 md:px-8">
-            {arr(p.testimonials).map((t: Json, i: number) => (
-              <figure key={t.id ?? i} className="rounded-xl border border-slate-100 bg-white p-6 shadow-sm">
-                <blockquote className="text-sm leading-relaxed text-slate-600">
-                  “{pick(t.quoteFr, t.quoteEn, locale)}”
-                </blockquote>
-                <figcaption className="mt-4">
-                  <p className="text-sm font-semibold text-[#102B3B]">{t.name}</p>
-                  <p className="text-xs text-slate-500">
-                    {pick(t.roleFr, t.roleEn, locale)}
-                    {t.specialtyFr ? ` — ${pick(t.specialtyFr, t.specialtyEn, locale)}` : ''}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      ) : null}
+        )}
 
-      {/* Single testimonial block */}
-      {p.testimonial && pick(p.testimonial.quoteFr, p.testimonial.quoteEn, locale) && (
-        <section className="mx-auto max-w-4xl px-4 py-12 md:px-8">
-          <figure className="rounded-xl border-l-4 border-[#007DA5] bg-slate-50 p-6">
-            <blockquote className="text-lg italic text-slate-700">
-              “{pick(p.testimonial.quoteFr, p.testimonial.quoteEn, locale)}”
-            </blockquote>
-            <figcaption className="mt-3 text-sm font-semibold text-[#102B3B]">
-              {pick(p.testimonial.roleFr, p.testimonial.roleEn, locale)}
-            </figcaption>
-          </figure>
-        </section>
-      )}
+        {solutions.length > 0 && (
+          <section className="space-y-6">
+            <h2 className={H2}>
+              {pick(p.solutionsSectionTitleFr, p.solutionsSectionTitleEn, locale) || tt('Nos solutions pour vous', 'Our solutions for you')}
+            </h2>
+            <div className={`grid gap-6 ${solutionsGrid}`}>
+              {solutions.map((s) => (
+                <div
+                  key={s.title}
+                  className="group relative flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-shadow focus-within:ring-2 focus-within:ring-[#007DA5] hover:shadow-md"
+                >
+                  {s.image && (
+                    <div className="mb-4 aspect-[4/3] overflow-hidden rounded-lg">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={s.image}
+                        srcSet={mediaSrcSet(s.image, variants)}
+                        sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+                        alt={s.alt}
+                        loading="lazy"
+                        className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  {s.badge && <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-[#007DA5]">{s.badge}</p>}
+                  <h3 className="text-lg font-bold text-[#102B3B]">{s.title}</h3>
+                  {s.description && <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.description}</p>}
+                  {/* The link covers the whole card. */}
+                  <CmsLink
+                    href={s.href}
+                    className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-[#007DA5] after:absolute after:inset-0 after:rounded-xl focus:outline-none"
+                  >
+                    {s.linkLabel}
+                    <span className="sr-only"> : {s.title}</span>
+                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                  </CmsLink>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
-      {/* FAQs */}
-      {arr(p.faqs).length > 0 && (
-        <section className="mx-auto max-w-4xl px-4 py-12 md:px-8">
-          <h2 className="text-2xl font-bold text-[#102B3B]">
-            {locale === 'en' ? 'Frequently Asked Questions' : 'Questions Fréquentes'}
-          </h2>
-          <div className="mt-6 space-y-4">
-            {arr(p.faqs).map((f: Json, i: number) => (
-              <details key={i} className="rounded-xl border border-slate-100 bg-white p-5 shadow-sm">
-                <summary className="cursor-pointer font-semibold text-[#102B3B]">
-                  {pick(f.questionFr, f.questionEn, locale)}
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  {pick(f.answerFr, f.answerEn, locale)}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
+        {testimonials.length > 0 ? (
+          <section className="space-y-6">
+            <h2 className={H2}>{tt('Ils nous font confiance', 'They trust us')}</h2>
+            <div className={`grid gap-6 ${testimonials.length > 1 ? 'lg:grid-cols-2' : ''}`}>
+              {testimonials.map((t) => (
+                <figure key={t.name} className="relative flex flex-col gap-5 rounded-2xl border border-slate-200/90 bg-white p-6 sm:flex-row sm:gap-8 sm:p-8">
+                  <Quote className="absolute right-6 top-6 h-8 w-8 rotate-180 fill-slate-100 text-slate-200" aria-hidden="true" />
+                  <div
+                    aria-hidden="true"
+                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#007DA5] to-[#102B3B] text-xl font-extrabold tracking-wider text-white"
+                  >
+                    {t.initials || String(t.name).slice(0, 1)}
+                  </div>
+                  <div className="flex flex-col gap-4">
+                    <div className="flex gap-1" role="img" aria-label={tt('5 étoiles sur 5', '5 out of 5 stars')}>
+                      {[0, 1, 2, 3, 4].map((i) => (
+                        <Star key={i} className="h-4 w-4 fill-[#FF5A36] text-[#FF5A36]" aria-hidden="true" />
+                      ))}
+                    </div>
+                    <blockquote className={`font-bold leading-snug text-[#102B3B] ${testimonials.length > 1 ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'}`}>
+                      {pick(t.quoteFr, t.quoteEn, locale)}
+                    </blockquote>
+                    <figcaption className="mt-auto">
+                      <p className="font-extrabold text-[#102B3B]">{t.name}</p>
+                      <p className="text-sm font-semibold text-[#007DA5]">{pick(t.roleFr, t.roleEn, locale)}</p>
+                      <p className="text-[13px] text-slate-600">{pick(t.specialtyFr, t.specialtyEn, locale)}</p>
+                    </figcaption>
+                  </div>
+                </figure>
+              ))}
+            </div>
+            <div className="grid gap-4 rounded-2xl border border-slate-200/70 bg-[#F4F8FA] p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4">{guarantees}</div>
+          </section>
+        ) : (
+          <section className="grid items-center gap-8 rounded-2xl border border-slate-200/70 bg-[#F4F8FA] p-6 sm:p-8 md:p-10 lg:grid-cols-2">
+            <p className="text-balance text-lg font-bold leading-relaxed text-[#102B3B] sm:text-xl">
+              {pick(p.accompanimentTextFr, p.accompanimentTextEn, locale) ||
+                tt(
+                  `Installation, formation sur site et SAV sous ${responseTime} : une seule équipe vous accompagne.`,
+                  `Installation, on-site training and ${responseTime} after-sales support: one team by your side.`,
+                )}
+            </p>
+            <div className="grid gap-3.5 sm:grid-cols-2">{guarantees}</div>
+          </section>
+        )}
 
-      {/* Bottom CTA */}
-      {p.bottomCta && (
-        <section className="bg-[#007DA5] py-12 text-white">
-          <div className="mx-auto max-w-4xl px-4 text-center md:px-8">
-            <h2 className="text-2xl font-bold">{pick(p.bottomCta.titleFr, p.bottomCta.titleEn, locale)}</h2>
-            {pick(p.bottomCta.subtitleFr, p.bottomCta.subtitleEn, locale) && (
-              <p className="mt-2 text-white/85">{pick(p.bottomCta.subtitleFr, p.bottomCta.subtitleEn, locale)}</p>
-            )}
-            <CmsLink
-              href={localizePath(p.bottomCta.linkUrl || '/contact', locale)}
-              className="mt-6 inline-block rounded-md bg-white px-6 py-3 text-sm font-semibold text-[#007DA5] hover:bg-slate-100"
-            >
-              {pick(p.bottomCta.buttonTextFr, p.bottomCta.buttonTextEn, locale) ||
-                (locale === 'en' ? 'Contact us' : 'Nous contacter')}
-            </CmsLink>
-          </div>
-        </section>
-      )}
+        {faqs.length > 0 && (
+          <section className="space-y-6">
+            <h2 className={H2}>{tt('Questions fréquentes', 'Frequently asked questions')}</h2>
+            <div className="divide-y divide-slate-200 border-y border-slate-200">
+              {faqs.map((f) => (
+                <details key={f.questionFr} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold text-[#102B3B] transition-colors hover:text-[#007DA5] [&::-webkit-details-marker]:hidden">
+                    {pick(f.questionFr, f.questionEn, locale)}
+                    <ChevronRight className="h-5 w-5 shrink-0 text-[#007DA5] transition-transform group-open:rotate-90" aria-hidden="true" />
+                  </summary>
+                  <p className="max-w-4xl pb-5 text-sm leading-relaxed text-slate-600 sm:text-base">{pick(f.answerFr, f.answerEn, locale)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <CtaBanner
+        locale={locale}
+        title={pick(p.bottomCta?.titleFr, p.bottomCta?.titleEn, locale) || tt('Parlons de votre équipement', "Let's discuss your equipment")}
+        text={
+          pick(p.bottomCta?.subtitleFr, p.bottomCta?.subtitleEn, locale) ||
+          tt('Planifiez une démonstration dans notre showroom ou sur site.', 'Schedule a demo at our showroom or on site.')
+        }
+        primary={{ href: demoUrl, label: tt('Demander une démo', 'Request a demo') }}
+        whatsapp={contact?.whatsapp}
+        whatsappDisplay={contact?.whatsappDisplay}
+        whatsappText={pick(p.bottomCta?.whatsappMsgFr, p.bottomCta?.whatsappMsgEn, locale) || whatsappIntro}
+      />
     </article>
   );
 }

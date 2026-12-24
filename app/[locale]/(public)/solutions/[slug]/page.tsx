@@ -18,11 +18,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     ? profession.seoTitleEn || profession.seoTitleFr || profession.nameEn || profession.nameFr
     : profession.seoTitleFr || profession.seoTitleEn || profession.nameFr || profession.nameEn;
   const description = loc === 'en'
-    ? profession.seoDescriptionEn || profession.seoDescriptionFr
-    : profession.seoDescriptionFr || profession.seoDescriptionEn;
+    ? profession.seoDescriptionEn || profession.heroSubheadlineEn || profession.heroSubheadlineFr
+    : profession.seoDescriptionFr || profession.heroSubheadlineFr || profession.heroSubheadlineEn;
+  const image = profession.ogImage || profession.heroImageUrl || profession.coverImageUrl;
   return {
     title,
     description: description || undefined,
+    openGraph: { title, description: description || undefined, images: image ? [image] : undefined },
     alternates: {
       canonical: entityUrl('profession', profession.slugFr, profession.slugEn, loc),
       languages: {
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default function ProfessionSlugPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-16 text-slate-400">Chargement…</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#f0f6fa]" />}>
       <ProfessionSlugContent params={params} />
     </Suspense>
   );
