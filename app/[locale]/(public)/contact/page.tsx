@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { redirect } from '@/i18n/navigation';
-import { Link } from '@/i18n/navigation';
+import NextLink from 'next/link';
+import { redirect } from 'next/navigation';
+import { getPathname } from '@/i18n/navigation';
 import {
   Clock,
   Globe,
@@ -137,14 +138,13 @@ async function ContactDynamic({
 }) {
   const tt = (fr: string, en: string) => (isEn ? en : fr);
   const sp = await searchParams;
+  // next-intl drops the hash from pathname objects, so it is appended here.
+  const savFormHref = `${getPathname({ href: '/warranty', locale })}#formulaire-sav`;
 
   const subject = typeof sp.subject === 'string' ? sp.subject : undefined;
   const type = typeof sp.type === 'string' ? sp.type : undefined;
   if (subject === 'sav' || type === 'sav') {
-    redirect({
-      href: { pathname: '/warranty', hash: 'formulaire-sav' } as never,
-      locale,
-    });
+    redirect(savFormHref);
   }
 
   const param = (v: string | string[] | undefined, max: number) =>
@@ -361,10 +361,10 @@ async function ContactDynamic({
                 'All our equipment comes with a 2-year warranty. To report a fault with serial number, urgency level, and attachment, please use our dedicated technical support form.'
               )}
             </p>
-            <Link href="/warranty" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#007DA5] hover:underline">
+            <NextLink href={savFormHref} className="inline-flex items-center gap-1.5 text-sm font-bold text-[#007DA5] hover:underline">
               <span>{tt('Accéder au formulaire SAV', 'Open the SAV support form')}</span>
               <span aria-hidden="true">→</span>
-            </Link>
+            </NextLink>
           </div>
         </div>
 

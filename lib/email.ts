@@ -11,6 +11,8 @@ export interface SendEmailOptions {
   subject: string;
   textBody: string;
   toEmail?: string;
+  /** Send to the after-sales address instead of the general one. */
+  toSupport?: boolean;
   replyTo?: string;
   attachments?: EmailAttachmentInput[];
 }
@@ -43,7 +45,8 @@ async function resolveConfig(toOverride?: string): Promise<SmtpConfig> {
     pass: (env('SMTP_PASS') || settings?.smtpPass || '').trim(),
     from: pick('SMTP_FROM', 'smtpFrom', 'contact@mtdgroup.info'),
     to: (toOverride || env('SMTP_TO') || settings?.smtpTo || 'fatma.abid@mtd-group.biz').trim(),
-    savTo: (env('SMTP_SAV_TO') || settings?.smtpSavTo || settings?.smtpTo || 'fatma.abid@mtd-group.biz').trim(),
+    // Managed in the CMS settings only, so an env value can't override the administrator.
+    savTo: (settings?.smtpSavTo || settings?.smtpTo || 'fatma.abid@mtd-group.biz').trim(),
     encryption: String(env('SMTP_ENCRYPTION') || settings?.smtpEncryption || 'aucun').trim().toLowerCase(),
   };
 }
@@ -124,6 +127,7 @@ export async function sendNotificationEmailDetailed(
   options: SendEmailOptions
 ): Promise<{ delivered: boolean; error?: string }> {
   const cfg = await resolveConfig(options.toEmail);
+  if (options.toSupport && !options.toEmail) cfg.to = cfg.savTo;
 
   if (!cfg.pass || cfg.pass === 'CHANGE_ME' || !cfg.user || !cfg.host) {
     return {

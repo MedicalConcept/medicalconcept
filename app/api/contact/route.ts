@@ -4,28 +4,7 @@ import { getPrisma } from '@/lib/db';
 import { sendNotificationEmailDetailed } from '@/lib/email';
 import { formatValidationMessage, getValidationMessages, type ValidationKey } from '@/lib/i18n/validation-messages';
 import { CONTACT_RULES } from '@/lib/validation/contact-rules';
-
-const stripCtl = (v: string) =>
-  Array.from(v)
-    .filter((c) => {
-      const n = c.codePointAt(0)!;
-      return n === 10 || (n >= 32 && n !== 127);
-    })
-    .join('');
-
-const cleanText = (max: number) =>
-  z
-    .string()
-    .trim()
-    .max(max)
-    .transform((v) => stripCtl(v).replace(/\n/g, ' ').trim());
-
-// Multiline field — keeps single newlines, strips the rest.
-const cleanMessage = z
-  .string()
-  .trim()
-  .max(CONTACT_RULES.messageMax)
-  .transform((v) => stripCtl(v).replace(/\r/g, '').trim());
+import { cleanMessage, cleanText, createRateLimiter } from '@/lib/validation/form-guards';
 
 const ContactSubmissionSchema = z.object({
   requestType: z
@@ -51,7 +30,7 @@ const ContactSubmissionSchema = z.object({
   profession: cleanText(CONTACT_RULES.professionMax).optional().default(''),
   city: cleanText(CONTACT_RULES.cityMax).optional().default(''),
   device: cleanText(CONTACT_RULES.deviceMax).optional().default(''),
-  message: cleanMessage.optional().default(''),
+  message: cleanMessage(CONTACT_RULES.messageMax).optional().default(''),
   consent: z.literal(true),
   // UI locale — used only to localize error responses, never stored.
   locale: z.enum(['fr', 'en']).optional().default('fr'),
@@ -96,20 +75,7 @@ function validationError(issues: ZodIssueLike[]): { key: ValidationKey; params?:
   }
 }
 
-// Best-effort in-memory rate limiter (per IP, 5 submissions / 10 min).
-const hits = new Map<string, number[]>();
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const windowMs = 10 * 60 * 1000;
-  const list = (hits.get(ip) ?? []).filter((t) => now - t < windowMs);
-  if (list.length >= 5) {
-    hits.set(ip, list);
-    return true;
-  }
-  list.push(now);
-  hits.set(ip, list);
-  return false;
-}
+const isRateLimited = createRateLimiter();
 
 export async function POST(req: NextRequest) {
   let body: unknown;
@@ -128,13 +94,7 @@ export async function POST(req: NextRequest) {
       : 'fr';
   const t = getValidationMessages(locale);
 
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '';
-  // Rate-limit only public IPs — loopback/private/dev addresses are exempt
-  // (Next dev injects x-forwarded-for for localhost, which would share one bucket).
-  const isPublicIp =
-    ip &&
-    !/^127\.|::1|::ffff:127\.|^10\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.|^169\.254\.|^localhost$/i.test(ip);
-  if (isPublicIp && rateLimited(ip)) {
+  if (isRateLimited(req)) {
     return NextResponse.json(
       { success: false, error: t.rateLimited },
       { status: 429 }

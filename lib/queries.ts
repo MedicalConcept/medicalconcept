@@ -98,6 +98,16 @@ export async function getAllProducts() {
   });
 }
 
+/** Active questions shown on the after-sales page. */
+export async function getSupportFaqs() {
+  'use cache';
+  cacheLife('hours');
+  return getPrisma().faqItem.findMany({
+    where: { active: true, scope: { in: ['warranty', 'sav'] } },
+    orderBy: { order: 'asc' },
+  });
+}
+
 export async function getEvents() {
   'use cache';
   cacheLife('hours');

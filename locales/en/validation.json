@@ -9,5 +9,7 @@
   "fullNameChars": "Name contains invalid characters.",
   "consentRequired": "Consent is required.",
   "minLength": "Minimum {min} characters required.",
-  "tooLong": "Text is too long (maximum {max} characters)."
+  "tooLong": "Text is too long (maximum {max} characters).",
+  "fileTooLarge": "The file exceeds the {max} MB limit.",
+  "fileType": "File format not accepted."
 }
