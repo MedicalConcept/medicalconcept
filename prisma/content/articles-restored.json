@@ -1,0 +1,960 @@
+{
+  "composition-corporelle-poids": {
+    "introFr": "Le pèse-personne donne un seul chiffre. Il ne dit pas si un kilo perdu vient de la graisse, du muscle ou de l'eau. Pour un nutritionniste, un diabétologue ou un coach, cette différence change tout : elle décide du programme, du rythme et du discours tenu au patient.",
+    "introEn": "A standard scale only gives a single number. It cannot tell whether one kilogram lost comes from fat, skeletal muscle, or water. For a nutritionist, diabetologist, or coach, that difference changes everything: it guides the protocol, pace, and patient education.",
+    "tagsFr": [
+      "composition corporelle InBody",
+      "impédancemétrie médicale Tunisie",
+      "masse musculaire squelettique",
+      "suivi nutritionnel clinique",
+      "angle de phase 50 kHz",
+      "bilan métabolique cabinet"
+    ],
+    "tagsEn": [
+      "InBody body composition",
+      "medical bioimpedance Tunisia",
+      "skeletal muscle mass",
+      "clinical nutrition tracking",
+      "50 kHz phase angle",
+      "metabolic assessment clinic"
+    ],
+    "aliases": [
+      "composition-corporelle-pourquoi-le-poids-ne-suffit-plus"
+    ],
+    "categoriesFr": [
+      "Nutrition",
+      "Sport"
+    ],
+    "categoriesEn": [
+      "Nutrition",
+      "Sport"
+    ],
+    "sections": [
+      {
+        "id": "poids-ne-montre-pas",
+        "titleFr": "Ce que le poids ne montre pas",
+        "titleEn": "What body weight fails to show",
+        "contentFr": "Deux personnes de même taille et de même poids peuvent avoir une masse musculaire et une masse grasse très différentes. L'une a besoin de perdre de la graisse, l'autre de gagner du muscle. Le poids seul ne permet pas de les distinguer, ni de voir qu'un patient perd du muscle pendant un régime.",
+        "contentEn": "Two individuals of the same height and weight can have vastly different muscle mass and body fat levels. One needs fat reduction, the other needs muscle gain. Weight alone cannot tell them apart—nor reveal when a patient is losing muscle mass during a diet."
+      },
+      {
+        "id": "ce-que-mesure-un-bilan",
+        "titleFr": "Ce que mesure un bilan de composition corporelle",
+        "titleEn": "What a body composition scan measures",
+        "contentFr": "Un analyseur InBody fait passer un courant très faible dans le corps, à plusieurs fréquences, et mesure la résistance des tissus. Il en déduit notamment :",
+        "contentEn": "An InBody analyzer sends a very mild multi-frequency current through the body to measure tissue impedance directly. It determines:",
+        "bulletsFr": [
+          "la masse musculaire squelettique et la masse grasse ;",
+          "l'eau corporelle totale et le rapport entre eau extracellulaire et eau totale ;",
+          "la répartition du muscle et de la graisse entre les bras, les jambes et le tronc ;",
+          "selon le modèle, l'angle de phase et l'historique des bilans."
+        ],
+        "bulletsEn": [
+          "skeletal muscle mass and body fat mass;",
+          "total body water and the extracellular-to-total water ratio (ECW/TBW);",
+          "segmental muscle and fat distribution across arms, legs, and trunk;",
+          "depending on the model, phase angle and longitudinal scan history."
+        ]
+      },
+      {
+        "id": "ce-que-cela-change",
+        "titleFr": "Ce que cela change en consultation",
+        "titleEn": "How this changes your consultation",
+        "contentFr": "La feuille de résultats devient un support d'implication. Le patient voit ce qui change d'un bilan à l'autre, même quand le poids stagne. Le professionnel ajuste le programme sur des données mesurées, et peut montrer un progrès que la balance ne montre pas.",
+        "contentEn": "The result sheet becomes an engagement tool. Patients see tangible changes from visit to visit even when total weight plateaus. Practitioners adjust nutrition plans using objective metrics and showcase progress a standard scale misses."
+      }
+    ],
+    "callout": {
+      "titleFr": "Pour aller plus loin",
+      "titleEn": "Go further",
+      "descriptionFr": "Découvrez les analyseurs InBody adaptés aux cabinets de nutrition, de diabétologie et aux pharmacies.",
+      "descriptionEn": "Explore InBody analyzers tailored for nutrition practices, diabetology clinics, and pharmacies.",
+      "linkTextFr": "Solutions pour les nutritionnistes →",
+      "linkTextEn": "Solutions for nutritionists →",
+      "linkUrl": "/solutions-par-metier/nutritionnistes"
+    },
+    "bottomBanner": {
+      "titleFr": "Testez InBody dans votre cabinet",
+      "titleEn": "Test InBody in your practice",
+      "descriptionFr": "Démonstration gratuite chez vous ou dans nos locaux à La Soukra.",
+      "descriptionEn": "Free live demonstration at your clinic or at our showroom in La Soukra.",
+      "buttonTextFr": "Demander une démo",
+      "buttonTextEn": "Request a demo",
+      "buttonUrl": "/contact?brand=inbody&type=demo",
+      "whatsappTextFr": "WhatsApp +216 58 866 619",
+      "whatsappTextEn": "WhatsApp +216 58 866 619",
+      "whatsappMsgFr": "Bonjour%2C%20je%20souhaite%20tester%20InBody%20dans%20mon%20cabinet",
+      "whatsappMsgEn": "Hello%2C%20I%20would%20like%20to%20test%20InBody%20in%20my%20practice"
+    }
+  },
+  "tecartherapie-ce-qui-change": {
+    "introFr": "La técarthérapie s'impose aujourd'hui comme un standard incontournable en kinésithérapie du sport et en rééducation fonctionnelle. En stimulant les processus naturels de régénération cellulaire par diathermie profonde, elle réduit considérablement la douleur et les temps de prise en charge.",
+    "introEn": "Tecar therapy has become a core standard in sports physiotherapy and functional rehabilitation. By stimulating natural cellular regeneration through deep diathermy, it significantly reduces pain and shortens recovery timelines.",
+    "tagsFr": [
+      "técarthérapie Human Tecar",
+      "kinésithérapie Tunisie",
+      "radiofréquence capacitive résistive",
+      "rééducation fonctionnelle",
+      "traitement tendinopathie sport",
+      "diathermie profonde HCR 1002"
+    ],
+    "tagsEn": [
+      "Human Tecar therapy",
+      "physiotherapy Tunisia",
+      "capacitive resistive radiofrequency",
+      "functional rehabilitation",
+      "sports tendinopathy care",
+      "deep diathermy HCR 1002"
+    ],
+    "aliases": [
+      "tecartherapie-ce-qui-change-pour-le-kine-et-pour-le-patient",
+      "tecarthérapie-guide-pratique-kinesitherapie"
+    ],
+    "categoriesFr": [
+      "Kinésithérapie",
+      "Sport"
+    ],
+    "categoriesEn": [
+      "Physiotherapy",
+      "Sport"
+    ],
+    "sections": [
+      {
+        "id": "principe-tecartherapie",
+        "titleFr": "Le principe d'action de la técarthérapie",
+        "titleEn": "How Tecar therapy works",
+        "contentFr": "La técarthérapie repose sur l’émission d’un courant électromagnétique à haute fréquence (300 kHz à 1 MHz) transmis au corps via des électrodes capacitives (CET) et résistives (RET).",
+        "contentEn": "Tecar therapy delivers a high-frequency electromagnetic current (300 kHz to 1 MHz) into targeted tissues via capacitive (CET) and resistive (RET) electrodes.",
+        "bulletsFr": [
+          "Le mode Capacitif cible les tissus mous hyper-vascularisés (muscles, système vasculaire) ;",
+          "Le mode Résistif cible les tissus à forte résistance (tendons, ligaments, cartilages et os) ;",
+          "Activation de la microcirculation et drainage rapide des œdèmes post-traumatiques."
+        ],
+        "bulletsEn": [
+          "Capacitive mode targets well-hydrated soft tissues (muscles and vascular system);",
+          "Resistive mode targets high-resistance tissues (tendons, ligaments, cartilage, and bone);",
+          "Rapid activation of microcirculation and drainage of post-traumatic edema."
+        ]
+      },
+      {
+        "id": "benefices-praticien",
+        "titleFr": "Les bénéfices concrets pour le kinésithérapeute",
+        "titleEn": "Concrete benefits for the physiotherapist",
+        "contentFr": "Pour le praticien, la técarthérapie permet de libérer les tensions musculaires en amont des thérapies manuelles. La séance devient moins éprouvante physiquement tout en apportant des résultats spectaculaires dès la première consultation.",
+        "contentEn": "For practitioners, Tecar therapy releases deep muscle tension prior to manual therapy. Sessions require less physical strain while delivering noticeable relief from the very first appointment."
+      },
+      {
+        "id": "experience-patient",
+        "titleFr": "Une expérience patient transformée",
+        "titleEn": "A transformed patient experience",
+        "contentFr": "Les patients ressentent une chaleur douce et apaisante qui soulage immédiatement la douleur. Qu’il s’agisse d’une entorse aiguë, d’une tendinopathie récidivante ou d’une lombalgie, la reprise des activités et du sport s’effectue dans des délais réduits.",
+        "contentEn": "Patients feel gentle, soothing warmth that eases pain immediately. Whether treating an acute sprain, chronic tendinopathy, or low-back pain, return to daily life and sport happens noticeably faster."
+      }
+    ],
+    "callout": {
+      "titleFr": "Équipement pour cabinets de kinésithérapie",
+      "titleEn": "Equipment for physiotherapy practices",
+      "descriptionFr": "Découvrez la gamme Human Tecar distribuée en exclusivité par Medical Concept en Tunisie.",
+      "descriptionEn": "Discover the Human Tecar range exclusively distributed by Medical Concept in Tunisia.",
+      "linkTextFr": "Solutions pour kinésithérapeutes →",
+      "linkTextEn": "Solutions for physiotherapists →",
+      "linkUrl": "/solutions-par-metier/kinesitherapeutes"
+    },
+    "bottomBanner": {
+      "titleFr": "Essayez Human Tecar dans votre cabinet",
+      "titleEn": "Try Human Tecar in your clinic",
+      "descriptionFr": "Démonstration personnalisée avec un spécialiste produit Medical Concept.",
+      "descriptionEn": "Personalized demonstration with a Medical Concept clinical product specialist.",
+      "buttonTextFr": "Demander une démo",
+      "buttonTextEn": "Request a demo",
+      "buttonUrl": "/contact?brand=humantecar&type=demo",
+      "whatsappTextFr": "WhatsApp +216 58 866 619",
+      "whatsappTextEn": "WhatsApp +216 58 866 619",
+      "whatsappMsgFr": "Bonjour%2C%20je%20souhaite%20une%20démo%20Human%20Tecar",
+      "whatsappMsgEn": "Hello%2C%20I%20would%20like%20a%20Human%20Tecar%20demo"
+    }
+  },
+  "atsn-sheraton-tunis": {
+    "introFr": "Medical Concept a le plaisir d’annoncer sa participation en tant que partenaire officiel au 8ème Congrès International de Nutrition organisé par l’ATSN (Association Tunisienne des Sciences de la Nutrition) à l’Hôtel Sheraton Tunis.",
+    "introEn": "Medical Concept is pleased to announce its participation as an official partner at the 8th International Nutrition Congress organized by ATSN (Tunisian Association of Nutrition Sciences) at Hotel Sheraton Tunis.",
+    "tagsFr": [
+      "congrès nutrition ATSN Tunis",
+      "InBody 770 recherche clinique",
+      "InBody 270 et 370S",
+      "nutrition clinique Tunisie",
+      "Sheraton Tunis événement médical",
+      "impédancemétrie segmentaire"
+    ],
+    "tagsEn": [
+      "ATSN nutrition congress Tunis",
+      "InBody 770 clinical research",
+      "InBody 270 and 370S",
+      "clinical nutrition Tunisia",
+      "Sheraton Tunis medical event",
+      "segmental bioimpedance"
+    ],
+    "aliases": [
+      "8e-congres-international-de-nutrition-atsn"
+    ],
+    "categoriesFr": [
+      "Nutrition",
+      "Événements"
+    ],
+    "categoriesEn": [
+      "Nutrition",
+      "Events"
+    ],
+    "sections": [
+      {
+        "id": "stand-medical-concept",
+        "titleFr": "Au programme de notre stand",
+        "titleEn": "On our exhibition booth",
+        "contentFr": "Pendant les deux jours de l’événement, les participants pourront découvrir et tester en direct la gamme complète des analyseurs de composition corporelle InBody.",
+        "contentEn": "Throughout the two-day event, attendees can discover and test the complete range of InBody body composition analyzers live.",
+        "bulletsFr": [
+          "Démonstration en direct de l’InBody 770 pour la recherche clinique et l’hôpital ;",
+          "Présentation des modèles InBody 270 et 370S pour cabinets privés et centres de nutrition ;",
+          "Explication détaillée des ratios d’hydratation cellulaire et de la masse maigre segmentaire."
+        ],
+        "bulletsEn": [
+          "Live demonstrations of InBody 770 for clinical research and hospital settings;",
+          "Hands-on presentation of InBody 270 and 370S for private practices and nutrition clinics;",
+          "Detailed walkthrough of cellular hydration ratios and segmental lean mass."
+        ]
+      },
+      {
+        "id": "conferences-et-interventions",
+        "titleFr": "Technologies de mesure avancées en nutrition",
+        "titleEn": "Advanced measurement technologies in nutrition",
+        "contentFr": "Nos experts échangeront avec les médecins nutritionnistes, endocrinologues et chercheurs sur l’importance de l’analyse multifréquence segmentaire dans le suivi des patients obèses, diabétiques ou dénutris.",
+        "contentEn": "Our specialists will exchange with nutrition physicians, endocrinologists, and researchers on the value of segmental multi-frequency BIA in monitoring obesity, diabetes, and malnutrition."
+      },
+      {
+        "id": "rencontres-avec-les-experts",
+        "titleFr": "Prenez rendez-vous sur notre stand",
+        "titleEn": "Book a dedicated meeting on our booth",
+        "contentFr": "Afin d’assurer un accueil sur-mesure, notre équipe commerciale et technique sera à votre disposition pour réaliser des bilans personnalisés et étudier vos projets d’équipement.",
+        "contentEn": "To ensure tailored assistance, our commercial and technical team will be available to run personal body scans and review equipment plans for your clinic."
+      }
+    ],
+    "callout": {
+      "titleFr": "Solutions Médicales de Nutrition",
+      "titleEn": "Medical Nutrition Solutions",
+      "descriptionFr": "Découvrez l’ensemble des analyseurs de composition corporelle InBody certifiés pour la médecine.",
+      "descriptionEn": "Explore all medically certified InBody body composition analyzers.",
+      "linkTextFr": "Solutions pour nutritionnistes →",
+      "linkTextEn": "Solutions for nutritionists →",
+      "linkUrl": "/solutions-par-metier/nutritionnistes"
+    },
+    "bottomBanner": {
+      "titleFr": "Retrouvez-nous au Sheraton Tunis",
+      "titleEn": "Meet us at Sheraton Tunis",
+      "descriptionFr": "Contactez notre équipe pour fixer un rendez-vous privilégié durant le congrès.",
+      "descriptionEn": "Contact our team to schedule a priority meeting during the congress.",
+      "buttonTextFr": "Réserver un créneau",
+      "buttonTextEn": "Book a time slot",
+      "buttonUrl": "/contact?type=rendezvous&event=atsn",
+      "whatsappTextFr": "WhatsApp +216 58 866 619",
+      "whatsappTextEn": "WhatsApp +216 58 866 619",
+      "whatsappMsgFr": "Bonjour%2C%20je%20souhaite%20un%20RDV%20au%20Congres%20ATSN",
+      "whatsappMsgEn": "Hello%2C%20I%20would%20like%20to%20book%20a%20meeting%20at%20the%20ATSN%20Congress"
+    }
+  },
+  "hyrox-golf-soukra": {
+    "introFr": "Medical Concept s’associe à l’événement sportif international Hyrox au Golf de La Soukra pour accompagner les athlètes dans l’évaluation précise de leur condition physique et de leur récupération musculaire.",
+    "introEn": "Medical Concept joins the international Hyrox sporting event at Golf de La Soukra to support athletes in accurately assessing their physical conditioning and muscular recovery.",
+    "tagsFr": [
+      "Hyrox Golf de La Soukra",
+      "bilan InBody athlètes",
+      "électrostimulation PRO-icon EMS",
+      "préparation physique Tunisie",
+      "récupération musculaire sport",
+      "performance et hydratation"
+    ],
+    "tagsEn": [
+      "Hyrox Golf de La Soukra",
+      "InBody athlete assessment",
+      "PRO-icon EMS electrostimulation",
+      "athletic conditioning Tunisia",
+      "sports muscle recovery",
+      "performance and hydration"
+    ],
+    "aliases": [
+      "hyrox-au-golf-de-la-soukra"
+    ],
+    "categoriesFr": [
+      "Sport",
+      "Événements",
+      "Nutrition"
+    ],
+    "categoriesEn": [
+      "Sport",
+      "Events",
+      "Nutrition"
+    ],
+    "sections": [
+      {
+        "id": "bilans-inbody-athletes",
+        "titleFr": "Bilans InBody sur place pour les athlètes",
+        "titleEn": "On-site InBody assessments for athletes",
+        "contentFr": "Un espace dédié InBody est mis à disposition de l’ensemble des compétiteurs pour mesurer en moins de 60 secondes la répartition de la masse musculaire, l’équilibre hydrique et l’angle de phase.",
+        "contentEn": "A dedicated InBody station lets competitors measure segmental muscle distribution, hydration balance, and phase angle in under 60 seconds.",
+        "bulletsFr": [
+          "Évaluation précise du développement musculaire bras/jambes/tronc ;",
+          "Suivi de l’état d’hydratation avant et après l’épreuve ;",
+          "Conseils personnalisés de nos spécialistes en nutrition sportive."
+        ],
+        "bulletsEn": [
+          "Accurate assessment of muscular development across arms, legs, and trunk;",
+          "Pre- and post-race hydration tracking;",
+          "Tailored guidance from our sports nutrition specialists."
+        ]
+      },
+      {
+        "id": "demonstrations-ems",
+        "titleFr": "Démonstrations PRO-icon EMS et récupération",
+        "titleEn": "PRO-icon EMS & recovery demonstrations",
+        "contentFr": "Découvrez les dernières innovations en matière d’électrostimulation globale sans fil avec notre gamme PRO-icon EMS, idéale pour la préparation physique et la récupération accélérée.",
+        "contentEn": "Discover the latest innovations in wireless whole-body electrostimulation with our PRO-icon EMS system—ideal for athletic conditioning and accelerated recovery."
+      },
+      {
+        "id": "informations-pratiques",
+        "titleFr": "Rejoignez-nous sur le village événementiel",
+        "titleEn": "Visit us in the event village",
+        "contentFr": "Venez rencontrer nos conseillers et tester nos équipements au village des partenaires. Nos équipes se feront un plaisir de vous orienter sur le choix du matériel adapté à votre structure sportive.",
+        "contentEn": "Meet our specialists and test our equipment directly in the partner village. Our team will gladly help you select the ideal setup for your sports club or studio."
+      }
+    ],
+    "callout": {
+      "titleFr": "Équipement pour centres sportifs",
+      "titleEn": "Equipment for sports centers",
+      "descriptionFr": "Découvrez nos solutions InBody et PRO-icon EMS pour les centres de fitness et préparateurs physiques.",
+      "descriptionEn": "Explore our InBody and PRO-icon EMS solutions for fitness studios and strength & conditioning coaches.",
+      "linkTextFr": "Solutions pour le sport & fitness →",
+      "linkTextEn": "Solutions for gyms & sports clubs →",
+      "linkUrl": "/solutions-par-metier/salles-de-sport"
+    },
+    "bottomBanner": {
+      "titleFr": "Boostez vos entraînements avec Medical Concept",
+      "titleEn": "Elevate your training with Medical Concept",
+      "descriptionFr": "Prenez contact pour essayer l’écosystème InBody & PRO-icon EMS.",
+      "descriptionEn": "Get in touch to experience the InBody & PRO-icon EMS ecosystem.",
+      "buttonTextFr": "Demander une démo",
+      "buttonTextEn": "Request a demo",
+      "buttonUrl": "/contact?brand=proicon&type=demo",
+      "whatsappTextFr": "WhatsApp +216 58 866 619",
+      "whatsappTextEn": "WhatsApp +216 58 866 619",
+      "whatsappMsgFr": "Bonjour%2C%20je%20souhaite%20une%20démo%20pour%20mon%20club%20de%20sport",
+      "whatsappMsgEn": "Hello%2C%20I%20would%20like%20a%20demo%20for%20my%20sports%20club"
+    }
+  },
+  "inbody-danone-carrefour-marsa": {
+    "introFr": "Dans le cadre de son engagement pour la promotion d’un mode de vie sain, Medical Concept s’est associé à Délice Danone pour offrir aux visiteurs de Carrefour La Marsa une évaluation complète de leur santé corporelle.",
+    "introEn": "As part of its commitment to promoting healthier lifestyles, Medical Concept partnered with Délice Danone to offer visitors at Carrefour La Marsa a comprehensive body composition evaluation.",
+    "tagsFr": [
+      "journée InBody Carrefour La Marsa",
+      "dépistage nutritionnel Tunisie",
+      "InBody et Délice Danone",
+      "bilan composition corporelle",
+      "animation santé officine",
+      "prévention nutritionnelle"
+    ],
+    "tagsEn": [
+      "InBody day Carrefour La Marsa",
+      "nutritional screening Tunisia",
+      "InBody & Délice Danone",
+      "body composition assessment",
+      "pharmacy health activation",
+      "nutritional prevention"
+    ],
+    "aliases": [
+      "inbody-et-delice-danone-a-carrefour-la-marsa"
+    ],
+    "categoriesFr": [
+      "Nutrition",
+      "Événements"
+    ],
+    "categoriesEn": [
+      "Nutrition",
+      "Events"
+    ],
+    "sections": [
+      {
+        "id": "bilan-gratuit-marsa",
+        "titleFr": "Bilans InBody offerts au grand public",
+        "titleEn": "Free InBody scans for the public",
+        "contentFr": "Tout au long de la journée, les visiteurs ont pu faire analyser gratuitement leur composition corporelle grâce à nos stations de mesure InBody professionnelles.",
+        "contentEn": "Throughout the day, visitors were able to have their body composition analyzed free of charge on our professional InBody measurement stations.",
+        "bulletsFr": [
+          "Analyse rapide et sans douleur en 45 secondes ;",
+          "Impression immédiate de la fiche de résultats personnalisée ;",
+          "Explications simples sur les taux de masse grasse et de masse musculaire."
+        ],
+        "bulletsEn": [
+          "Fast, painless scan in 45 seconds;",
+          "Immediate printout of a personalized result sheet;",
+          "Clear explanations on body fat and skeletal muscle percentages."
+        ]
+      },
+      {
+        "id": "conseils-nutritionnistes",
+        "titleFr": "Conseils personnalisés avec nos nutritionnistes partenaires",
+        "titleEn": "Personalized guidance from partner nutritionists",
+        "contentFr": "Des nutritionnistes diplômés étaient présents sur place pour répondre aux questions du public et délivrer des recommandations nutritionnelles adaptées aux bilans InBody individuels.",
+        "contentEn": "Certified nutritionists were on site to answer visitors’ questions and provide tailored nutritional recommendations based on each individual InBody report."
+      },
+      {
+        "id": "succes-animation",
+        "titleFr": "Un engouement exceptionnel",
+        "titleEn": "Outstanding turnout",
+        "contentFr": "Plus de 350 bilans ont été réalisés lors de cette journée, confirmant l’intérêt grandissant des Tunisiens pour la connaissance précise de leur corps et de leur équilibre nutritionnel.",
+        "contentEn": "More than 350 scans were completed during the day, confirming growing public interest in accurate body composition awareness and balanced nutrition."
+      }
+    ],
+    "callout": {
+      "titleFr": "Animer votre officine ou cabinet",
+      "titleEn": "Host an event at your pharmacy or clinic",
+      "descriptionFr": "Organisez des journées de dépistage et de conseil InBody dans votre établissement.",
+      "descriptionEn": "Organize InBody screening and advisory days directly inside your facility.",
+      "linkTextFr": "Contacter notre équipe événementielle →",
+      "linkTextEn": "Contact our events team →",
+      "linkUrl": "/contact?type=animation"
+    },
+    "bottomBanner": {
+      "titleFr": "Équiper votre cabinet ou officine",
+      "titleEn": "Equip your clinic or pharmacy",
+      "descriptionFr": "Discutez avec nos spécialistes pour intégrer la technologie InBody à vos services.",
+      "descriptionEn": "Speak with our specialists to integrate InBody technology into your services.",
+      "buttonTextFr": "Demander une étude",
+      "buttonTextEn": "Request an assessment",
+      "buttonUrl": "/contact?brand=inbody&type=etude",
+      "whatsappTextFr": "WhatsApp +216 58 866 619",
+      "whatsappTextEn": "WhatsApp +216 58 866 619",
+      "whatsappMsgFr": "Bonjour%2C%20je%20souhaite%20des%20infos%20sur%20les%20journées%20InBody",
+      "whatsappMsgEn": "Hello%2C%20I%20would%20like%20information%20about%20InBody%20screening%20days"
+    }
+  },
+  "fascia-nouvel-enjeu-esthetique": {
+    "introFr": "Longtemps ignoré par l’esthétique traditionnelle, le réseau des fascias s’impose aujourd’hui comme la clé voûte de la régénération cutanée, du remodelage de la silhouette et de l’efficacité des soins anti-âge.",
+    "introEn": "Long overlooked by conventional aesthetics, the fascia network is now recognized as a cornerstone of skin regeneration, body contouring, and lasting anti-aging outcomes.",
+    "tagsFr": [
+      "Omeoenergetica Tunisie",
+      "soins esthétiques fascias",
+      "remodelage corporel anti-âge",
+      "stimulation neuro-tissulaire",
+      "drainage lymphatique et collagène",
+      "médecine esthétique spa"
+    ],
+    "tagsEn": [
+      "Omeoenergetica Tunisia",
+      "fascia aesthetic treatments",
+      "anti-aging body contouring",
+      "neuro-tissular stimulation",
+      "lymphatic drainage and collagen",
+      "aesthetic medicine spa"
+    ],
+    "aliases": [
+      "le-fascia-nouvel-enjeu-des-soins-esthetiques"
+    ],
+    "categoriesFr": [
+      "Esthétique"
+    ],
+    "categoriesEn": [
+      "Aesthetics"
+    ],
+    "sections": [
+      {
+        "id": "qu-est-ce-que-le-fascia",
+        "titleFr": "Qu'est-ce que le fascia ?",
+        "titleEn": "What is fascia?",
+        "contentFr": "Le fascia est une membrane ininterrompue de tissu conjonctif qui enveloppe l’ensemble des structures anatomiques du corps. En cas de stress, de sédentarité ou de fatigue métabolique, le fascia se contracte et entrave la microcirculation.",
+        "contentEn": "Fascia is a continuous connective tissue membrane enveloping every anatomical structure in the body. Under stress, sedentary habits, or metabolic fatigue, fascia tightens and restricts microcirculation.",
+        "bulletsFr": [
+          "La rigidification du fascia favorise l’installation de la cellulite et l’engorgement des tissus ;",
+          "Une mauvaise vascularisation faciale accélère l’apparition des rides et du relâchement cutané ;",
+          "Libérer le fascia réactive immédiatement les échanges cellulaires et lymphatiques."
+        ],
+        "bulletsEn": [
+          "Fascial stiffness accelerates cellulite formation and tissue congestion;",
+          "Impaired facial vascularization accelerates wrinkles and skin laxity;",
+          "Releasing fascia immediately reactivates cellular and lymphatic exchange."
+        ]
+      },
+      {
+        "id": "approche-omeoenergetica",
+        "titleFr": "L’approche neuro-tissulaire Omeoenergetica",
+        "titleEn": "The Omeoenergetica neuro-tissular approach",
+        "contentFr": "La technologie Omeoenergetica associe des fréquences spécifiques de stimulation et des massages profonds ciblés pour détendre la trame faciale. Cette synergie permet une réoxygénation intense des tissus et relance la synthèse naturelle de collagène et d’élastine.",
+        "contentEn": "Omeoenergetica combines targeted stimulation frequencies with deep manual techniques to release the fascial matrix. This synergy intensely re-oxygenates tissues and reactivates natural collagen and elastin synthesis."
+      },
+      {
+        "id": "resultats-esthetique-med",
+        "titleFr": "Des résultats esthétiques immédiatement visibles",
+        "titleEn": "Immediately visible aesthetic results",
+        "contentFr": "Dès les premières séances, les clients observent un grain de peau plus lisse, une réduction visible des capitons, un ovale du visage redessiné et une sensation profonde de bien-être.",
+        "contentEn": "From the very first sessions, clients notice smoother skin texture, visibly reduced dimpling, a sculpted facial contour, and deep relaxation."
+      }
+    ],
+    "callout": {
+      "titleFr": "Solutions pour centres esthétiques & spas",
+      "titleEn": "Solutions for aesthetic centers & spas",
+      "descriptionFr": "Intégrez les technologies régénératives et cosméceutiques Omeoenergetica à la carte de votre centre.",
+      "descriptionEn": "Add Omeoenergetica regenerative technologies and cosmeceuticals to your treatment menu.",
+      "linkTextFr": "Solutions pour la médecine esthétique →",
+      "linkTextEn": "Solutions for aesthetic medicine →",
+      "linkUrl": "/solutions-par-metier/esthetique"
+    },
+    "bottomBanner": {
+      "titleFr": "Innovez dans vos soins esthétiques",
+      "titleEn": "Innovate in your aesthetic treatments",
+      "descriptionFr": "Proposez la méthode Omeoenergetica dans votre centre.",
+      "descriptionEn": "Offer the Omeoenergetica method in your aesthetic clinic or institute.",
+      "buttonTextFr": "Demander une démonstration",
+      "buttonTextEn": "Request a demo",
+      "buttonUrl": "/contact?brand=omeoenergetica&type=demo",
+      "whatsappTextFr": "WhatsApp +216 58 866 619",
+      "whatsappTextEn": "WhatsApp +216 58 866 619",
+      "whatsappMsgFr": "Bonjour%2C%20je%20souhaite%20une%20démo%20Omeoenergetica",
+      "whatsappMsgEn": "Hello%2C%20I%20would%20like%20an%20Omeoenergetica%20demo"
+    }
+  },
+  "pourquoi-inbody-revolutionne-le-suivi-nutritionnel-en-tunisie": {
+    "tagsFr": [
+      "technologie DSM-BIA InBody",
+      "impédancemétrie multifréquence",
+      "eau intracellulaire ICW ECW",
+      "angle de phase santé cellulaire",
+      "InBody 770S et 970S Tunisie",
+      "diagnostic métabolique précis"
+    ],
+    "tagsEn": [
+      "InBody DSM-BIA technology",
+      "multi-frequency bioimpedance",
+      "intracellular ICW ECW water",
+      "cellular health phase angle",
+      "InBody 770S and 970S Tunisia",
+      "accurate metabolic diagnostics"
+    ],
+    "aliases": [],
+    "categoriesFr": [
+      "Nutrition"
+    ],
+    "categoriesEn": [
+      "Nutrition"
+    ],
+    "sections": [
+      {
+        "id": "limites-traditionnelles",
+        "titleFr": "Les limites des balances impédancemètres traditionnelles",
+        "titleEn": "Limitations of traditional impedance scales",
+        "contentFr": "Cette approche statistique ne permettait pas de distinguer fidèlement une rétention hydrique d’un gain de masse grasse, faussant les diagnostics diététiques, sportifs et néphrologiques.",
+        "contentEn": "Statistical estimation cannot reliably distinguish fluid retention from body fat gain, distorting dietary, athletic, and nephrological assessments.",
+        "bulletsFr": [],
+        "bulletsEn": []
+      },
+      {
+        "id": "percee-dsm-bia",
+        "titleFr": "La percée technologique du DSM-BIA breveté par InBody",
+        "titleEn": "InBody’s patented DSM-BIA technological breakthrough",
+        "contentFr": "La technologie Direct Segmental Multi-frequency Bioelectrical Impedance Analysis (DSM-BIA) d’InBody repose sur une mesure physique directe des 5 segments corporels (bras droit, bras gauche, tronc, jambe droite, jambe gauche).",
+        "contentEn": "InBody’s Direct Segmental Multi-frequency Bioelectrical Impedance Analysis (DSM-BIA) performs direct physical measurements across 5 body segments (right arm, left arm, trunk, right leg, left leg).",
+        "bulletsFr": [
+          "Courant multifréquence traversant les membranes cellulaires (eau intracellulaire ICW et extracellulaire ECW) ;",
+          "Ratio ECW/TBW utilisé comme biomarqueur clinique pour détecter l’inflammation ou la rétention ;",
+          "Absence totale d’estimations empiriques basées sur l’âge ou le sexe."
+        ],
+        "bulletsEn": [
+          "Multi-frequency currents crossing cell membranes (intracellular ICW and extracellular ECW water);",
+          "ECW/TBW ratio used as a clinical biomarker to detect inflammation or fluid retention;",
+          "Zero empirical estimations based on age or gender."
+        ]
+      },
+      {
+        "id": "angle-de-phase",
+        "titleFr": "L’angle de phase : le baromètre de la santé cellulaire",
+        "titleEn": "Phase angle: the barometer of cellular health",
+        "contentFr": "L’angle de phase à 50 kHz constitue l’une des données les plus précieuses fournies par les modèles InBody 770S et 970S. Reflet direct de l’intégrité des parois cellulaires et de la masse cellulaire active, il permet aux praticiens d’évaluer la vitalité globale du patient.",
+        "contentEn": "Phase angle at 50 kHz is among the most valuable clinical metrics delivered by InBody 770S and 970S. Reflecting cell membrane integrity and active cell mass directly, it helps practitioners assess overall patient vitality.",
+        "bulletsFr": [],
+        "bulletsEn": []
+      }
+    ],
+    "callout": {
+      "titleFr": "Découvrir les analyseurs InBody",
+      "titleEn": "Explore InBody analyzers",
+      "descriptionFr": "Comparez les différents modèles InBody disponibles en Tunisie pour votre cabinet ou clinique.",
+      "descriptionEn": "Compare the different InBody models available in Tunisia for your practice or clinic.",
+      "linkTextFr": "Voir la gamme InBody →",
+      "linkTextEn": "View InBody range →",
+      "linkUrl": "/marques/inbody"
+    },
+    "bottomBanner": {
+      "titleFr": "Testez InBody dans votre cabinet",
+      "titleEn": "Test InBody in your practice",
+      "descriptionFr": "Démonstration gratuite chez vous ou dans notre showroom à La Soukra.",
+      "descriptionEn": "Free live demonstration at your clinic or at our showroom in La Soukra.",
+      "buttonTextFr": "Demander une démo",
+      "buttonTextEn": "Request a demo",
+      "buttonUrl": "/contact?brand=inbody&type=demo",
+      "whatsappTextFr": "WhatsApp +216 58 866 619",
+      "whatsappTextEn": "WhatsApp +216 58 866 619",
+      "whatsappMsgFr": "Bonjour%2C%20je%20souhaite%20tester%20InBody%20dans%20mon%20cabinet",
+      "whatsappMsgEn": "Hello%2C%20I%20would%20like%20to%20test%20InBody%20in%20my%20practice"
+    },
+    "titleFr": "Pourquoi l’Impédancemétrie InBody Révolutionne le Suivi Clinique et Diététique",
+    "titleEn": "Why InBody Bioimpedance Revolutionizes Clinical & Dietary Follow-Up",
+    "subtitleFr": "Comment la mesure directe sans approximations empiriques de l’eau intracellulaire et de l’angle de phase redéfinit le diagnostic métabolique.",
+    "subtitleEn": "How direct measurement without empirical guesses of intracellular water and phase angle redefines metabolic diagnostics.",
+    "metaFr": "Nutrition Clinique · InBody · 15 janvier 2026 · Lecture 6 min",
+    "metaEn": "Clinical Nutrition · InBody · January 15, 2026 · 6 min read",
+    "badgeFr": "ARTICLE · NUTRITION CLINIQUE",
+    "badgeEn": "ARTICLE · CLINICAL NUTRITION",
+    "publishedAt": "2026-01-15",
+    "publishedDateLabelFr": "15 janvier 2026",
+    "publishedDateLabelEn": "January 15, 2026",
+    "imageUrl": "/media/articles/inbody-nutrition-consultation.webp",
+    "imageAltFr": "Consultation nutritionnelle avec feuille de résultats InBody",
+    "imageAltEn": "Nutritional consultation with InBody results sheet",
+    "introFr": "Pendant des décennies, les praticiens ont dû se contenter d’impédancemètres basés sur des équations de régression statistique : un même profil d’âge, de sexe et de taille donnait un résultat calculé pré-formaté, masquant les véritables variations pathologiques du patient.",
+    "introEn": "For decades, practitioners had to rely on impedance scales built on statistical regression equations: the same age, sex, and height yielded pre-calculated assumptions that masked genuine clinical variations.",
+    "sidebarTitleFr": "Dans cet article",
+    "sidebarTitleEn": "In this article",
+    "ctaButtons": {
+      "primaryTextFr": "Demander une démo InBody",
+      "primaryTextEn": "Request an InBody demo",
+      "primaryUrl": "/contact?brand=inbody&type=demo",
+      "secondaryTextFr": "Solutions nutritionnistes",
+      "secondaryTextEn": "Nutritionist solutions",
+      "secondaryUrl": "/solutions-par-metier/nutritionnistes"
+    },
+    "relatedSlugs": [
+      "composition-corporelle-poids",
+      "tecatherapie-humantecar-dans-le-football-professionnel-tunisien",
+      "blood-flow-restriction-mad-up-rehabilitation-acceleree"
+    ]
+  },
+  "tecatherapie-humantecar-dans-le-football-professionnel-tunisien": {
+    "tagsFr": [
+      "Human Tecar football Tunisie",
+      "HCR 1002 HydraFascia",
+      "récupération clubs professionnels",
+      "traitement lésions musculaires",
+      "técarthérapie phase aiguë",
+      "médecine du sport Tunisie"
+    ],
+    "tagsEn": [
+      "Human Tecar football Tunisia",
+      "HCR 1002 HydraFascia",
+      "pro club recovery",
+      "muscle injury treatment",
+      "acute phase Tecar therapy",
+      "sports medicine Tunisia"
+    ],
+    "aliases": [],
+    "categoriesFr": [
+      "Sport",
+      "Kinésithérapie"
+    ],
+    "categoriesEn": [
+      "Sport",
+      "Physiotherapy"
+    ],
+    "sections": [
+      {
+        "id": "intervenir-des-le-jour-j",
+        "titleFr": "Pourquoi intervenir dès les premières minutes du traumatisme ?",
+        "titleEn": "Why intervene within the first minutes of trauma?",
+        "contentFr": "En opérant à basse intensité d’énergie biocompatible sans élever excessivement la température tissulaire, la técarthérapie relance la microcirculation lymphatique et capillaire dès le premier jour sans risque de vasodilatation prématurée.",
+        "contentEn": "Operating at low biocompatible energy intensity without excessively raising tissue temperature, Tecar therapy reactivates lymphatic and capillary microcirculation from day one without risking premature vasodilation.",
+        "bulletsFr": [],
+        "bulletsEn": []
+      },
+      {
+        "id": "synergie-geste-manuel",
+        "titleFr": "La synergie du geste manuel du kinésithérapeute",
+        "titleEn": "Synergy with the physiotherapist’s manual touch",
+        "contentFr": "L’atout majeur d’Humantecar réside dans l’ergonomie de ses électrodes et sa télécommande mains libres : le praticien conserve l’intégralité de son ressenti palpatoire tout en transmettant l’énergie électromagnétique au cœur de la lésion.",
+        "contentEn": "Human Tecar’s key advantage lies in its ergonomic electrodes and hands-free control: practitioners retain full palpatory feedback while delivering electromagnetic energy directly to the lesion.",
+        "bulletsFr": [
+          "Diminution rapide de l’œdème et de l’hématome post-traumatique ;",
+          "Reprise d’appui et retour à l’entraînement accélérés ;",
+          "Intégration fluide avec les protocoles de thérapie manuelle et HydraFascia."
+        ],
+        "bulletsEn": [
+          "Rapid reduction of post-traumatic edema and hematoma;",
+          "Accelerated weight-bearing and return to training;",
+          "Seamless integration with manual therapy and HydraFascia protocols."
+        ]
+      }
+    ],
+    "callout": {
+      "titleFr": "Solutions pour staffs médicaux et clubs",
+      "titleEn": "Solutions for medical staffs & clubs",
+      "descriptionFr": "Découvrez la gamme Human Tecar utilisée par les médecins du sport et kinésithérapeutes en Tunisie.",
+      "descriptionEn": "Discover the Human Tecar range trusted by sports physicians and physiotherapists in Tunisia.",
+      "linkTextFr": "Voir les solutions médecine du sport →",
+      "linkTextEn": "View sports medicine solutions →",
+      "linkUrl": "/solutions-par-metier/medecine-du-sport"
+    },
+    "bottomBanner": {
+      "titleFr": "Équipez votre cabinet ou club sportif",
+      "titleEn": "Equip your clinic or sports club",
+      "descriptionFr": "Essayez le HCR 1002 avec nos spécialistes produits en Tunisie.",
+      "descriptionEn": "Try HCR 1002 with our clinical specialists in Tunisia.",
+      "buttonTextFr": "Demander une démo",
+      "buttonTextEn": "Request a demo",
+      "buttonUrl": "/contact?brand=humantecar&type=demo",
+      "whatsappTextFr": "WhatsApp +216 58 866 619",
+      "whatsappTextEn": "WhatsApp +216 58 866 619",
+      "whatsappMsgFr": "Bonjour%2C%20je%20souhaite%20tester%20Human%20Tecar",
+      "whatsappMsgEn": "Hello%2C%20I%20would%20like%20to%20test%20Human%20Tecar"
+    },
+    "titleFr": "Tecarthérapie Humantecar : Le Protocole Récupération des Clubs Professionnels",
+    "titleEn": "Human Tecar Therapy: The Recovery Protocol of Professional Clubs",
+    "subtitleFr": "Analyse des protocoles de radiofréquence appliqués au traitement des déchirures musculaires et entorses en phase aiguë.",
+    "subtitleEn": "Analysis of radiofrequency protocols applied to acute muscle tears and sprains.",
+    "metaFr": "Médecine du Sport · Human Tecar · 28 février 2026 · Lecture 8 min",
+    "metaEn": "Sports Medicine · Human Tecar · February 28, 2026 · 8 min read",
+    "badgeFr": "ARTICLE · MÉDECINE DU SPORT",
+    "badgeEn": "ARTICLE · SPORTS MEDICINE",
+    "publishedAt": "2026-02-28",
+    "publishedDateLabelFr": "28 février 2026",
+    "publishedDateLabelEn": "February 28, 2026",
+    "imageUrl": "/media/articles/human-tecar-shoulder-session.webp",
+    "imageAltFr": "Séance de récupération Humantecar en médecine du sport",
+    "imageAltEn": "Human Tecar recovery session in sports medicine",
+    "introFr": "Le réflexe historique du monde sportif consistait à appliquer de la glace et à immobiliser le membre lésé. Le protocole Humantecar HCR 1002 introduit une démarche proactive dès le jour J : le mode capacitif a-thermique.",
+    "introEn": "The traditional reflex in sports medicine was to apply ice and immobilize the injured limb. The Human Tecar HCR 1002 protocol introduces a proactive Day-0 approach: athermal capacitive stimulation.",
+    "sidebarTitleFr": "Dans cet article",
+    "sidebarTitleEn": "In this article",
+    "ctaButtons": {
+      "primaryTextFr": "Demander une démo Human Tecar",
+      "primaryTextEn": "Request a Human Tecar demo",
+      "primaryUrl": "/contact?brand=humantecar&type=demo",
+      "secondaryTextFr": "Voir HCR 1002 HydraFascia",
+      "secondaryTextEn": "View HCR 1002 HydraFascia",
+      "secondaryUrl": "/marques/humantecar"
+    },
+    "relatedSlugs": [
+      "tecartherapie-ce-qui-change",
+      "zamar-la-fin-de-la-glace-en-traumatologie-sportive",
+      "hyrox-golf-soukra"
+    ]
+  },
+  "blood-flow-restriction-mad-up-rehabilitation-acceleree": {
+    "tagsFr": [
+      "Blood Flow Restriction Mad-Up Pro",
+      "rééducation post-opératoire LCA",
+      "occlusion vasculaire régulée",
+      "hypertrophie faible charge",
+      "kinésithérapie du genou",
+      "plateau technique rééducation"
+    ],
+    "tagsEn": [
+      "Blood Flow Restriction Mad-Up Pro",
+      "post-op ACL rehabilitation",
+      "regulated vascular occlusion",
+      "low-load hypertrophy",
+      "knee physiotherapy",
+      "rehab technical plateau"
+    ],
+    "aliases": [],
+    "categoriesFr": [
+      "Kinésithérapie",
+      "Sport"
+    ],
+    "categoriesEn": [
+      "Physiotherapy",
+      "Sport"
+    ],
+    "sections": [
+      {
+        "id": "dilemme-atrophie",
+        "titleFr": "Le dilemme de l’atrophie musculaire post-opératoire",
+        "titleEn": "The post-operative muscle atrophy dilemma",
+        "contentFr": "Soumettre une articulation fraîchement opérée à des charges de 70 à 80 % de la 1RM est risqué pour les greffes ligamentaires et les cartilages.",
+        "contentEn": "Exposing a recently operated joint to loads of 70–80% of 1RM puts ligament grafts and cartilage at risk.",
+        "bulletsFr": [],
+        "bulletsEn": []
+      },
+      {
+        "id": "solution-mad-up",
+        "titleFr": "La régulation en boucle fermée Mad-Up Pro",
+        "titleEn": "Mad-Up Pro closed-loop pressure regulation",
+        "contentFr": "Le dispositif calcule la pression d’occlusion personnalisée (LOP) de chaque patient et l’ajuste en temps réel tout au long de l’exercice.",
+        "contentEn": "The unit calculates each patient’s personalized Limb Occlusion Pressure (LOP) and dynamically regulates it in real time throughout the exercise.",
+        "bulletsFr": [
+          "Hypertrophie et gain de force dès 20 à 30 % de la charge maximale ;",
+          "Double voie indépendante permettant de traiter 2 patients ou 2 membres simultanément ;",
+          "Sécurité cardiovasculaire validée par le marquage CE médical."
+        ],
+        "bulletsEn": [
+          "Hypertrophy and strength gains from just 20–30% of maximum load;",
+          "Dual independent channels enabling treatment of 2 patients or 2 limbs simultaneously;",
+          "Cardiovascular safety validated by medical CE certification."
+        ]
+      }
+    ],
+    "callout": {
+      "titleFr": "Découvrir Mad-Up Pro en Tunisie",
+      "titleEn": "Explore Mad-Up Pro in Tunisia",
+      "descriptionFr": "Intégrez le BFR piloté de référence à votre plateau technique de kinésithérapie.",
+      "descriptionEn": "Add the benchmark guided BFR system to your physiotherapy technical plateau.",
+      "linkTextFr": "Voir la page Mad-Up →",
+      "linkTextEn": "View Mad-Up page →",
+      "linkUrl": "/marques/mad-up"
+    },
+    "bottomBanner": {
+      "titleFr": "Essayez Mad-Up Pro dans votre cabinet",
+      "titleEn": "Try Mad-Up Pro in your practice",
+      "descriptionFr": "Formation clinique et accompagnement inclus avec Medical Concept Tunisie.",
+      "descriptionEn": "Clinical training and ongoing support included with Medical Concept Tunisia.",
+      "buttonTextFr": "Demander une démo",
+      "buttonTextEn": "Request a demo",
+      "buttonUrl": "/contact?brand=mad-up&type=demo",
+      "whatsappTextFr": "WhatsApp +216 58 866 619",
+      "whatsappTextEn": "WhatsApp +216 58 866 619",
+      "whatsappMsgFr": "Bonjour%2C%20je%20souhaite%20tester%20Mad-Up%20Pro",
+      "whatsappMsgEn": "Hello%2C%20I%20would%20like%20to%20test%20Mad-Up%20Pro"
+    },
+    "titleFr": "Blood Flow Restriction (BFR) : Pourquoi Mad-Up Pro S’Impose en Rééducation",
+    "titleEn": "Blood Flow Restriction (BFR): Why Mad-Up Pro Leads in Rehabilitation",
+    "subtitleFr": "Comment développer la force musculaire après chirurgie du genou sans surmener les ligaments grâce à l’occlusion vasculaire régulée.",
+    "subtitleEn": "How to rebuild muscle strength after knee surgery without overloading ligaments using regulated vascular occlusion.",
+    "metaFr": "Kinésithérapie · Mad-Up Pro · 12 mars 2026 · Lecture 7 min",
+    "metaEn": "Physiotherapy · Mad-Up Pro · March 12, 2026 · 7 min read",
+    "badgeFr": "ARTICLE · KINÉSITHÉRAPIE",
+    "badgeEn": "ARTICLE · PHYSIOTHERAPY",
+    "publishedAt": "2026-03-12",
+    "publishedDateLabelFr": "12 mars 2026",
+    "publishedDateLabelEn": "March 12, 2026",
+    "imageUrl": "/media/articles/mad-up-pro-rehabilitation.webp",
+    "imageAltFr": "Rééducation musculaire avec Mad-Up Pro BFR",
+    "imageAltEn": "Muscle rehabilitation with Mad-Up Pro BFR",
+    "introFr": "Après une ligamentoplastie du LCA ou une chirurgie articulaire, l’atrophie musculaire s’installe rapidement alors que les charges lourdes sont proscrites. Le BFR médical connecté Mad-Up Pro offre une réponse physiologique sécurisée.",
+    "introEn": "Following ACL reconstruction or joint surgery, muscle atrophy sets in rapidly while heavy loads remain contraindicated. Connected medical BFR with Mad-Up Pro delivers a safe physiological response.",
+    "sidebarTitleFr": "Dans cet article",
+    "sidebarTitleEn": "In this article",
+    "ctaButtons": {
+      "primaryTextFr": "Demander une démo Mad-Up",
+      "primaryTextEn": "Request a Mad-Up demo",
+      "primaryUrl": "/contact?brand=mad-up&type=demo",
+      "secondaryTextFr": "Solutions kinésithérapeutes",
+      "secondaryTextEn": "Physiotherapist solutions",
+      "secondaryUrl": "/solutions-par-metier/kinesitherapeutes"
+    },
+    "relatedSlugs": [
+      "tecartherapie-ce-qui-change",
+      "zamar-la-fin-de-la-glace-en-traumatologie-sportive",
+      "composition-corporelle-poids"
+    ]
+  },
+  "zamar-la-fin-de-la-glace-en-traumatologie-sportive": {
+    "tagsFr": [
+      "cryothérapie compressive Zamar",
+      "Zamar Z-ONE et ZC3 Tunisie",
+      "traumatologie sportive sans glace",
+      "compression séquentielle active",
+      "récupération chaud froid alterné",
+      "équipement médical clubs sportifs"
+    ],
+    "tagsEn": [
+      "Zamar compressive cryotherapy",
+      "Zamar Z-ONE and ZC3 Tunisia",
+      "ice-free sports traumatology",
+      "active sequential compression",
+      "alternating hot cold recovery",
+      "sports club medical equipment"
+    ],
+    "aliases": [],
+    "categoriesFr": [
+      "Sport",
+      "Kinésithérapie"
+    ],
+    "categoriesEn": [
+      "Sport",
+      "Physiotherapy"
+    ],
+    "sections": [
+      {
+        "id": "dangers-glace-artisanale",
+        "titleFr": "Les limites de la cryothérapie à base de glace",
+        "titleEn": "Limitations of traditional ice-based cryotherapy",
+        "contentFr": "Avec la glace classique, la température est imprévisible : trop basse au début (risque de brûlure cutanée), puis trop élevée dès que la glace fond, sans aucune pression de drainage associée.",
+        "contentEn": "With conventional ice, temperature is unpredictable: too cold at first (risking skin burns), then too warm as the ice melts, with no active drainage pressure.",
+        "bulletsFr": [],
+        "bulletsEn": []
+      },
+      {
+        "id": "precision-zamar",
+        "titleFr": "La précision thermo-électrique Zamar sans glace",
+        "titleEn": "Zamar ice-free thermoelectric precision",
+        "contentFr": "Les unités Z-ONE et ZC3 régulent en continu le liquide caloporteur dans des manchons anatomiques enveloppants.",
+        "contentEn": "Z-ONE and ZC3 units continuously regulate cooling fluid inside anatomical wrap-around cuffs.",
+        "bulletsFr": [
+          "Température maîtrisée au degré près et compression active à 3 niveaux ;",
+          "Fonction chaud/froid alterné sur le ZC3 pour stimuler la vascularisation ;",
+          "Circuit fermé sans vidange ni glaçons : branchez et traitez immédiatement."
+        ],
+        "bulletsEn": [
+          "Degree-by-degree temperature control and 3-level active compression;",
+          "Alternating hot/cold therapy on the ZC3 to stimulate vascular response;",
+          "Closed circuit with no draining or ice required: plug in and treat immediately."
+        ]
+      }
+    ],
+    "callout": {
+      "titleFr": "Comparer Z-ONE et ZC3",
+      "titleEn": "Compare Z-ONE and ZC3",
+      "descriptionFr": "Découvrez les deux modèles de cryothérapie compressive Zamar distribués en Tunisie.",
+      "descriptionEn": "Explore both Zamar compressive cryotherapy models distributed in Tunisia.",
+      "linkTextFr": "Voir la gamme Zamar →",
+      "linkTextEn": "View Zamar range →",
+      "linkUrl": "/marques/zamar"
+    },
+    "bottomBanner": {
+      "titleFr": "Testez Zamar dans votre cabinet ou club",
+      "titleEn": "Test Zamar in your clinic or club",
+      "descriptionFr": "Garantie 2 ans, SAV sous 24 h et démonstration sur site.",
+      "descriptionEn": "2-year warranty, 24h support, and on-site demonstration.",
+      "buttonTextFr": "Demander une démo",
+      "buttonTextEn": "Request a demo",
+      "buttonUrl": "/contact?brand=zamar&type=demo",
+      "whatsappTextFr": "WhatsApp +216 58 866 619",
+      "whatsappTextEn": "WhatsApp +216 58 866 619",
+      "whatsappMsgFr": "Bonjour%2C%20je%20souhaite%20tester%20Zamar%20Care",
+      "whatsappMsgEn": "Hello%2C%20I%20would%20like%20to%20test%20Zamar%20Care"
+    },
+    "titleFr": "Zamar Care : Pourquoi les Équipes Médicales Abandonnent la Glace Classique",
+    "titleEn": "Zamar Care: Why Medical Teams Are Leaving Traditional Ice Behind",
+    "subtitleFr": "Contrôle thermique au degré près et compression séquentielle : la cryothérapie moderne sans risque de brûlure ni contrainte logistique.",
+    "subtitleEn": "Degree-accurate thermal control and sequential compression: modern cryotherapy without skin-burn risk or ice logistics.",
+    "metaFr": "Traumatologie · Zamar Care · 2 avril 2026 · Lecture 5 min",
+    "metaEn": "Traumatology · Zamar Care · April 2, 2026 · 5 min read",
+    "badgeFr": "ARTICLE · TRAUMATOLOGIE & SPORT",
+    "badgeEn": "ARTICLE · TRAUMATOLOGY & SPORT",
+    "publishedAt": "2026-04-02",
+    "publishedDateLabelFr": "2 avril 2026",
+    "publishedDateLabelEn": "April 2, 2026",
+    "imageUrl": "/media/articles/zamar-club-therapy.webp",
+    "imageAltFr": "Cryothérapie compressive Zamar Care sans glace",
+    "imageAltEn": "Ice-free Zamar Care compressive cryotherapy",
+    "introFr": "Poches de glaçons, bacs d’eau froide et serviettes mouillées appartiennent au passé. La cryothérapie compressive en circuit fermé Zamar garantit un froid stable, sec et hygiénique, prêt à l’emploi au cabinet comme sur le terrain.",
+    "introEn": "Ice packs, cold-water tubs, and wet towels belong to the past. Zamar closed-circuit compressive cryotherapy guarantees dry, hygienic, stable cooling—ready on demand in the clinic or pitch-side.",
+    "sidebarTitleFr": "Dans cet article",
+    "sidebarTitleEn": "In this article",
+    "ctaButtons": {
+      "primaryTextFr": "Demander une démo Zamar",
+      "primaryTextEn": "Request a Zamar demo",
+      "primaryUrl": "/contact?brand=zamar&type=demo",
+      "secondaryTextFr": "Solutions kinésithérapeutes",
+      "secondaryTextEn": "Physiotherapist solutions",
+      "secondaryUrl": "/solutions-par-metier/kinesitherapeutes"
+    },
+    "relatedSlugs": [
+      "blood-flow-restriction-mad-up-rehabilitation-acceleree",
+      "tecatherapie-humantecar-dans-le-football-professionnel-tunisien",
+      "tecartherapie-ce-qui-change"
+    ]
+  }
+}

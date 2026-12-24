@@ -1,6 +1,8 @@
 import type { PrismaClient } from '../../generated/prisma/client';
 import { collectionItems, str, strOrNull, bool, num, strArr, jsonOrDbNull, jsonArr, dateOrNull } from './helpers';
 
+import restored from '../content/articles-restored.json';
+
 interface LegacyArticle {
   id: string;
   slugFr?: string;
@@ -12,7 +14,14 @@ const ARTICLE_TYPES = new Set(['article', 'event', 'congres']);
 const ARTICLE_STATUSES = new Set(['published', 'draft', 'archived', 'scheduled', 'trash']);
 
 export async function seedArticles(prisma: PrismaClient) {
-  const items = collectionItems<LegacyArticle>('articles.json');
+  // The CMS export holds shortened articles. The full texts, recovered from the
+  // old site's source code, are laid over it.
+  const items = collectionItems<LegacyArticle>('articles.json').map((a) => ({
+    ...a,
+    ...(restored as Record<string, Partial<LegacyArticle>>)[str(a.slugFr)],
+  }));
+  // Some articles list related ones by id instead of slug.
+  const slugById = new Map(items.map((a) => [a.id, str(a.slugFr, a.id)]));
 
   for (const a of items) {
     const categoriesFr = strArr(a.categoriesFr);
@@ -64,7 +73,7 @@ export async function seedArticles(prisma: PrismaClient) {
       sidebarTitleEn: str(a.sidebarTitleEn),
       tagsFr: strArr(a.tagsFr),
       tagsEn: strArr(a.tagsEn).length ? strArr(a.tagsEn) : strArr(a.tagsFr),
-      relatedSlugs: strArr(a.relatedSlugs),
+      relatedSlugs: strArr(a.relatedSlugs).map((ref) => slugById.get(ref) ?? ref),
       bottomBanner: jsonOrDbNull(a.bottomBanner),
 
       featured: bool(a.featured),

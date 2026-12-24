@@ -1,6 +1,8 @@
 import type { PrismaClient } from '../../generated/prisma/client';
 import { collectionItems, str, strOrNull, bool, num, jsonArr } from './helpers';
 
+import restored from '../content/pages-restored.json';
+
 interface LegacyPage {
   id: string;
   systemKey?: string | null;
@@ -12,7 +14,11 @@ interface LegacyPage {
 const PAGE_STATUSES = new Set(['published', 'draft', 'archived', 'scheduled', 'trash']);
 
 export async function seedPages(prisma: PrismaClient) {
-  const items = collectionItems<LegacyPage>('pages.json');
+  // Wording agreed for the site, laid over the CMS export (keyed by systemKey).
+  const items = collectionItems<LegacyPage>('pages.json').map((p) => ({
+    ...p,
+    ...(restored as Record<string, Partial<LegacyPage>>)[str(p.systemKey)],
+  }));
 
   for (const p of items) {
     const data = {
