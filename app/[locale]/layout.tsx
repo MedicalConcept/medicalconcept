@@ -29,6 +29,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   return {
+    // Turns relative canonical and share-image paths into full URLs.
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
     title: { default: "Medical Concept Tunisie", template: "%s | Medical Concept" },
     description: "Distributeur exclusif de technologies médicales et sportives en Tunisie.",
     alternates: { languages: { fr: "/", en: "/en" } },

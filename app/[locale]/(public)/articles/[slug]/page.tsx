@@ -18,11 +18,18 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     ? article.seoTitleEn || article.seoTitleFr || article.titleEn || article.titleFr
     : article.seoTitleFr || article.seoTitleEn || article.titleFr || article.titleEn;
   const description = loc === 'en'
-    ? article.seoDescriptionEn || article.seoDescriptionFr
-    : article.seoDescriptionFr || article.seoDescriptionEn;
+    ? article.seoDescriptionEn || article.subtitleEn || article.subtitleFr
+    : article.seoDescriptionFr || article.subtitleFr || article.subtitleEn;
+  const image = article.ogImage || article.coverImageUrl || article.imageUrl;
   return {
     title,
     description: description || undefined,
+    openGraph: {
+      type: 'article',
+      title,
+      description: description || undefined,
+      images: image ? [image] : undefined,
+    },
     alternates: {
       canonical: entityUrl('article', article.slugFr, article.slugEn, loc),
       languages: {
@@ -35,7 +42,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default function ArticleSlugPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-16 text-slate-400">Chargement…</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#f0f6fa]" />}>
       <ArticleSlugContent params={params} />
     </Suspense>
   );

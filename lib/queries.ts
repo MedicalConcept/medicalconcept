@@ -71,7 +71,10 @@ export async function getAllArticles() {
     select: {
       id: true, slugFr: true, slugEn: true, type: true,
       titleFr: true, titleEn: true, subtitleFr: true, subtitleEn: true,
-      categoryFr: true, categoryEn: true, imageUrl: true, coverImageUrl: true,
+      categoryFr: true, categoryEn: true, categoriesFr: true, categoriesEn: true,
+      tagsFr: true, tagsEn: true, introFr: true, introEn: true,
+      imageUrl: true, coverImageUrl: true, imageAltFr: true, imageAltEn: true, gallery: true,
+      metaFr: true, metaEn: true,
       publishedAt: true, publishedDateLabelFr: true, publishedDateLabelEn: true,
       featured: true,
     },

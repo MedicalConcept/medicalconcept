@@ -85,7 +85,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default function SlugPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-16 text-slate-400">Chargement…</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#f0f6fa]" />}>
       <SlugContent params={params} />
     </Suspense>
   );
