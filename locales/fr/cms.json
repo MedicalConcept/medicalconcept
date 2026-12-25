@@ -44,7 +44,7 @@
   "requests": {
     "title": "Demandes",
     "one": "Demande",
-    "intro": "Tout ce que les visiteurs envoient depuis le site : contact, démonstrations, devis, SAV et brochures.",
+    "intro": "Les demandes envoyées depuis le site et celles ajoutées par l’équipe.",
     "search": "Nom, téléphone, e-mail, référence ou produit",
     "allTypes": "Tous les types",
     "notArchived": "Toutes, sauf archivées",
@@ -56,7 +56,15 @@
     "urgencies": { "low": "Faible", "medium": "Moyenne", "high": "Élevée", "critical": "Critique" },
     "languages": { "fr": "français", "en": "anglais" },
     "channels": { "email": "E-mail", "whatsapp": "WhatsApp" },
+    "allSources": "Toutes les sources",
+    "sources": { "website": "Site web", "phone": "Téléphone", "whatsapp": "WhatsApp", "email": "E-mail", "visit": "Visite", "event": "Événement", "other": "Autre" },
+    "teamSources": { "phone": "Téléphone", "whatsapp": "WhatsApp", "email": "E-mail", "visit": "Visite", "event": "Événement", "other": "Autre" },
+    "new": "Nouvelle demande",
+    "edit": "Modifier la demande",
+    "editShort": "Modifier",
+    "editHelp": "Corriger les informations",
     "back": "Toutes les demandes",
+    "backToOne": "Retour à la demande",
     "open": "Ouvrir et répondre",
     "openHelp": "Détails, notes et réponse",
     "markRead": "Marquer lue",
@@ -67,7 +75,22 @@
     "archiveHelp": "Traitée : sort de la liste, sans être supprimée",
     "restore": "Désarchiver",
     "restoreHelp": "La remet dans la liste",
+    "deleteHelp": "Définitivement",
+    "deleteTitle": "Supprimer la demande de {name} ?",
+    "deleteText": "Elle sera effacée définitivement, avec ses notes. Cette action ne peut pas être annulée.",
+    "form": {
+      "intro": "Pour un client qui a appelé, écrit ou rencontré l’équipe.",
+      "who": "Client",
+      "what": "Demande",
+      "message": "Ce que demande le client",
+      "phoneOrEmail": "Un téléphone ou un e-mail suffit.",
+      "locked": "Écrit par le client sur le site : ce texte ne peut pas être modifié. Utilisez les notes internes pour compléter."
+    },
     "fields": {
+      "name": "Nom",
+      "category": "Type de demande",
+      "source": "Source",
+      "createdBy": "Ajoutée par",
       "phone": "Téléphone",
       "email": "E-mail",
       "company": "Établissement",
@@ -156,6 +179,9 @@
       "REQUEST_UNREAD": "Demande marquée non lue",
       "REQUEST_ARCHIVE": "Demande archivée",
       "REQUEST_RESTORE": "Demande désarchivée",
+      "REQUEST_CREATE": "Demande ajoutée",
+      "REQUEST_EDIT": "Demande modifiée",
+      "REQUEST_DELETE": "Demande supprimée",
       "REQUEST_NOTES": "Notes d’une demande modifiées"
     },
     "details": {
@@ -186,6 +212,8 @@
     "french": "Français",
     "english": "Anglais",
     "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
     "saving": "Enregistrement…",
     "unsaved": "Modifications non enregistrées",
     "leave": "Vos modifications ne sont pas enregistrées. Quitter quand même ?",
@@ -198,6 +226,8 @@
     "errors": {
       "required": "Ce champ est obligatoire.",
       "tooLong": "Ce texte est trop long.",
+      "choice": "Choisissez une valeur de la liste.",
+      "phoneOrEmail": "Indiquez un téléphone ou un e-mail.",
       "phone": "Numéro incorrect. Exemple : +216 31 533 605.",
       "email": "Adresse e-mail incorrecte."
     }

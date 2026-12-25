@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ArrowLeft, ChevronDown, Download } from 'lucide-react';
+import { ChevronDown, Download } from 'lucide-react';
+import { BackLink } from '@/components/cms/back-link';
+import { DeleteButton } from '@/components/cms/delete-button';
 import { CmsForm, Field } from '@/components/cms/form';
 import { MarkRead } from '@/components/cms/mark-read';
 import { Badge, PageHeader, Panel } from '@/components/cms/parts';
@@ -14,7 +16,7 @@ import { formatDateTime, labelOf } from '@/lib/cms/format';
 import { REQUESTS_PATH, STATUS_TONES, whatsappDigits } from '@/lib/cms/requests';
 import { getPrisma } from '@/lib/db';
 import t from '@/locales/fr/cms.json';
-import { markRead, saveNotes, setStatus } from '../actions';
+import { deleteRequest, markRead, saveNotes, setStatus } from '../actions';
 
 export const metadata: Metadata = { title: t.requests.one };
 export const instant = false;
@@ -64,6 +66,8 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
     [fields.phone, request.phone && <a href={`tel:${request.phone.replace(/[^+\d]/g, '')}`} className="font-semibold text-brand hover:underline">{request.phone}</a>],
     [fields.email, request.email],
     [fields.company, request.company],
+    [fields.source, request.source !== 'website' && t.requests.sources[request.source]],
+    [fields.createdBy, request.createdBy],
     [fields.profession, request.profession],
     [fields.city, request.city],
     [fields.device, request.device],
@@ -87,14 +91,22 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
   return (
     <>
       {request.status === 'unread' && <MarkRead action={markRead.bind(null, id)} />}
-      <Link href={REQUESTS_PATH} className="mb-3 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-brand hover:underline">
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        {t.requests.back}
-      </Link>
+      <BackLink href={REQUESTS_PATH}>{t.requests.back}</BackLink>
       <PageHeader title={request.fullName} intro={`${t.requests.categories[request.formCategory]} · ${formatDateTime(request.createdAt)} · ${request.referenceId}`}>
-        <div className="flex shrink-0 gap-3">
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <Link href={`${REQUESTS_PATH}/${id}/modifier`} className={`${BUTTON_SECONDARY} flex-1 !px-4`}>{t.requests.editShort}</Link>
           {request.status === 'archived'
-            ? <StatusButton id={id} status="read" label={t.requests.restore} />
+            ? (
+              <>
+                <StatusButton id={id} status="read" label={t.requests.restore} />
+                <DeleteButton
+                  action={deleteRequest} fields={{ id }} className={`${BUTTON_SECONDARY} flex-1 !px-4`}
+                  title={t.requests.deleteTitle.replace('{name}', () => request.fullName)} text={t.requests.deleteText}
+                >
+                  {t.form.delete}
+                </DeleteButton>
+              </>
+            )
             : (
               <>
                 <StatusButton id={id} status="unread" label={t.requests.markUnread} />
@@ -118,7 +130,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
           </dl>
           <h3 className="mb-2 mt-5 text-sm font-bold text-heading">{fields.message}</h3>
           <p className="whitespace-pre-wrap break-words text-base text-ink">{request.message || t.requests.noMessage}</p>
-          {!request.smtpDelivered && <p className="mt-5 text-xs text-ink-muted">{t.requests.notNotified}</p>}
+          {request.source === 'website' && !request.smtpDelivered && <p className="mt-5 text-xs text-ink-muted">{t.requests.notNotified}</p>}
         </Panel>
         <div className="min-w-0 space-y-5 xl:row-span-2">
           {brochures && (
@@ -141,6 +153,8 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
           )}
           <Panel title={t.requests.reply.title}>
             <ReplyBox
+              // Prepared again when the request is edited.
+              key={`${locale} ${fill(messages.fr[template])}`}
               email={request.email} whatsapp={whatsappDigits(request.phone)} locale={locale}
               subjects={{ fr: fill(subject.fr), en: fill(subject.en) }}
               messages={{ fr: fill(messages.fr[template]), en: fill(messages.en[template]) }}

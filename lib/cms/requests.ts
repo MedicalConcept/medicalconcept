@@ -15,6 +15,16 @@ export function whatsappDigits(phone: string | null) {
   return /^[1-9]\d{8,14}$/.test(digits) ? digits : null;
 }
 
+/** Suggested when typing the product of a request: products, then brands. */
+export async function productNames() {
+  const { product, brand } = getPrisma();
+  const [products, brands] = await Promise.all([
+    product.findMany({ where: { deletedAt: null }, select: { nameFr: true }, orderBy: { nameFr: 'asc' } }),
+    brand.findMany({ select: { name: true }, orderBy: { name: 'asc' } }),
+  ]);
+  return [...new Set([...products.map(({ nameFr }) => nameFr), ...brands.map(({ name }) => name)])];
+}
+
 /** Phone numbers are stored as typed, so they are compared by their digits alone. */
 export async function idsByPhone(q: string) {
   const digits = q.replace(/\D/g, '');

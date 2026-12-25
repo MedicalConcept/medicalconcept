@@ -18,6 +18,8 @@ export const isPhone = (value: string): Problem | null =>
   /^\+?[\d\s().-]+$/.test(value) && /^\d{8,15}$/.test(value.replace(/\D/g, '')) ? null : 'phone';
 export const isEmail = (value: string): Problem | null => (/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i.test(value) ? null : 'email');
 
+export const oneOf = (options: object) => (value: string): Problem | null => (Object.hasOwn(options, value) ? null : 'choice');
+
 /** Reads only the fields listed in `rules`: anything else sent by the browser is ignored. */
 export function readForm<K extends string>(form: FormData, rules: Record<K, FieldRule>) {
   const values = {} as Record<K, string>;
