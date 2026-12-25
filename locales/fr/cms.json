@@ -8,7 +8,11 @@
     "soon": "Bientôt",
     "unread": "non lues",
     "logout": "Se déconnecter",
-    "groups": { "main": "", "content": "Contenu", "settings": "Réglages" },
+    "groups": {
+      "main": "",
+      "content": "Contenu",
+      "settings": "Réglages"
+    },
     "items": {
       "dashboard": "Tableau de bord",
       "requests": "Demandes",
@@ -19,6 +23,7 @@
       "professions": "Professions",
       "testimonials": "Témoignages",
       "media": "Médiathèque",
+      "brochures": "Brochures",
       "pages": "Pages et menus",
       "contact": "Coordonnées",
       "accounts": "Comptes",
@@ -50,15 +55,57 @@
     "notArchived": "Toutes, sauf archivées",
     "empty": "Aucune demande pour le moment.",
     "noMatch": "Aucune demande ne correspond à ces filtres.",
-    "columns": { "name": "Nom", "type": "Type", "device": "Produit", "date": "Reçue le", "status": "Statut" },
-    "categories": { "CONTACT": "Contact", "DEMO": "Démonstration", "QUOTE": "Devis", "SAV": "SAV", "BROCHURE": "Brochure" },
-    "statuses": { "unread": "Non lue", "read": "Lue", "archived": "Archivée" },
-    "urgencies": { "low": "Faible", "medium": "Moyenne", "high": "Élevée", "critical": "Critique" },
-    "languages": { "fr": "français", "en": "anglais" },
-    "channels": { "email": "E-mail", "whatsapp": "WhatsApp" },
+    "columns": {
+      "name": "Nom",
+      "type": "Type",
+      "device": "Produit",
+      "date": "Reçue le",
+      "status": "Statut"
+    },
+    "categories": {
+      "CONTACT": "Contact",
+      "DEMO": "Démonstration",
+      "QUOTE": "Devis",
+      "SAV": "SAV",
+      "BROCHURE": "Brochure"
+    },
+    "statuses": {
+      "unread": "Non lue",
+      "read": "Lue",
+      "archived": "Archivée"
+    },
+    "urgencies": {
+      "low": "Faible",
+      "medium": "Moyenne",
+      "high": "Élevée",
+      "critical": "Critique"
+    },
+    "languages": {
+      "fr": "français",
+      "en": "anglais"
+    },
+    "channels": {
+      "email": "E-mail",
+      "whatsapp": "WhatsApp"
+    },
     "allSources": "Toutes les sources",
-    "sources": { "website": "Site web", "phone": "Téléphone", "whatsapp": "WhatsApp", "email": "E-mail", "visit": "Visite", "event": "Événement", "other": "Autre" },
-    "teamSources": { "phone": "Téléphone", "whatsapp": "WhatsApp", "email": "E-mail", "visit": "Visite", "event": "Événement", "other": "Autre" },
+    "sources": {
+      "website": "Site web",
+      "phone": "Téléphone",
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "visit": "Visite",
+      "event": "Événement",
+      "other": "Autre"
+    },
+    "teamSources": {
+      "phone": "Téléphone",
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "visit": "Visite",
+      "event": "Événement",
+      "other": "Autre"
+    },
     "new": "Nouvelle demande",
     "edit": "Modifier la demande",
     "editShort": "Modifier",
@@ -134,7 +181,10 @@
       "help": "Rien ne part d’ici : vous envoyez le message vous-même.",
       "noEmail": "Le client n’a pas laissé d’e-mail.",
       "noWhatsapp": "Ce numéro ne permet pas d’ouvrir WhatsApp.",
-      "subject": { "fr": "Votre demande {reference} – Medical Concept", "en": "Your request {reference} – Medical Concept" },
+      "subject": {
+        "fr": "Votre demande {reference} – Medical Concept",
+        "en": "Your request {reference} – Medical Concept"
+      },
       "messages": {
         "fr": {
           "CONTACT": "Bonjour {name},\n\nMerci pour votre message. \n\nCordialement,\nL’équipe Medical Concept",
@@ -155,6 +205,149 @@
       }
     }
   },
+  "media": {
+    "title": "Médiathèque",
+    "one": "Photo",
+    "intro": "Toutes les photos du site. Ajoutez-en ici avant de les utiliser dans une page.",
+    "search": "Nom ou description",
+    "folder": "Catégorie",
+    "allFolders": "Toutes les catégories",
+    "folders": {
+      "brands": "Marques",
+      "products": "Produits",
+      "professions": "Professions",
+      "news": "Blog et événements",
+      "partners": "Clients et partenaires",
+      "team": "Équipe",
+      "hero": "Bannières",
+      "badges": "Badges",
+      "brand": "Logos Medical Concept",
+      "footer": "Pied de page",
+      "general": "Autres"
+    },
+    "total": "{count} photos",
+    "totalOne": "1 photo",
+    "columns": {
+      "1": "1 colonne",
+      "2": "2 colonnes",
+      "3": "3 colonnes"
+    },
+    "show": "Afficher",
+    "onSite": "Photos utilisables",
+    "views": {
+      "unused": "Jamais utilisées",
+      "undescribed": "Sans description",
+      "private": "Privées, à trier"
+    },
+    "toSort": "{count} photos privées à trier",
+    "toSortOne": "1 photo privée à trier",
+    "sortHelp": "Les visiteurs ne peuvent pas voir ces photos. Rendez utilisables celles qui servent au site et supprimez les autres.",
+    "empty": "Aucune photo ici.",
+    "noMatch": "Aucune photo ne correspond à ces filtres.",
+    "private": "Privée",
+    "unused": "Non utilisée",
+    "usedOnce": "Utilisée 1 fois",
+    "used": "Utilisée {count} fois",
+    "open": "Ouvrir",
+    "openHelp": "Description et pages qui l’utilisent",
+    "publish": "Rendre utilisable",
+    "publishHelp": "Pourra être affichée sur le site",
+    "hide": "Rendre privée",
+    "hideHelp": "Seule l’équipe pourra la voir",
+    "deleteHelp": "Définitivement",
+    "deleteTitle": "Supprimer la photo « {name} » ?",
+    "deleteText": "Aucune page ne l’utilise. Elle sera effacée définitivement.",
+    "deleteManyTitle": "Supprimer {count} photos ?",
+    "deleteManyOne": "Supprimer 1 photo ?",
+    "deleteManyText": "Elles seront effacées définitivement. Cette action ne peut pas être annulée.",
+    "select": "Sélectionner",
+    "selectAll": "Tout sélectionner sur cette page",
+    "selectedOne": "1 photo sélectionnée",
+    "selected": "{count} photos sélectionnées",
+    "back": "Toutes les photos",
+    "information": "Informations",
+    "size": "Taille",
+    "weight": "Poids",
+    "file": "Fichier d’origine",
+    "added": "Ajoutée le",
+    "uses": "Où est-elle utilisée ?",
+    "noUse": "Nulle part. Elle peut être supprimée.",
+    "noUsePrivate": "Nulle part : une photo privée ne peut pas être affichée sur le site.",
+    "locked": "Pour supprimer cette photo, remplacez-la d’abord aux endroits ci-dessus.",
+    "places": {
+      "article": "Article",
+      "event": "Événement",
+      "brand": "Marque",
+      "product": "Produit",
+      "profession": "Profession",
+      "testimonial": "Témoignage ou client",
+      "page": "Page",
+      "settings": "Réglages",
+      "code": "Mise en page"
+    },
+    "homePage": "Page d’accueil",
+    "siteSettings": "Réglages généraux",
+    "codeUse": "Placée par le développeur",
+    "description": "Description",
+    "name": "Nom dans la médiathèque",
+    "alt": "Ce que montre la photo",
+    "altHelp": "Lu à voix haute aux personnes malvoyantes, et par Google.",
+    "saved": "Enregistré.",
+    "upload": {
+      "title": "Ajouter des photos",
+      "drop": "Glissez vos photos ici, ou choisissez-les sur cet appareil.",
+      "choose": "Choisir des photos",
+      "help": "JPEG, PNG, WebP ou AVIF, {max} Mo maximum par photo. Elles sont réduites et compressées automatiquement.",
+      "sending": "Envoi de la photo {index} sur {total}…",
+      "done": "ajoutée",
+      "describe": "Ajouter une description",
+      "failed": "L’envoi a échoué. Réessayez.",
+      "signedOut": "Votre session a expiré. Reconnectez-vous, puis réessayez."
+    }
+  },
+  "brochures": {
+    "title": "Brochures",
+    "one": "Brochure",
+    "intro": "Les PDF à envoyer aux clients qui en font la demande. Les visiteurs ne peuvent pas les télécharger.",
+    "search": "Nom, marque ou produit",
+    "allBrands": "Toutes les marques",
+    "allLanguages": "Toutes les langues",
+    "empty": "Aucune brochure pour le moment.",
+    "noMatch": "Aucune brochure ne correspond à ces filtres.",
+    "columns": {
+      "label": "Nom",
+      "subject": "Produit",
+      "locale": "Langue",
+      "size": "Poids",
+      "updated": "Modifiée le"
+    },
+    "wholeBrand": "toute la gamme",
+    "new": "Ajouter une brochure",
+    "newIntro": "Elle sera proposée dans les demandes de brochure pour ce produit.",
+    "edit": "Modifier",
+    "editHelp": "Nom, produit, langue ou PDF",
+    "preview": "Aperçu",
+    "previewHelp": "Voir le PDF sans le télécharger",
+    "download": "Télécharger",
+    "downloadHelp": "Pour le joindre à un message",
+    "print": "Imprimer",
+    "printHelp": "Pour le donner à un visiteur",
+    "loading": "Chargement du PDF…",
+    "close": "Fermer",
+    "deleteHelp": "Définitivement",
+    "deleteTitle": "Supprimer la brochure « {name} » ?",
+    "deleteText": "Le PDF sera effacé définitivement et ne sera plus proposé dans les demandes.",
+    "back": "Toutes les brochures",
+    "label": "Nom",
+    "subject": "Produit ou marque",
+    "choose": "Choisir…",
+    "locale": "Langue du PDF",
+    "file": "Fichier PDF",
+    "replace": "Remplacer le PDF",
+    "fileHelp": "{max} Mo maximum.",
+    "replaceHelp": "Laissez vide pour garder le PDF actuel. {max} Mo maximum.",
+    "saved": "Brochure enregistrée."
+  },
   "history": {
     "title": "Historique",
     "intro": "Qui a fait quoi, et quand. Rien ne peut être modifié ici.",
@@ -162,9 +355,23 @@
     "status": "Résultat",
     "allStatuses": "Tous les résultats",
     "empty": "Aucune activité ne correspond.",
-    "columns": { "date": "Date", "user": "Compte", "action": "Action", "details": "Détails", "ip": "Adresse IP", "status": "Résultat" },
-    "statuses": { "success": "Réussi", "failure": "Échec", "blocked": "Bloqué" },
-    "users": { "server": "Serveur", "unknown": "Compte inconnu" },
+    "columns": {
+      "date": "Date",
+      "user": "Compte",
+      "action": "Action",
+      "details": "Détails",
+      "ip": "Adresse IP",
+      "status": "Résultat"
+    },
+    "statuses": {
+      "success": "Réussi",
+      "failure": "Échec",
+      "blocked": "Bloqué"
+    },
+    "users": {
+      "server": "Serveur",
+      "unknown": "Compte inconnu"
+    },
     "actions": {
       "LOGIN": "Connexion",
       "LOGOUT": "Déconnexion",
@@ -182,7 +389,16 @@
       "REQUEST_CREATE": "Demande ajoutée",
       "REQUEST_EDIT": "Demande modifiée",
       "REQUEST_DELETE": "Demande supprimée",
-      "REQUEST_NOTES": "Notes d’une demande modifiées"
+      "REQUEST_NOTES": "Notes d’une demande modifiées",
+      "MEDIA_UPLOAD": "Photo ajoutée",
+      "MEDIA_EDIT": "Description d’une photo modifiée",
+      "MEDIA_PUBLISH": "Photo rendue utilisable",
+      "MEDIA_PRIVATE": "Photo rendue privée",
+      "MEDIA_DELETE": "Photo supprimée",
+      "BROCHURE_CREATE": "Brochure ajoutée",
+      "BROCHURE_EDIT": "Brochure modifiée",
+      "BROCHURE_REPLACE": "PDF d’une brochure remplacé",
+      "BROCHURE_DELETE": "Brochure supprimée"
     },
     "details": {
       "command line": "Depuis le serveur",
@@ -215,6 +431,7 @@
     "cancel": "Annuler",
     "delete": "Supprimer",
     "saving": "Enregistrement…",
+    "chosenFile": "Fichier choisi :",
     "unsaved": "Modifications non enregistrées",
     "leave": "Vos modifications ne sont pas enregistrées. Quitter quand même ?",
     "saved": "Enregistré. Le site est à jour.",
@@ -229,7 +446,11 @@
       "choice": "Choisissez une valeur de la liste.",
       "phoneOrEmail": "Indiquez un téléphone ou un e-mail.",
       "phone": "Numéro incorrect. Exemple : +216 31 533 605.",
-      "email": "Adresse e-mail incorrecte."
+      "email": "Adresse e-mail incorrecte.",
+      "fileMissing": "Choisissez un fichier.",
+      "fileTooLarge": "Ce fichier est trop lourd : {max} Mo maximum.",
+      "notPdf": "Ce fichier n’est pas un PDF.",
+      "notPhoto": "Ce fichier n’est pas une photo lisible. Formats acceptés : JPEG, PNG, WebP et AVIF."
     }
   },
   "table": {

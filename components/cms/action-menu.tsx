@@ -39,7 +39,7 @@ export function ActionMenu({ name, children }: { name: string; children: React.R
     // The last rows open upwards, so the menu is never cut off by the bottom of the screen.
     const { bottom, top } = button.current!.getBoundingClientRect();
     const room = window.innerHeight - bottom;
-    setSide(open ? null : room < 240 && top > room ? 'above' : 'below');
+    setSide(open ? null : room < 340 && top > room ? 'above' : 'below');
   };
 
   return (

@@ -169,3 +169,29 @@ export function BilingualField({ name, label, ...rest }: Omit<React.ComponentPro
     </div>
   );
 }
+
+/** The browser empties a file field after sending, so the form keeps the file through `onFile` and its name stays shown. */
+export function FileField({ name, label, help, accept, onFile }: { name: string; label: string; help: string; accept: string; onFile: (file: File | null) => void }) {
+  const { id: formId, errors } = useContext(FormContext);
+  const [chosen, setChosen] = useState('');
+  const id = `${formId}-${name}`;
+  const error = errors?.[name];
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-heading">{label}</label>
+      <input
+        id={id} type="file" name={name} accept={accept} aria-invalid={Boolean(error)}
+        aria-describedby={[error && `${id}-error`, `${id}-help`].filter(Boolean).join(' ')}
+        onChange={(event) => {
+          const file = event.target.files?.[0] ?? null;
+          setChosen(file?.name ?? '');
+          onFile(file);
+        }}
+        className={`${box} file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-brand ${error ? 'border-rose-700' : 'border-line-strong'}`}
+      />
+      {chosen && <p className="mt-1 break-words text-sm font-semibold text-ink">{t.form.chosenFile} {chosen}</p>}
+      {error && <p id={`${id}-error`} className="mt-1 text-sm font-semibold text-rose-700">{error}</p>}
+      <p id={`${id}-help`} className="mt-1 text-xs text-ink-muted">{help}</p>
+    </div>
+  );
+}
