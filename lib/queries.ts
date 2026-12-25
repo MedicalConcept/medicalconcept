@@ -1,18 +1,18 @@
-import { cacheLife } from 'next/cache';
+import { cacheContent } from './cache';
 import { getPrisma } from './db';
 import { fillBrandCount } from './brand-count';
 
 /**
  * CMS content queries. Every function is a 'use cache' boundary so pages get
- * a static shell with streamed content (Cache Components). Revalidate via
- * cacheTag when the admin CMS lands — tags: 'site-config', '<model>'.
+ * a static shell with streamed content (Cache Components). cacheContent()
+ * lets the CMS refresh them on save.
  */
 
 const countBrands = () => getPrisma().brand.count({ where: { active: true } });
 
 async function siteConfig<T = Record<string, unknown>>(key: string): Promise<T | null> {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   const [row, brandCount] = await Promise.all([
     getPrisma().siteConfig.findUnique({ where: { key } }),
     countBrands(),
@@ -30,7 +30,7 @@ export const getSeo = () => siteConfig<Record<string, any>>('seo');
 
 export async function getHeroSlider() {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   const [slider, brandCount] = await Promise.all([
     getPrisma().slider.findUnique({ where: { key: 'home-hero' } }),
     countBrands(),
@@ -41,7 +41,7 @@ export async function getHeroSlider() {
 /** Active professions/brands for nav dropdowns and listing pages. */
 export async function getProfessions() {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   return getPrisma().profession.findMany({
     where: { active: true },
     orderBy: { order: 'asc' },
@@ -58,7 +58,7 @@ export async function getProfessions() {
 
 export async function getBrands() {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   return getPrisma().brand.findMany({
     where: { active: true },
     orderBy: { order: 'asc' },
@@ -74,7 +74,7 @@ export async function getBrands() {
 /** All published articles for listing pages (/blog, /articles). */
 export async function getAllArticles() {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   return getPrisma().article.findMany({
     where: { status: 'published', deletedAt: null },
     orderBy: [{ publishedAt: 'desc' }, { order: 'asc' }],
@@ -93,7 +93,7 @@ export async function getAllArticles() {
 
 export async function getReferences() {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   return getPrisma().reference.findMany({
     where: { active: true },
     orderBy: [{ featured: 'desc' }, { order: 'asc' }],
@@ -103,7 +103,7 @@ export async function getReferences() {
 /** Lightweight product list for overview cards ("Appareils phares"). */
 export async function getAllProducts() {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   return getPrisma().product.findMany({
     where: { status: 'published', deletedAt: null },
     orderBy: [{ order: 'asc' }, { nameFr: 'asc' }],
@@ -114,7 +114,7 @@ export async function getAllProducts() {
 /** Active questions shown on the after-sales page. */
 export async function getSupportFaqs() {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   return getPrisma().faqItem.findMany({
     where: { active: true, scope: { in: ['warranty', 'sav'] } },
     orderBy: { order: 'asc' },
@@ -123,7 +123,7 @@ export async function getSupportFaqs() {
 
 export async function getEvents() {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   return getPrisma().event.findMany({
     where: { status: 'published' },
     orderBy: [{ kind: 'asc' }, { order: 'asc' }],
@@ -132,7 +132,7 @@ export async function getEvents() {
 
 export async function getArticles(opts?: { featured?: boolean; take?: number }) {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   return getPrisma().article.findMany({
     where: { status: 'published', ...(opts?.featured ? { featured: true } : {}) },
     orderBy: [{ publishedAt: 'desc' }, { order: 'asc' }],
@@ -142,7 +142,7 @@ export async function getArticles(opts?: { featured?: boolean; take?: number }) 
 
 export async function getPageBySystemKey(systemKey: string) {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   const [page, brandCount] = await Promise.all([
     getPrisma().page.findUnique({ where: { systemKey } }),
     countBrands(),
@@ -157,7 +157,7 @@ export async function getPageBySystemKey(systemKey: string) {
 /** Brand by slugFr, slugEn, or id (legacy ids == slugs). */
 export async function findBrandBySlug(slug: string) {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   const prisma = getPrisma();
   return (
     (await prisma.brand.findFirst({
@@ -168,7 +168,7 @@ export async function findBrandBySlug(slug: string) {
 
 export async function findProfessionBySlug(slug: string) {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   const prisma = getPrisma();
   return (
     (await prisma.profession.findFirst({
@@ -180,7 +180,7 @@ export async function findProfessionBySlug(slug: string) {
 /** Article by slugFr, slugEn, or legacy alias. */
 export async function findArticleBySlug(slug: string) {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   const prisma = getPrisma();
   return (
     (await prisma.article.findFirst({
@@ -195,7 +195,7 @@ export async function findArticleBySlug(slug: string) {
 /** Custom CMS page (no systemKey) by slug. */
 export async function findCustomPageBySlug(slug: string) {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   const prisma = getPrisma();
   return (
     (await prisma.page.findFirst({
@@ -211,13 +211,13 @@ export async function findCustomPageBySlug(slug: string) {
 /** Active SEO redirect rule for a path (e.g. "/old-page"). */
 export async function findRedirect(fromPath: string) {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   return getPrisma().redirectRule.findFirst({ where: { fromPath, active: true } });
 }
 
 export async function getProductsByBrandId(brandId: string) {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   return getPrisma().product.findMany({
     where: { brandId, status: 'published', deletedAt: null },
     orderBy: [{ order: 'asc' }, { nameFr: 'asc' }],
@@ -227,7 +227,7 @@ export async function getProductsByBrandId(brandId: string) {
 /** Products by legacy device ids (profession.recommendedDeviceIds etc.). */
 export async function getProductsByIds(ids: string[]) {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   if (!ids.length) return [];
   return getPrisma().product.findMany({
     where: { id: { in: ids }, status: 'published', deletedAt: null },
@@ -237,7 +237,7 @@ export async function getProductsByIds(ids: string[]) {
 
 export async function getArticlesBySlugs(slugs: string[]) {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   if (!slugs.length) return [];
   return getPrisma().article.findMany({
     where: { status: 'published', OR: [{ slugFr: { in: slugs } }, { slugEn: { in: slugs } }] },
@@ -255,7 +255,7 @@ export interface MediaVariants {
  */
 export async function getMediaVariants(): Promise<Record<string, MediaVariants>> {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   const assets = await getPrisma().mediaAsset.findMany({
     select: { url: true, optimizedUrl: true, thumbnailUrl: true },
   });

@@ -1,4 +1,4 @@
-import { cacheLife } from 'next/cache';
+import { cacheContent } from './cache';
 import { getPrisma } from './db';
 
 const MONTHS: [RegExp, number][] = [
@@ -87,7 +87,7 @@ export interface EventItem {
  */
 export async function getEventsTimeline(): Promise<{ upcoming: EventItem[]; past: EventItem[] }> {
   'use cache';
-  cacheLife('hours');
+  cacheContent();
   const prisma = getPrisma();
   const [events, articles] = await Promise.all([
     prisma.event.findMany({ where: { status: 'published' }, orderBy: { order: 'asc' } }),
