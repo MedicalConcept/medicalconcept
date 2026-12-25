@@ -7,6 +7,12 @@ const DARK_LOGOS = new Set([
   ...Array.from({ length: 24 }, (_, i) => `partner-${i + 1}`),
 ]);
 
+/** The version of a logo made for dark backgrounds, if there is one. */
+export function darkLogo(src: string): string | null {
+  const name = src.split('/').pop()?.replace(/\.\w+$/, '') ?? '';
+  return DARK_LOGOS.has(name) ? `/media/dark/${name}.webp` : null;
+}
+
 /** A brand or client logo in its box. boxClassName sets the size and shape, never the colours. */
 export function ThemedLogo({ src, alt, boxClassName, className, lazy = false }: {
   src: string;
@@ -15,8 +21,8 @@ export function ThemedLogo({ src, alt, boxClassName, className, lazy = false }: 
   className: string;
   lazy?: boolean;
 }) {
-  const name = src.split('/').pop()?.replace(/\.\w+$/, '') ?? '';
-  const hasDark = DARK_LOGOS.has(name);
+  const dark = darkLogo(src);
+  const hasDark = dark !== null;
   return (
     <div className={`${boxClassName} border-slate-200/80 bg-white ${hasDark ? 'dark:border-line dark:bg-surface' : ''}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -24,7 +30,7 @@ export function ThemedLogo({ src, alt, boxClassName, className, lazy = false }: 
       {hasDark && (
         // Lazy, so that light mode never downloads it. React needs "loading" before "src" for that.
         // eslint-disable-next-line @next/next/no-img-element
-        <img loading="lazy" src={`/media/dark/${name}.webp`} alt={alt} className={`${className} hidden dark:block`} />
+        <img loading="lazy" src={dark} alt={alt} className={`${className} hidden dark:block`} />
       )}
     </div>
   );

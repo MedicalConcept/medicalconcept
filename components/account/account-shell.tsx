@@ -1,24 +1,25 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { darkLogo } from '@/components/common/themed-logo';
+import { getBrands } from '@/lib/queries';
 import { ThemeSwitch } from '@/components/common/theme-switch';
 import t from '@/locales/fr/login.json';
 
 /** Heights chosen by eye: some files have empty margins, and the names should look equally big. */
-const BRANDS = [
-  { name: 'inbody', height: 'h-7' },
-  { name: 'zamar', height: 'h-10' },
-  { name: 'lojer', height: 'h-5' },
-  { name: 'madup', height: 'h-9' },
-  { name: 'proicon', height: 'h-7' },
-  { name: 'omeoenergetica', height: 'h-7' },
-  { name: 'humantecar', height: 'h-5' },
-];
+const LOGO_HEIGHTS: Record<string, string> = {
+  inbody: 'h-7', zamar: 'h-10', lojer: 'h-5', 'mad-up': 'h-9', proicon: 'h-7', omeoenergetica: 'h-7', humantecar: 'h-5',
+};
 
 /**
  * Split page used to sign in and to change a password: photo on one side, form on the other.
  * Below `lg`, the photo becomes a band above the form. The photo side is dark in both themes.
  */
-export function AccountShell({ heading, intro, children }: { heading: string; intro: string; children: React.ReactNode }) {
+export async function AccountShell({ heading, intro, children }: { heading: string; intro: string; children: React.ReactNode }) {
+  // The photo is dark: a brand without a logo for dark backgrounds is left out.
+  const logos = (await getBrands()).flatMap(({ id, logoUrl }) => {
+    const src = darkLogo(logoUrl);
+    return src ? [{ id, src }] : [];
+  });
   return (
     <div className="grid flex-1 grid-rows-[auto_1fr] bg-surface lg:grid-cols-2 lg:grid-rows-1 xl:grid-cols-[1.1fr_1fr]">
       <div className="relative isolate flex h-44 flex-col justify-between overflow-hidden bg-[#102B3B] p-5 text-white sm:h-56 sm:p-8 max-lg:[@media(max-height:500px)]:h-28 max-lg:[@media(max-height:500px)]:p-4 lg:sticky lg:top-0 lg:h-dvh lg:p-12">
@@ -34,9 +35,9 @@ export function AccountShell({ heading, intro, children }: { heading: string; in
         <div className="hidden lg:block">
           <p className="max-w-lg font-display text-3xl font-bold leading-tight xl:text-4xl">{t.tagline}</p>
           <div className="mt-8 flex max-w-xl flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/20 pt-6" aria-hidden="true">
-            {BRANDS.map(({ name, height }) => (
+            {logos.map(({ id, src }) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={name} loading="lazy" src={`/media/dark/brand-${name}.webp`} alt="" className={`${height} w-auto object-contain`} />
+              <img key={id} loading="lazy" src={src} alt="" className={`${LOGO_HEIGHTS[id] ?? 'h-7'} w-auto object-contain`} />
             ))}
           </div>
         </div>
