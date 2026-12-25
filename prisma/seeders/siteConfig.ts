@@ -29,16 +29,21 @@ export async function seedSiteConfig(prisma: PrismaClient) {
   delete homepage.testimonials;
   const footer: Record<string, unknown> = { ...singletonData<Record<string, unknown>>('footer.json'), ...fixes.footer };
   delete footer.brandsLinks;
+  // The phone number and address come from the contact details.
+  for (const key of ['addressFr', 'addressEn', 'addressAr']) delete footer[key];
+  const header = singletonData<Record<string, unknown>>('header.json');
+  const { addressShort } = header;
+  for (const key of ['phone', 'addressShort', 'addressFullFr', 'addressFullEn', 'addressFullAr']) delete header[key];
 
   const navigation = singletonData<Record<string, unknown>>('navigation.json');
 
   const entries: Array<{ key: string; data: object }> = [
     { key: 'settings', data: settings },
     { key: 'homepage', data: homepage },
-    { key: 'header', data: singletonData('header.json') },
+    { key: 'header', data: header },
     { key: 'footer', data: footer },
     { key: 'navigation', data: navigation },
-    { key: 'contact', data: { ...singletonData<object>('contact.json'), ...fixes.contact } },
+    { key: 'contact', data: { ...singletonData<object>('contact.json'), addressShort, ...fixes.contact } },
     { key: 'seo', data: seo },
   ];
 

@@ -183,9 +183,9 @@ function HeaderView({
   const hh = h ?? {};
   const cc = c ?? {};
   const topBadge = pick(hh.topBadgeFr, hh.topBadgeEn, isEn);
-  const addressShort = hh.addressShort || 'La Soukra, Tunis';
-  const addressFull = pick(hh.addressFullFr, hh.addressFullEn, isEn) || addressShort;
-  const phoneDisplay = hh.phone || cc.phoneFormatted || cc.phone || '';
+  const addressShort = cc.addressShort || 'La Soukra, Tunis';
+  const addressFull = pick(cc.addressFr, cc.addressEn, isEn) || addressShort;
+  const phoneDisplay = cc.phoneFormatted || cc.phone || '';
   const phoneHref = `tel:${String(phoneDisplay).replace(/\s+/g, '')}`;
   const whatsappNum = String(cc.whatsapp || '').replace(/[^\d]/g, '');
   const whatsappHref = `https://wa.me/${whatsappNum || '21658866619'}`;

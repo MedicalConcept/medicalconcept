@@ -53,7 +53,7 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
     (t('footer.exclusiveDistributorTunisia', { count: brands.length }));
 
   const address =
-    pickL(f.addressFr, f.addressEn) || pickL(c.addressFr, c.addressEn) || 'La Soukra, Tunis';
+    pickL(c.addressFr, c.addressEn) || 'La Soukra, Tunis';
 
   const directionsLabel = pickL(f.directionsLabelFr, f.directionsLabelEn) || (t('footer.directions'));
   const directionsUrl =
