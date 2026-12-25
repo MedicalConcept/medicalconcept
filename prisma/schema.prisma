@@ -186,6 +186,9 @@ model Brand {
   category               String   @default("")
   shortDescFr            String   @default("")
   shortDescEn            String   @default("")
+  // Short text on the home page card
+  cardTextFr String @default("")
+  cardTextEn String @default("")
   fullDescFr             String   @default("")
   fullDescEn             String   @default("")
   scientificPrinciplesFr String[] @default([])
@@ -332,6 +335,9 @@ model Profession {
   nameEn     String
   navTitleFr String  @default("")
   navTitleEn String  @default("")
+  // Short text on the home page card
+  cardTextFr String @default("")
+  cardTextEn String @default("")
   icon       String?
 
   heroVariant       String  @default("tint") // tint | plain

@@ -58,6 +58,8 @@ export async function seedBrands(prisma: PrismaClient) {
       category: str(b.category, BRAND_CATEGORY[b.id] ?? ''),
       shortDescFr: str(b.shortDescFr),
       shortDescEn: str(b.shortDescEn),
+      cardTextFr: str(b.cardTextFr),
+      cardTextEn: str(b.cardTextEn),
       fullDescFr: str(b.fullDescFr),
       fullDescEn: str(b.fullDescEn),
       scientificPrinciplesFr: strArr(b.scientificPrinciplesFr),

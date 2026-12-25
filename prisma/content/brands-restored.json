@@ -89,7 +89,9 @@
       "seoTitleFr": "InBody Tunisie — Leader mondial de la composition corporelle",
       "seoTitleEn": "InBody Tunisia — World Leader in Body Composition Analysis",
       "seoDescriptionFr": "Analyseurs médicaux DSM-BIA à 8 points tactiles sans estimations empiriques : InBody 970S, 770S, 580, 380 et 270S.",
-      "seoDescriptionEn": "Medical DSM-BIA 8-point tactile analyzers with zero empirical estimations: InBody 970S, 770S, 580, 380, and 270S."
+      "seoDescriptionEn": "Medical DSM-BIA 8-point tactile analyzers with zero empirical estimations: InBody 970S, 770S, 580, 380, and 270S.",
+      "cardTextFr": "Analyse de la composition corporelle · 970S, 770S, 580, 380, 270S",
+      "cardTextEn": "Body composition analysis · 970S, 770S, 580, 380, 270S"
     },
     "humantecar": {
       "breadcrumbName": "Human Tecar",
@@ -205,7 +207,9 @@
       "seoTitleFr": "Human Tecar Tunisie — Técarthérapie & médecine régénérative",
       "seoTitleEn": "Human Tecar Tunisia — Tecar Therapy & Regenerative Medicine",
       "seoDescriptionFr": "Pionnier mondial de la Técarthérapie HCR 1002. Radiofréquence capacitive et résistive pour la rééducation et le sport de haut niveau.",
-      "seoDescriptionEn": "Global pioneer in HCR 1002 Tecar therapy. Capacitive and resistive radiofrequency for physiotherapy and elite sports."
+      "seoDescriptionEn": "Global pioneer in HCR 1002 Tecar therapy. Capacitive and resistive radiofrequency for physiotherapy and elite sports.",
+      "cardTextFr": "Técarthérapie HydraFascia pour kinés et cliniques",
+      "cardTextEn": "HydraFascia tecar therapy for physiotherapists & clinics"
     },
     "omeoenergetica": {
       "breadcrumbName": "Omeoenergetica",
@@ -286,7 +290,9 @@
       "seoTitleFr": "Omeoenergetica Tunisie — Biophysique avancée & anti-âge",
       "seoTitleEn": "Omeoenergetica Tunisia — Advanced Biophysics & Anti-Aging",
       "seoDescriptionFr": "Technologies brevetées de régénération cellulaire, remodelage de la silhouette et soins faciaux d’exception.",
-      "seoDescriptionEn": "Patented cellular regeneration, body contouring, and neuro-tissular aesthetic rejuvenation technologies."
+      "seoDescriptionEn": "Patented cellular regeneration, body contouring, and neuro-tissular aesthetic rejuvenation technologies.",
+      "cardTextFr": "Esthétique et bien-être · visage, corps, solaire",
+      "cardTextEn": "Aesthetics & wellness · face, body, skincare"
     },
     "zamar": {
       "breadcrumbName": "Zamar",
@@ -399,7 +405,11 @@
       "seoTitleFr": "ZAMAR Tunisie — Cryo-compression médicale sans glace",
       "seoTitleEn": "ZAMAR Tunisia — Ice-Free Medical Cryo-Compression",
       "seoDescriptionFr": "Systèmes de cryothérapie et thermothérapie à température régulée Z-ONE et ZC3 pour traumatologie et post-opératoire.",
-      "seoDescriptionEn": "Closed-circuit temperature-regulated cryo-compression systems Z-ONE and ZC3 for traumatology and post-op care."
+      "seoDescriptionEn": "Closed-circuit temperature-regulated cryo-compression systems Z-ONE and ZC3 for traumatology and post-op care.",
+      "countryFr": "Croatie / Italie",
+      "countryEn": "Croatia / Italy",
+      "cardTextFr": "Cryothérapie compressive sans glace · Z-ONE, ZC3",
+      "cardTextEn": "Ice-free compressive cryotherapy · Z-ONE, ZC3"
     },
     "mad-up": {
       "breadcrumbName": "Mad-Up",
@@ -468,7 +478,11 @@
       "seoTitleFr": "Mad-Up Tunisie — Blood Flow Restriction (BFR) connecté",
       "seoTitleEn": "Mad-Up Tunisia — Connected Medical Blood Flow Restriction",
       "seoDescriptionFr": "Dispositif médical connecté de renforcement musculaire BFR sous occlusion contrôlée en réathlétisation.",
-      "seoDescriptionEn": "Connected medical BFR training system with real-time Limb Occlusion Pressure control for accelerated rehabilitation."
+      "seoDescriptionEn": "Connected medical BFR training system with real-time Limb Occlusion Pressure control for accelerated rehabilitation.",
+      "countryFr": "France",
+      "countryEn": "France",
+      "cardTextFr": "Restriction du flux sanguin (BFR) · Mad-Up Pro",
+      "cardTextEn": "Blood Flow Restriction (BFR) · Mad-Up Pro"
     },
     "lojer": {
       "breadcrumbName": "Lojer",
@@ -532,7 +546,9 @@
       "seoTitleFr": "Lojer Tunisie — Mobilier médical scandinave de rééducation",
       "seoTitleEn": "Lojer Tunisia — Scandinavian Medical & Rehab Tables",
       "seoDescriptionFr": "Table de rééducation 3D Manuthera 242C et tables de traitement d’ergonomie scandinave haut de gamme.",
-      "seoDescriptionEn": "Manuthera 242C 3D mobilization table and ergonomic Finnish medical treatment tables."
+      "seoDescriptionEn": "Manuthera 242C 3D mobilization table and ergonomic Finnish medical treatment tables.",
+      "cardTextFr": "Table de mobilisation et de traitement Manuthera 242C",
+      "cardTextEn": "Manuthera 242C mobilization and treatment table"
     },
     "proicon": {
       "breadcrumbName": "PRO-icon",
@@ -611,7 +627,9 @@
       "seoTitleFr": "PRO-icon Tunisie — Électrostimulation EMS & BodySculpt",
       "seoTitleEn": "PRO-icon Tunisia — Wireless EMS & BodySculpt Solutions",
       "seoDescriptionFr": "Électrostimulation globale EMS sans fil et stimulation électromagnétique supramaximale de 7 Teslas.",
-      "seoDescriptionEn": "Wireless whole-body EMS training and high-intensity electromagnetic sculpting technologies."
+      "seoDescriptionEn": "Wireless whole-body EMS training and high-intensity electromagnetic sculpting technologies.",
+      "cardTextFr": "Électrostimulation EMS pour salles, studios et kinés",
+      "cardTextEn": "Wireless EMS training for gyms, studios & physiotherapists"
     }
   },
   "products": {

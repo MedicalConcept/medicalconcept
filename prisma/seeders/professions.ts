@@ -25,6 +25,8 @@ export async function seedProfessions(prisma: PrismaClient) {
       nameEn: str(p.nameEn, str(p.nameFr, p.id)),
       navTitleFr: str(p.navTitleFr),
       navTitleEn: str(p.navTitleEn),
+      cardTextFr: str(p.cardTextFr),
+      cardTextEn: str(p.cardTextEn),
       icon: strOrNull(p.icon),
 
       heroVariant: str(p.heroVariant, 'tint'),

@@ -153,7 +153,9 @@
     "seoTitleFr": "Médecine du sport & performance athlétique",
     "seoTitleEn": "Sports Medicine & Athletic Performance",
     "seoDescriptionFr": "Technologies adoptées par les staffs médicaux d’élite pour réduire l’indisponibilité et optimiser la réathlétisation.",
-    "seoDescriptionEn": "Technologies trusted by elite medical staffs to speed recovery, protect athletes, and optimize return-to-play."
+    "seoDescriptionEn": "Technologies trusted by elite medical staffs to speed recovery, protect athletes, and optimize return-to-play.",
+    "cardTextFr": "Réathlétisation & clubs pro",
+    "cardTextEn": "Return-to-Play & Pro Clubs"
   },
   "cliniques": {
     "slugEn": "clinics",
@@ -313,7 +315,9 @@
     "seoTitleFr": "Cliniques & centres de rééducation — Dispositifs médicaux CE",
     "seoTitleEn": "Clinics & Rehabilitation Centers — Medical Grade Systems",
     "seoDescriptionFr": "Équipements pour plateaux de rééducation, néphrologie et hôpitaux avec InBody, Human Tecar, Lojer et Zamar.",
-    "seoDescriptionEn": "Hospital and rehab center solutions with InBody, Human Tecar, Lojer, Mad-Up, and Zamar."
+    "seoDescriptionEn": "Hospital and rehab center solutions with InBody, Human Tecar, Lojer, Mad-Up, and Zamar.",
+    "cardTextFr": "Blocs, dialyse & MPR",
+    "cardTextEn": "Surgery, Dialysis & PMR"
   },
   "nutritionnistes": {
     "slugEn": "nutritionists",
@@ -464,7 +468,9 @@
     "seoTitleFr": "Nutritionnistes & diététiciens — Impédancemétrie médicale InBody",
     "seoTitleEn": "Nutritionists & Dietitians — InBody Medical Bioimpedance",
     "seoDescriptionFr": "L’étalon-or InBody pour valoriser vos bilans nutritionnels, fidéliser vos patients et objectiver la perte de masse grasse.",
-    "seoDescriptionEn": "The InBody gold standard to elevate nutritional consultations, track fat loss vs muscle mass, and retain patients."
+    "seoDescriptionEn": "The InBody gold standard to elevate nutritional consultations, track fat loss vs muscle mass, and retain patients.",
+    "cardTextFr": "Impédancemétrie InBody",
+    "cardTextEn": "InBody Bioimpedance"
   },
   "salles-de-sport": {
     "slugEn": "gyms",
@@ -590,7 +596,9 @@
     "seoTitleFr": "Salles de sport & studios fitness — InBody & EMS",
     "seoTitleEn": "Gyms & Fitness Studios — InBody & EMS Solutions",
     "seoDescriptionFr": "Monétisez les bilans de composition corporelle et proposez l’entraînement EMS connecté PRO-icon.",
-    "seoDescriptionEn": "Upgrade member onboarding and retention with InBody body composition tracking and wireless PRO-icon EMS."
+    "seoDescriptionEn": "Upgrade member onboarding and retention with InBody body composition tracking and wireless PRO-icon EMS.",
+    "cardTextFr": "Rétention & Coaching VIP",
+    "cardTextEn": "Retention & VIP Coaching"
   },
   "amincissement": {
     "slugEn": "slimming-centers",
@@ -720,7 +728,9 @@
     "seoTitleFr": "Centres d’amincissement — Remodelage corporel non-invasif",
     "seoTitleEn": "Slimming Centers — Non-Invasive Body Contouring",
     "seoDescriptionFr": "Technologies Omeoenergetica, PRO-icon BodySculpt et bilans InBody pour des cures minceur mesurables et rentables.",
-    "seoDescriptionEn": "Combine Omeoenergetica, PRO-icon BodySculpt, and InBody scans for measurable, high-ROI slimming programs."
+    "seoDescriptionEn": "Combine Omeoenergetica, PRO-icon BodySculpt, and InBody scans for measurable, high-ROI slimming programs.",
+    "cardTextFr": "Remodelage & esthétique",
+    "cardTextEn": "Contouring & Aesthetics"
   },
   "esthetique": {
     "slugEn": "aesthetic-medicine",
@@ -835,7 +845,9 @@
     "seoTitleFr": "Instituts & médecins esthétiques — Technologies régénératives",
     "seoTitleEn": "Aesthetic Clinics & Doctors — Regenerative Technologies",
     "seoDescriptionFr": "Rajeunissement tissulaire, stimulation de collagène Omeoenergetica et remodelage corporel non-invasif.",
-    "seoDescriptionEn": "Tissue rejuvenation, Omeoenergetica collagen stimulation, and non-invasive facial and body sculpting."
+    "seoDescriptionEn": "Tissue rejuvenation, Omeoenergetica collagen stimulation, and non-invasive facial and body sculpting.",
+    "cardTextFr": "Anti-âge & régénération",
+    "cardTextEn": "Anti-Aging & Regeneration"
   },
   "kinesitherapeutes": {
     "slugEn": "physiotherapists",
@@ -1006,6 +1018,8 @@
     "seoTitleFr": "Kinésithérapie & rééducation — Équipements de pointe",
     "seoTitleEn": "Physiotherapists & Rehabilitation — Clinical Equipment",
     "seoDescriptionFr": "Équipez votre cabinet : Técarthérapie Human Tecar, cryothérapie Zamar, table Manuthera 242C, Mad-Up BFR et PRO-icon.",
-    "seoDescriptionEn": "Equip your clinic with Human Tecar therapy, Zamar cryo-compression, Manuthera 242C, Mad-Up BFR, and PRO-icon."
+    "seoDescriptionEn": "Equip your clinic with Human Tecar therapy, Zamar cryo-compression, Manuthera 242C, Mad-Up BFR, and PRO-icon.",
+    "cardTextFr": "Rééducation & thérapie manuelle",
+    "cardTextEn": "Rehab & Manual Therapy"
   }
 }
