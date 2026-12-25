@@ -66,7 +66,7 @@ export async function logoutOtherDevices() {
   const user = await requireUser();
   await getPrisma().session.deleteMany({ where: { userId: user.id, id: { not: user.sessionId } } });
   await audit({ username: user.username, action: 'LOGOUT_OTHERS' });
-  goTo('/espace');
+  goTo('/espace/compte');
 }
 
 export interface PasswordState {

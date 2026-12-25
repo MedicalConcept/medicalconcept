@@ -21,8 +21,7 @@
     }
   },
   "home": {
-    "welcome": "Bonjour",
-    "intro": "Les outils de gestion du site apparaîtront ici.",
+    "title": "Mon compte",
     "security": "Sécurité du compte",
     "sessions": "Appareils connectés",
     "changePassword": "Changer le mot de passe",

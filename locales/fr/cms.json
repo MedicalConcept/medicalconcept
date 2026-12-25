@@ -1,0 +1,121 @@
+{
+  "nav": {
+    "label": "Menu de gestion",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "skip": "Aller au contenu",
+    "site": "Voir le site",
+    "soon": "Bientôt",
+    "logout": "Se déconnecter",
+    "groups": { "main": "", "content": "Contenu", "settings": "Réglages" },
+    "items": {
+      "dashboard": "Tableau de bord",
+      "requests": "Demandes",
+      "articles": "Articles",
+      "events": "Événements",
+      "brands": "Marques",
+      "products": "Produits",
+      "professions": "Professions",
+      "testimonials": "Témoignages",
+      "media": "Médiathèque",
+      "pages": "Pages et menus",
+      "contact": "Coordonnées",
+      "accounts": "Comptes",
+      "history": "Historique"
+    }
+  },
+  "dashboard": {
+    "welcome": "Bonjour",
+    "intro": "Voici l’essentiel du site aujourd’hui.",
+    "counts": {
+      "unread": "Demandes non lues",
+      "articles": "Articles publiés",
+      "events": "Événements à venir",
+      "brands": "Marques affichées",
+      "products": "Produits publiés"
+    },
+    "noMail": "Les e-mails ne partent pas encore : le mot de passe de la messagerie n’est pas configuré sur le serveur. Les demandes sont bien enregistrées ici.",
+    "recentRequests": "Dernières demandes",
+    "noRequests": "Aucune demande pour le moment.",
+    "recentActivity": "Activité récente",
+    "seeAll": "Tout voir",
+    "columns": { "name": "Nom", "type": "Type", "date": "Reçue le", "status": "Statut" },
+    "categories": { "CONTACT": "Contact", "DEMO": "Démonstration", "QUOTE": "Devis", "SAV": "SAV", "BROCHURE": "Brochure" },
+    "statuses": { "unread": "Non lue", "read": "Lue", "archived": "Archivée" }
+  },
+  "history": {
+    "title": "Historique",
+    "intro": "Qui a fait quoi, et quand. Rien ne peut être modifié ici.",
+    "search": "Rechercher un compte",
+    "status": "Résultat",
+    "allStatuses": "Tous les résultats",
+    "empty": "Aucune activité ne correspond.",
+    "columns": { "date": "Date", "user": "Compte", "action": "Action", "details": "Détails", "ip": "Adresse IP", "status": "Résultat" },
+    "statuses": { "success": "Réussi", "failure": "Échec", "blocked": "Bloqué" },
+    "users": { "server": "Serveur", "unknown": "Compte inconnu" },
+    "actions": {
+      "LOGIN": "Connexion",
+      "LOGOUT": "Déconnexion",
+      "LOGOUT_OTHERS": "Autres appareils déconnectés",
+      "CHANGE_PASSWORD": "Mot de passe changé",
+      "ACCESS": "Accès à une page réservée",
+      "CREATE": "Compte créé",
+      "RESET": "Mot de passe réinitialisé",
+      "DISABLE": "Compte désactivé",
+      "ENABLE": "Compte réactivé",
+      "UPDATE_CONTACT": "Coordonnées modifiées"
+    },
+    "details": {
+      "command line": "Depuis le serveur",
+      "too many attempts": "Trop de tentatives",
+      "role admin required": "Réservé aux administrateurs",
+      "role superadmin required": "Réservé aux super administrateurs"
+    }
+  },
+  "contact": {
+    "title": "Coordonnées",
+    "intro": "Affichées sur tout le site : en-tête, pied de page, pages de contact et boutons WhatsApp.",
+    "phones": "Téléphones",
+    "phone": "Téléphone",
+    "whatsapp": "WhatsApp",
+    "phoneHelp": "Avec l’indicatif, par exemple +216 31 533 605.",
+    "emails": "E-mails affichés",
+    "email": "E-mail de contact",
+    "savEmail": "E-mail du service après-vente",
+    "emailsHelp": "Ce sont les adresses que voient les visiteurs. Elles ne changent pas qui reçoit les demandes du site.",
+    "place": "Adresse et horaires",
+    "address": "Adresse",
+    "addressShort": "Adresse courte",
+    "addressShortHelp": "Affichée en haut du site sur les téléphones, dans les deux langues.",
+    "hours": "Horaires"
+  },
+  "form": {
+    "french": "Français",
+    "english": "Anglais",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "unsaved": "Modifications non enregistrées",
+    "leave": "Vos modifications ne sont pas enregistrées. Quitter quand même ?",
+    "saved": "Enregistré. Le site est à jour.",
+    "unchanged": "Rien n’a changé.",
+    "invalid": "Rien n’est enregistré : corrigez les champs signalés.",
+    "failed": "L’enregistrement a échoué. Vos modifications sont toujours là : réessayez.",
+    "signedOut": "Votre session a expiré. Reconnectez-vous dans un autre onglet, puis enregistrez ici : votre texte est conservé.",
+    "forbidden": "Votre compte ne permet pas cette modification.",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "tooLong": "Ce texte est trop long.",
+      "phone": "Numéro incorrect. Exemple : +216 31 533 605.",
+      "email": "Adresse e-mail incorrecte."
+    }
+  },
+  "table": {
+    "filter": "Filtrer",
+    "reset": "Effacer les filtres",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page": "Page",
+    "of": "sur",
+    "pages": "Pages du tableau"
+  }
+}

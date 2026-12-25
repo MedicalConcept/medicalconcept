@@ -1,0 +1,42 @@
+import type { UserRole } from '@/generated/prisma/enums';
+import { hasRole } from '@/lib/auth/roles';
+import t from '@/locales/fr/cms.json';
+
+type ItemId = keyof typeof t.nav.items;
+type GroupId = keyof typeof t.nav.groups;
+
+/** `href` is missing until the page exists. `role` only hides the link: each page checks the role itself. */
+const MENU: { group: GroupId; items: { id: ItemId; href?: string; role?: UserRole }[] }[] = [
+  { group: 'main', items: [{ id: 'dashboard', href: '/espace' }, { id: 'requests' }] },
+  {
+    group: 'content',
+    items: [
+      { id: 'articles' }, { id: 'events' }, { id: 'brands' }, { id: 'products' },
+      { id: 'professions' }, { id: 'testimonials' }, { id: 'media' }, { id: 'pages' },
+    ],
+  },
+  {
+    group: 'settings',
+    items: [
+      { id: 'contact', href: '/espace/coordonnees', role: 'admin' },
+      { id: 'accounts', role: 'superadmin' },
+      { id: 'history', href: '/espace/historique', role: 'admin' },
+    ],
+  },
+];
+
+export interface NavGroup {
+  id: GroupId;
+  label: string;
+  items: { id: ItemId; label: string; href?: string }[];
+}
+
+export function menuFor(role: UserRole): NavGroup[] {
+  return MENU.map(({ group, items }) => ({
+    id: group,
+    label: t.nav.groups[group],
+    items: items
+      .filter((item) => hasRole(role, item.role ?? 'editor'))
+      .map(({ id, href }) => ({ id, href, label: t.nav.items[id] })),
+  })).filter(({ items }) => items.length);
+}
