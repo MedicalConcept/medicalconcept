@@ -92,9 +92,44 @@ model User {
   username     String    @unique
   role         UserRole  @default(editor)
   passwordHash String
+  /// A disabled account keeps its history but can no longer sign in.
+  active       Boolean   @default(true)
+  /// Set for temporary passwords: only the password page opens until it is changed.
+  mustChangePassword Boolean @default(true)
   lastLoginAt  DateTime?
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
+
+  sessions Session[]
+}
+
+/// One row per signed-in browser. Deleting the row signs that browser out at once.
+model Session {
+  id         String   @id @default(cuid())
+  /// SHA-256 of the cookie value: a leaked database cannot be used to sign in.
+  tokenHash  String   @unique
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ip         String   @default("")
+  userAgent  String   @default("")
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  expiresAt  DateTime
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// Failed password checks, used to slow down guessing. Old rows are removed at sign-in.
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  /// SHA-256 of the name typed: people sometimes type their password there.
+  userKey   String
+  ip        String
+  createdAt DateTime @default(now())
+
+  @@index([userKey, createdAt])
+  @@index([ip, createdAt])
 }
 
 model AuditLog {

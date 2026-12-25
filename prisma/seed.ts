@@ -5,7 +5,7 @@ import { cleanWording } from './content/wording';
 
 import { seedSiteConfig } from './seeders/siteConfig';
 import { seedRedirects } from './seeders/redirects';
-import { seedUsers, seedAuditLogs } from './seeders/users';
+import { seedAuditLogs } from './seeders/users';
 import { seedCategories } from './seeders/categories';
 import { seedBrands } from './seeders/brands';
 import { seedProducts } from './seeders/products';
@@ -49,7 +49,6 @@ async function main() {
     // Singletons & auth (order irrelevant)
     await seedSiteConfig(prisma);
     await seedRedirects(prisma);
-    await seedUsers(prisma);
     await seedAuditLogs(prisma);
 
     // Catalog — FK order: Category & Brand before Product
