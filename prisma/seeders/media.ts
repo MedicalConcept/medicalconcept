@@ -10,6 +10,11 @@ interface LegacyMedia {
 const MEDIA_KINDS = new Set(['image', 'document', 'video', 'svg']);
 
 export async function seedMedia(prisma: PrismaClient) {
+  // Photos are managed in the CMS from now on: importing again must not bring back deleted ones or undo changes.
+  if (await prisma.auditLog.count({ where: { entity: 'media' } })) {
+    console.log('  MediaAsset: already managed in the CMS, skipped');
+    return;
+  }
   const items = collectionItems<LegacyMedia>('media.json');
 
   for (const m of items) {

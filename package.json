@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "admin:user": "tsx scripts/admin-user.ts",
+    "media:import": "tsx scripts/import-media.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

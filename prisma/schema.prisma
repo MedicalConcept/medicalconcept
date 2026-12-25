@@ -238,7 +238,8 @@ model Brand {
   order     Int      @default(0)
   updatedAt DateTime @updatedAt
 
-  products Product[]
+  products  Product[]
+  brochures Brochure[]
 
   @@index([active, order])
 }
@@ -315,6 +316,8 @@ model Product {
   videoUrl        String?
 
   relatedProductIds String[] @default([])
+
+  brochures Brochure[]
 
   showInCustomLayout Boolean       @default(true)
   showInCatalog      Boolean       @default(true)
@@ -650,6 +653,9 @@ model MediaAsset {
   thumbnailUrl String?
   mediumUrl    String? // not present in legacy data; reserved for the new pipeline
 
+  /// Only shown to signed-in accounts until someone makes it usable.
+  isPrivate Boolean @default(false)
+
   // Cache of { module, id, label }[]. Derived data: recompute it, don't trust it.
   usedIn Json @default("[]")
 
@@ -658,6 +664,24 @@ model MediaAsset {
 
   @@index([folder, createdAt])
   @@index([kind])
+}
+
+/// A PDF sent on request. The file is never public: only administrators can open it.
+model Brochure {
+  id        String   @id @default(cuid())
+  label     String
+  locale    String // fr | en
+  brandId   String
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  productId String? // empty when it covers the whole brand
+  product   Product? @relation(fields: [productId], references: [id], onDelete: Restrict)
+  filename  String   @unique
+  sizeBytes Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([brandId])
+  @@index([productId])
 }
 
 model Message {

@@ -3,6 +3,7 @@ import { mkdir, readFile, readdir, rename, stat, unlink, writeFile } from 'node:
 import path from 'node:path';
 import { cacheLife } from 'next/cache';
 import sharp from 'sharp';
+import { dataPath } from './data-path';
 
 /**
  * Latest posts of the company's Instagram account (Instagram API with Instagram
@@ -46,7 +47,7 @@ const API = process.env.INSTAGRAM_API_URL || 'https://graph.instagram.com';
 const POSTS = 4;
 const RENEW_AFTER = 7 * 24 * 3600 * 1000;
 
-const dataDir = () => path.join(/* turbopackIgnore: true */ process.cwd(), '.data', 'instagram');
+const dataDir = () => dataPath('instagram');
 const stateFile = () => path.join(dataDir(), 'state.json');
 const imageFile = (id: string) => path.join(dataDir(), `${id}.webp`);
 
