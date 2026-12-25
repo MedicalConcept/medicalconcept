@@ -45,6 +45,20 @@ const nextConfig: NextConfig = {
       ['/en/privacy', '/en/privacy-policy'],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
   },
+  // The private area is never framed, indexed or kept in a cache.
+  async headers() {
+    return ['/connexion', '/espace', '/espace/:path*'].map((source) => ({
+      source,
+      headers: [
+        { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
+        { key: 'X-Frame-Options', value: 'DENY' },
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Referrer-Policy', value: 'same-origin' },
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        { key: 'Cache-Control', value: 'private, no-store' },
+      ],
+    }));
+  },
   experimental: {
     agentFeedback: true,
   },

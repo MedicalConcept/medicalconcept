@@ -1,0 +1,37 @@
+{
+  "title": "Medical Concept",
+  "password": {
+    "heading": "Changer le mot de passe",
+    "forced": "Votre mot de passe est temporaire. Choisissez le vôtre pour continuer.",
+    "hint": "12 caractères minimum. Une phrase facile à retenir convient très bien.",
+    "current": "Mot de passe actuel",
+    "next": "Nouveau mot de passe",
+    "confirm": "Confirmer le nouveau mot de passe",
+    "submit": "Enregistrer",
+    "pending": "Enregistrement…",
+    "cancel": "Annuler",
+    "errors": {
+      "tooShort": "Le nouveau mot de passe doit contenir au moins 12 caractères.",
+      "tooLong": "Le nouveau mot de passe est trop long (128 caractères maximum).",
+      "tooCommon": "Ce mot de passe est trop facile à deviner. Évitez votre identifiant, le nom de l’entreprise et les suites courantes.",
+      "wrongCurrent": "Le mot de passe actuel est incorrect.",
+      "mismatch": "Les deux nouveaux mots de passe sont différents.",
+      "same": "Le nouveau mot de passe doit être différent de l’actuel.",
+      "tooMany": "Trop de tentatives. Réessayez dans 15 minutes."
+    }
+  },
+  "home": {
+    "welcome": "Bonjour",
+    "intro": "Les outils de gestion du site apparaîtront ici.",
+    "security": "Sécurité du compte",
+    "sessions": "Appareils connectés",
+    "changePassword": "Changer le mot de passe",
+    "logoutOthers": "Déconnecter les autres appareils",
+    "logout": "Se déconnecter"
+  },
+  "roles": {
+    "superadmin": "Super administrateur",
+    "admin": "Administrateur",
+    "editor": "Éditeur"
+  }
+}

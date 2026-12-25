@@ -2,6 +2,8 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextResponse, type NextRequest } from 'next/server';
 import { routing, type AppLocale } from './i18n/routing';
+import { SESSION_COOKIE } from './lib/auth/cookie';
+import { privateDetour } from './lib/auth/session';
 import { entityUrl, type EntityKind } from './lib/i18n/paths';
 import { getRouteIndex, type RouteTarget } from './lib/route-index';
 
@@ -14,7 +16,6 @@ const templates = Object.entries(routing.pathnames).map(([key, value]) => [
 
 /**
  * Fixed pages, in either language. next-intl sends them to the right address.
- * /login and /dashboard are placeholders: they answer 404 until the CMS is built.
  */
 const STATIC_PATHS = new Set([...templates.flat().filter((path) => !path.includes('['))]);
 
@@ -44,6 +45,13 @@ function ruleUrl(toPath: string, locale: AppLocale) {
  * a permanent redirect when we know the new address, a real 404 otherwise.
  */
 export default async function proxy(request: NextRequest) {
+  // The private area. First check only: requireUser() in each page and action is what protects it.
+  if (/^\/(connexion|espace)(\/|$)/.test(request.nextUrl.pathname)) {
+    if (request.method !== 'GET' && request.method !== 'HEAD') return NextResponse.next();
+    const detour = await privateDetour(request.nextUrl.pathname, request.cookies.get(SESSION_COOKIE)?.value);
+    return detour ? NextResponse.redirect(new URL(detour, request.url)) : NextResponse.next();
+  }
+
   let pathname: string;
   try {
     pathname = decodeURIComponent(request.nextUrl.pathname);
@@ -100,6 +108,6 @@ function notFound(request: NextRequest, locale: AppLocale) {
 }
 
 export const config = {
-  // Skip the API, the admin area (French only), Next internals and any file with an extension
-  matcher: ['/((?!api|admin|_next|_vercel|.*\\..*).*)'],
+  // Skip the API, Next internals and any file with an extension
+  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
 };

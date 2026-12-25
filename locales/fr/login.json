@@ -1,0 +1,17 @@
+{
+  "title": "Medical Concept",
+  "heading": "Connexion",
+  "intro": "Entrez vos identifiants pour continuer.",
+  "username": "Identifiant",
+  "password": "Mot de passe",
+  "submit": "Se connecter",
+  "pending": "Connexion…",
+  "errors": {
+    "invalid": "Identifiant ou mot de passe incorrect.",
+    "tooMany": "Trop de tentatives. Réessayez dans 15 minutes."
+  },
+  "showPassword": "Afficher",
+  "hidePassword": "Masquer",
+  "showPasswordOf": "Afficher le champ",
+  "hidePasswordOf": "Masquer le champ"
+}

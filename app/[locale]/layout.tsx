@@ -1,26 +1,10 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { manrope, plusJakarta } from "../brand-fonts";
 import "../globals.css";
-
-// Brand fonts — same as the legacy site (Plus Jakarta Sans body, Manrope headings)
-// Self-hosted variable fonts from app/fonts/ (no runtime Google Fonts request)
-const plusJakarta = localFont({
-  src: "../fonts/plus-jakarta-sans-var.ttf",
-  variable: "--font-plus-jakarta",
-  weight: "200 800",
-  display: "swap",
-});
-
-const manrope = localFont({
-  src: "../fonts/manrope-var.ttf",
-  variable: "--font-manrope",
-  weight: "200 800",
-  display: "swap",
-});
 
 /** Add a file here when a 'use client' component starts using it. */
 const CLIENT_NAMESPACES = [
