@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Suspense, useEffect, useState } from 'react';
 import { useParams, useSelectedLayoutSegments } from 'next/navigation';
 import { BrandLogo } from '@/components/common/brand-logo';
+import { ThemedLogo } from '@/components/common/themed-logo';
 import { ThemeSwitch } from '@/components/common/theme-switch';
 import {
   Activity,
@@ -415,14 +416,12 @@ function HeaderView({
                             >
                               <div className="flex min-w-0 flex-1 items-center gap-3">
                                 {brand.logoUrl ? (
-                                  <div className="flex h-10 w-[140px] shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-white px-2 py-1 shadow-2xs">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
-                                      src={brand.logoUrl}
-                                      alt={`Logo ${brand.name}`}
-                                      className="h-auto max-h-8 w-auto max-w-full object-contain"
-                                    />
-                                  </div>
+                                  <ThemedLogo
+                                    src={brand.logoUrl}
+                                    alt={`Logo ${brand.name}`}
+                                    boxClassName="flex h-10 w-[140px] shrink-0 items-center justify-center rounded-lg border px-2 py-1 shadow-2xs"
+                                    className="h-auto max-h-8 w-auto max-w-full object-contain"
+                                  />
                                 ) : (
                                   <div className="flex h-10 w-[140px] shrink-0 items-center justify-center rounded-lg bg-brand/10 text-xs font-extrabold text-brand">
                                     {brand.name}
@@ -664,10 +663,12 @@ function HeaderView({
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
                             {brand.logoUrl ? (
-                              <div className="flex h-8 w-[92px] shrink-0 items-center justify-center rounded border border-slate-100 bg-white p-1">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={brand.logoUrl} alt={brand.name} className="h-auto max-h-6 w-auto max-w-full object-contain" />
-                              </div>
+                              <ThemedLogo
+                                src={brand.logoUrl}
+                                alt={brand.name}
+                                boxClassName="flex h-8 w-[92px] shrink-0 items-center justify-center rounded border p-1"
+                                className="h-auto max-h-6 w-auto max-w-full object-contain"
+                              />
                             ) : (
                               <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-brand/10 text-[10px] font-extrabold text-brand">
                                 {brand.name.substring(0, 2).toUpperCase()}

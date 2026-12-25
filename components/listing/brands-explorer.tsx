@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { ThemedLogo } from '@/components/common/themed-logo';
 import { useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -99,15 +100,21 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent" />
               <div
-                className={`absolute left-4 top-4 flex h-11 items-center justify-center rounded-xl border border-slate-200/80 bg-white/95 px-3.5 py-2 shadow-sm ${
+                className={`absolute left-4 top-4 ${
                   cols === 1 ? 'md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2' : ''
                 }`}
               >
                 {b.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={b.logo} alt={`Logo ${b.name}`} className="max-h-7 w-auto object-contain" />
+                  <ThemedLogo
+                    src={b.logo}
+                    alt={`Logo ${b.name}`}
+                    boxClassName="flex h-11 items-center justify-center rounded-xl border px-3.5 py-2 shadow-sm"
+                    className="max-h-7 w-auto object-contain"
+                  />
                 ) : (
-                  <span className="text-xs font-extrabold text-heading">{b.name}</span>
+                  <span className="flex h-11 items-center rounded-xl border border-line bg-surface px-3.5 text-xs font-extrabold text-heading shadow-sm">
+                    {b.name}
+                  </span>
                 )}
               </div>
             </Link>
