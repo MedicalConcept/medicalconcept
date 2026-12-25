@@ -3,8 +3,10 @@ import { Suspense } from 'react';
 import { ArrowRight, Check, Clock } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
+import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { SavSummary } from '@/components/thank-you-sav-summary';
 import { getContact, getPageBySystemKey, getSettings } from '@/lib/queries';
+import { BUTTON_SECONDARY } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
 import type { AppLocale } from '@/i18n/routing';
 
@@ -132,18 +134,11 @@ async function ThankYouContent({ params, searchParams }: Props) {
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <a
-              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3 rounded-lg min-h-[44px] bg-[#25D366] hover:bg-[#1eb856] text-white font-bold text-sm transition-colors shadow-xs inline-flex items-center justify-center"
-            >
-              {tt('Écrire sur WhatsApp', 'Message us on WhatsApp')}
-            </a>
+          <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
+            <WhatsAppLink number={whatsappNumber} text={whatsappText} label={tt('Écrire sur WhatsApp', 'Message us on WhatsApp')} />
             <Link
               href={isSav ? '/warranty' : '/'}
-              className="w-full sm:w-auto px-6 py-3 rounded-lg border border-[#007DA5] min-h-[44px] text-[#007DA5] hover:bg-sky-50 font-bold text-sm transition-colors inline-flex items-center justify-center"
+              className={BUTTON_SECONDARY}
             >
               {isSav
                 ? tt('Retour à la page SAV et garantie', 'Back to After-sales & warranty')

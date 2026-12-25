@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import sanitizeHtml from 'sanitize-html';
 import { ChevronDown, Mail, MessageCircle, Phone } from 'lucide-react';
 import { CtaBanner } from '@/components/common/cta-banner';
+import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
 import { SavSupportForm } from '@/components/sav-support-form';
 import { getAllProducts, getBrands, getContact, getPageBySystemKey, getSettings, getSupportFaqs } from '@/lib/queries';
+import { BUTTON_PRIMARY, HERO_ACTIONS } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
 import type { AppLocale } from '@/i18n/routing';
 
@@ -141,21 +143,14 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
         }
         crumbs={[{ label: tt('Accueil', 'Home'), href: '/' }, { label: tt('SAV et garantie', 'After-sales & warranty') }]}
       >
-        <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+        <div className={HERO_ACTIONS}>
           <a
             href={FORM_ANCHOR}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#007DA5] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#006589]"
+            className={BUTTON_PRIMARY}
           >
             {formLabel}
           </a>
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#007DA5] px-6 py-3 text-sm font-bold text-[#007DA5] transition-colors hover:bg-[#007DA5]/5"
-          >
-            WhatsApp {whatsappDisplay}
-          </a>
+          <WhatsAppLink number={whatsappDigits} text={whatsappText} label={`WhatsApp ${whatsappDisplay}`} />
         </div>
       </PageHero>
 

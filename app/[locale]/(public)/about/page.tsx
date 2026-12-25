@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import { Clock, MessageCircle } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import sanitizeHtml from 'sanitize-html';
 import { Link } from '@/i18n/navigation';
 import { CmsLink } from '@/components/cms-link';
+import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
 import { getBrands, getContact, getPageBySystemKey, getSettings } from '@/lib/queries';
+import { BUTTON_ON_BLUE } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
 import { localizePath } from '@/lib/i18n/paths';
 import type { AppLocale } from '@/i18n/routing';
@@ -254,24 +256,19 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto">
             <CmsLink
               href={localizePath(primaryCtaUrl, loc)}
-              className="w-full sm:w-auto bg-white text-[#007DA5] font-bold text-sm sm:text-base px-6 py-3 min-h-[44px] rounded-lg hover:bg-slate-50 transition-all shadow-sm inline-flex items-center justify-center"
+              className={BUTTON_ON_BLUE}
             >
               {primaryCtaLabel}
             </CmsLink>
-            <a
-              href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-                tt(
-                  'Bonjour Medical Concept, je souhaite prendre rendez-vous pour une démonstration dans vos locaux à La Soukra.',
-                  'Hello Medical Concept, I would like to book an appointment for a demo at your La Soukra showroom.'
-                )
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto border border-white/60 bg-[#006687] text-white font-bold text-sm sm:text-base px-6 py-3 min-h-[44px] rounded-lg hover:bg-[#005a77] transition-colors inline-flex items-center justify-center gap-2"
-            >
-              <MessageCircle className="w-5 h-5 text-emerald-300" />
-              <span>{whatsappDisplay}</span>
-            </a>
+            <WhatsAppLink
+              number={whatsappDigits}
+              text={tt(
+                'Bonjour Medical Concept, je souhaite prendre rendez-vous pour une démonstration dans vos locaux à La Soukra.',
+                'Hello Medical Concept, I would like to book an appointment for a demo at your La Soukra showroom.'
+              )}
+              label={`WhatsApp ${whatsappDisplay}`}
+              large
+            />
           </div>
         </div>
       </section>

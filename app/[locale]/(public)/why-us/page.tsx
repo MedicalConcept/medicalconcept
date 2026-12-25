@@ -3,9 +3,11 @@ import sanitizeHtml from 'sanitize-html';
 import { Link } from '@/i18n/navigation';
 import { CmsLink } from '@/components/cms-link';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
+import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
 import { AnimatedCounter } from '@/components/common/animated-counter';
 import { getBrands, getContact, getPageBySystemKey, getSettings } from '@/lib/queries';
+import { BUTTON_ON_BLUE } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
 import { localizePath } from '@/lib/i18n/paths';
 import type { AppLocale } from '@/i18n/routing';
@@ -304,22 +306,20 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+          <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
             <CmsLink
               href={localizePath(cmsPage?.heroPrimaryCtaUrl || '/contact', loc)}
-              className="px-5 py-2.5 bg-white text-[#102B3B] font-bold text-xs sm:text-sm rounded-md hover:bg-slate-100 transition-colors shadow-xs text-center flex-1 md:flex-none"
+              className={BUTTON_ON_BLUE}
             >
               {pick(cmsPage?.heroPrimaryCtaLabelFr, cmsPage?.heroPrimaryCtaLabelEn, loc) ||
                 tt('Demander une démo', 'Request a demo')}
             </CmsLink>
-            <a
-              href={`https://wa.me/${whatsappDigits}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-transparent border border-white text-white font-semibold text-xs sm:text-sm rounded-md hover:bg-white/10 transition-colors text-center flex-1 md:flex-none"
-            >
-              WhatsApp {whatsappDisplay}
-            </a>
+            <WhatsAppLink
+              number={whatsappDigits}
+              text={tt('Bonjour Medical Concept, je souhaite des informations.', 'Hello Medical Concept, I would like more information.')}
+              label={`WhatsApp ${whatsappDisplay}`}
+              large
+            />
           </div>
         </div>
       </section>

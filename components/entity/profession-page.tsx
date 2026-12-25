@@ -1,8 +1,10 @@
 import { ChevronRight, Quote, Star } from 'lucide-react';
 import { CmsLink } from '@/components/cms-link';
 import { CtaBanner } from '@/components/common/cta-banner';
+import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
 import { getBrands, getContact, getMediaVariants, getProductsByIds, getSettings } from '@/lib/queries';
+import { BUTTON_PRIMARY, HERO_ACTIONS } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
 import { localizePath, entityHref } from '@/lib/i18n/paths';
 import { mediaSrcSet } from '@/lib/media';
@@ -126,23 +128,14 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
           )
         }
       >
-        <div className="flex flex-wrap items-center gap-3">
+        <div className={HERO_ACTIONS}>
           <CmsLink
             href={localizePath(p.heroCtaUrl || demoUrl, locale)}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#007DA5] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#006687]"
+            className={BUTTON_PRIMARY}
           >
             {pick(p.heroCtaLabelFr, p.heroCtaLabelEn, locale) || tt('Demander une démo', 'Request a demo')}
           </CmsLink>
-          {whatsapp && (
-            <a
-              href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(whatsappIntro)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#007DA5] bg-white/60 px-6 py-3 text-sm font-semibold text-[#007DA5] transition-colors hover:bg-sky-50"
-            >
-              WhatsApp
-            </a>
-          )}
+          <WhatsAppLink number={whatsapp} text={whatsappIntro} label={`WhatsApp ${contact?.whatsappDisplay || ''}`.trim()} />
         </div>
       </PageHero>
 

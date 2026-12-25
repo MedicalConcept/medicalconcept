@@ -8,6 +8,7 @@ import { ProductPhoto } from '@/components/entity/product-photo';
 import type { Brand, Product } from '@/generated/prisma/client';
 import { getContact, getMediaVariants, getProductsByBrandId } from '@/lib/queries';
 import { pick } from '@/lib/i18n/pick';
+import { BUTTON_PRIMARY, BUTTON_SECONDARY, HERO_ACTIONS } from '@/lib/button-styles';
 import { localizePath } from '@/lib/i18n/paths';
 import { mediaSrcSet } from '@/lib/media';
 import type { AppLocale } from '@/i18n/routing';
@@ -16,14 +17,10 @@ type Json = Record<string, string | undefined>;
 const arr = <T = Json,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 
 const H2 = 'text-balance text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl';
-const PRIMARY =
-  'inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#007DA5] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#006687]';
-const OUTLINE =
-  'inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#007DA5] bg-white px-5 py-3 text-sm font-semibold text-[#007DA5] transition-colors hover:bg-sky-50';
 
 function OutsideLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={OUTLINE}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={BUTTON_SECONDARY}>
       {children}
       <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
     </a>
@@ -114,11 +111,11 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
         closeLabel={tt('Fermer', 'Close')}
         actions={
           <>
-            <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={PRIMARY}>
+            <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={BUTTON_PRIMARY}>
               {tt('Nous contacter', 'Contact us')}
               <span className="sr-only"> : {name}</span>
             </CmsLink>
-            <CmsLink href={brochureUrl(name)} className={OUTLINE}>
+            <CmsLink href={brochureUrl(name)} className={BUTTON_SECONDARY}>
               {tt('Demander la brochure', 'Request the brochure')}
               <span className="sr-only"> : {name}</span>
             </CmsLink>
@@ -198,11 +195,11 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
           )
         }
       >
-        <div className="flex flex-wrap items-center gap-3">
-          <CmsLink href={localizePath(demoUrl, locale)} className={PRIMARY}>
+        <div className={HERO_ACTIONS}>
+          <CmsLink href={localizePath(demoUrl, locale)} className={BUTTON_PRIMARY}>
             {tt('Demander une démo', 'Request a demo')}
           </CmsLink>
-          <CmsLink href={brochureUrl(b.name)} className={OUTLINE}>
+          <CmsLink href={brochureUrl(b.name)} className={BUTTON_SECONDARY}>
             {tt('Demander la brochure', 'Request the brochure')}
           </CmsLink>
         </div>
@@ -245,7 +242,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
                       <p className="mb-5 mt-1.5 text-sm leading-relaxed text-slate-600">{pick(p.subtitleFr, p.subtitleEn, locale)}</p>
                       {specs(p)}
                       <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
-                        <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={PRIMARY}>
+                        <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={BUTTON_PRIMARY}>
                           {tt('Nous contacter', 'Contact us')}
                           <span className="sr-only"> : {name}</span>
                         </CmsLink>

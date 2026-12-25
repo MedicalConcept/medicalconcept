@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { getProfessions, getBrands, getPageBySystemKey, getContact, getMediaVariants } from '@/lib/queries';
 import { mediaSrcSet } from '@/lib/media';
+import { BUTTON_ON_BLUE, BUTTON_PRIMARY, BUTTON_SECONDARY, HERO_ACTIONS } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
 import { localizePath, entityHref } from '@/lib/i18n/paths';
 import { PROFESSIONS_META } from '@/lib/professions-meta';
 import { CmsLink } from '@/components/cms-link';
+import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
 import { SolutionsExplorer, type SolutionCardItem } from '@/components/listing/solutions-explorer';
 import type { AppLocale } from '@/i18n/routing';
@@ -105,16 +107,16 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
           { label: isEn ? 'Solutions by profession' : 'Solutions par métier' },
         ]}
       >
-        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className={HERO_ACTIONS}>
           <CmsLink
             href={localizePath(primaryCtaUrl, loc)}
-            className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#007DA5] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#006687] sm:w-auto"
+            className={BUTTON_PRIMARY}
           >
             {primaryCtaLabel}
           </CmsLink>
           <CmsLink
             href={localizePath(secondaryCtaUrl, loc)}
-            className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#102B3B] transition-colors hover:bg-slate-50 sm:w-auto"
+            className={BUTTON_SECONDARY}
           >
             {secondaryCtaLabel}
           </CmsLink>
@@ -146,24 +148,16 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
           <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <CmsLink
               href={localizePath('/contact?type=demo', loc)}
-              className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-white px-6 py-3 text-sm font-bold text-[#007DA5] shadow-sm transition-colors hover:bg-slate-50 sm:text-base"
+              className={BUTTON_ON_BLUE}
             >
               {isEn ? 'Request a demo' : 'Demander une démo'}
             </CmsLink>
-            {whatsappNum && (
-              <a
-                href={`https://wa.me/${whatsappNum}?text=${encodeURIComponent(
-                  isEn
-                    ? "Hello Medical Concept, I would like an equipment consultation for my specialty."
-                    : "Bonjour Medical Concept, je souhaite une étude d'équipement pour mon métier."
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-white px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 sm:text-base"
-              >
-                WhatsApp {whatsappDisplay}
-              </a>
-            )}
+            <WhatsAppLink
+              number={whatsappNum}
+              text={isEn ? 'Hello Medical Concept, I would like an equipment consultation for my specialty.' : "Bonjour Medical Concept, je souhaite une étude d'équipement pour mon métier."}
+              label={`WhatsApp ${whatsappDisplay}`}
+              large
+            />
           </div>
         </div>
       </section>

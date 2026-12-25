@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { getBrands, getAllProducts, getProfessions, getPageBySystemKey, getContact, getMediaVariants } from '@/lib/queries';
 import { mediaSrcSet } from '@/lib/media';
+import { BUTTON_ON_BLUE, BUTTON_PRIMARY, HERO_ACTIONS } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
 import { entityHref } from '@/lib/i18n/paths';
 import { Link } from '@/i18n/navigation';
+import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
 import { BrandsExplorer, type BrandCardData } from '@/components/listing/brands-explorer';
 import type { AppLocale } from '@/i18n/routing';
@@ -76,11 +78,10 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
 
   const whatsapp = String(contact?.whatsapp ?? '').replace(/[^\d]/g, '');
   const whatsappDisplay = contact?.whatsappDisplay || contact?.whatsapp || '';
-  const waText = encodeURIComponent(
+  const waText =
     isEn
       ? 'Hello Medical Concept, I would like information about your brands.'
-      : 'Bonjour Medical Concept, je souhaite des informations sur vos marques.',
-  );
+      : 'Bonjour Medical Concept, je souhaite des informations sur vos marques.';
 
   const badge =
     pick(page?.heroBadgeFr, page?.heroBadgeEn, loc) ||
@@ -108,23 +109,11 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
           { label: isEn ? 'Our brands' : 'Nos marques' },
         ]}
       >
-        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          {whatsapp && (
-            <a
-              href={`https://wa.me/${whatsapp}?text=${waText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1eb856]"
-            >
-              WhatsApp {whatsappDisplay}
-            </a>
-          )}
-          <Link
-            href="/solutions"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#102B3B] transition-colors hover:bg-slate-50"
-          >
+        <div className={HERO_ACTIONS}>
+          <Link href="/solutions" className={BUTTON_PRIMARY}>
             {isEn ? 'Explore by profession' : 'Explorer par métier'}
           </Link>
+          <WhatsAppLink number={whatsapp} text={waText} label={`WhatsApp ${whatsappDisplay}`} />
         </div>
       </PageHero>
 
@@ -179,24 +168,16 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
           <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               href={{ pathname: '/contact', query: { type: 'demo' } }}
-              className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-white px-6 py-3 text-sm font-bold text-[#007DA5] shadow-sm transition-colors hover:bg-slate-50 sm:w-auto sm:text-base"
+              className={BUTTON_ON_BLUE}
             >
               {isEn ? 'Request a demo' : 'Demander une démo'}
             </Link>
-            {whatsapp && (
-              <a
-                href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
-                  isEn
-                    ? 'Hello Medical Concept, I would like information about your brands.'
-                    : 'Bonjour Medical Concept, je souhaite des informations sur vos marques.',
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-white px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 sm:w-auto sm:text-base"
-              >
-                WhatsApp {whatsappDisplay}
-              </a>
-            )}
+            <WhatsAppLink
+              number={whatsapp}
+              text={isEn ? 'Hello Medical Concept, I would like information about your brands.' : 'Bonjour Medical Concept, je souhaite des informations sur vos marques.'}
+              label={`WhatsApp ${whatsappDisplay}`}
+              large
+            />
           </div>
         </div>
       </section>

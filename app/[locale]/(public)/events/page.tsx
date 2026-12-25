@@ -3,6 +3,7 @@ import { CalendarClock, Clock, GraduationCap, MapPin, Users } from 'lucide-react
 import { Link } from '@/i18n/navigation';
 import { CmsLink } from '@/components/cms-link';
 import { CtaBanner } from '@/components/common/cta-banner';
+import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
 import { EventCard } from '@/components/listing/event-card';
@@ -99,19 +100,14 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
                 </p>
               </div>
             </div>
-            <a
-              href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
-                tt(
-                  'Bonjour Medical Concept, je souhaite être informé de vos prochains événements.',
-                  'Hello Medical Concept, please keep me informed about your upcoming events.'
-                )
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1eb856]"
-            >
-              {tt('Être informé sur WhatsApp', 'Get notified on WhatsApp')}
-            </a>
+            <WhatsAppLink
+              number={whatsapp}
+              text={tt(
+                'Bonjour Medical Concept, je souhaite être informé de vos prochains événements.',
+                'Hello Medical Concept, please keep me informed about your upcoming events.'
+              )}
+              label={tt('Être informé sur WhatsApp', 'Get notified on WhatsApp')}
+            />
           </div>
         )}
       </section>
@@ -226,20 +222,16 @@ function UpcomingEvent({ event: e, locale, whatsapp }: { event: EventItem; local
             <CmsLink href={localizePath(e.ctaUrl, locale)} className={linkClass}>
               {ctaLabel}
             </CmsLink>
-          ) : (
-            <a
-              href={
-                e.ctaUrl ||
-                `https://wa.me/${whatsapp}?text=${encodeURIComponent(
-                  tt(`Bonjour Medical Concept, je souhaite participer à : ${title}`, `Hello Medical Concept, I would like to attend: ${title}`)
-                )}`
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
-              {e.ctaUrl ? ctaLabel : tt("S'inscrire sur WhatsApp", 'Register on WhatsApp')}
+          ) : e.ctaUrl ? (
+            <a href={e.ctaUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              {ctaLabel}
             </a>
+          ) : (
+            <WhatsAppLink
+              number={whatsapp}
+              text={tt(`Bonjour Medical Concept, je souhaite participer à : ${title}`, `Hello Medical Concept, I would like to attend: ${title}`)}
+              label={tt("S'inscrire sur WhatsApp", 'Register on WhatsApp')}
+            />
           )}
         </div>
       </div>

@@ -7,6 +7,8 @@ import { AnimatedCounter } from '@/components/common/animated-counter';
 import { LogoMarquee } from '@/components/common/logo-marquee';
 import { CountryFlag } from '@/components/common/country-flag';
 import { getHomepage, getHeroSlider, getContact, getProfessions, getBrands } from '@/lib/queries';
+import { WhatsAppLink } from '@/components/common/whatsapp-link';
+import { BUTTON_PRIMARY, HERO_ACTIONS } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
 import { localizePath, entityHref } from '@/lib/i18n/paths';
 import type { AppLocale } from '@/i18n/routing';
@@ -49,9 +51,7 @@ async function Hero({ hp, contact, locale }: { hp: Json; contact: Json; locale: 
   const secondaryUrl = hero.secondaryCtaUrl || '/contact';
 
   const whatsapp = (contact?.whatsapp || '').replace(/[^\d]/g, '');
-  const whatsappMsg = encodeURIComponent(
-    pick(hero.whatsappMessageFr, hero.whatsappMessageEn, locale) || '',
-  );
+  const whatsappMsg = pick(hero.whatsappMessageFr, hero.whatsappMessageEn, locale) || '';
 
   return (
     <section className="relative overflow-hidden bg-[#102B3B] text-white">
@@ -76,11 +76,11 @@ async function Hero({ hp, contact, locale }: { hp: Json; contact: Json; locale: 
         )}
         <h1 className="max-w-3xl text-3xl font-bold leading-tight md:text-5xl">{title}</h1>
         {subtitle && <p className="mt-4 max-w-2xl text-base text-slate-200 md:text-lg">{subtitle}</p>}
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className={`mt-8 ${HERO_ACTIONS}`}>
           {primaryLabel && (
             <CmsLink
               href={localizePath(primaryUrl, locale)}
-              className="rounded-md bg-[#007DA5] px-6 py-3 text-sm font-semibold text-white hover:bg-[#006589]"
+              className={BUTTON_PRIMARY}
             >
               {primaryLabel}
             </CmsLink>
@@ -88,21 +88,12 @@ async function Hero({ hp, contact, locale }: { hp: Json; contact: Json; locale: 
           {secondaryLabel && (
             <CmsLink
               href={localizePath(secondaryUrl, locale)}
-              className="rounded-md border border-white/40 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-white/40 px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               {secondaryLabel}
             </CmsLink>
           )}
-          {whatsapp && (
-            <a
-              href={`https://wa.me/${whatsapp}?text=${whatsappMsg}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md bg-emerald-500 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-600"
-            >
-              WhatsApp
-            </a>
-          )}
+          <WhatsAppLink number={whatsapp} text={whatsappMsg} label={`WhatsApp ${contact?.whatsappDisplay || ''}`.trim()} />
         </div>
       </div>
     </section>
