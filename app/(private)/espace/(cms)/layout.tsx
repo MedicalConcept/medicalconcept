@@ -5,8 +5,10 @@ import { NavList } from '@/components/cms/nav-list';
 import { PhoneMenu } from '@/components/cms/phone-menu';
 import { BrandLogo } from '@/components/common/brand-logo';
 import { ThemeSwitch } from '@/components/common/theme-switch';
+import { hasRole } from '@/lib/auth/roles';
 import { requireUser } from '@/lib/auth/session';
 import { menuFor } from '@/lib/cms/nav';
+import { countUnread } from '@/lib/cms/requests';
 import account from '@/locales/fr/account.json';
 import t from '@/locales/fr/cms.json';
 import login from '@/locales/fr/login.json';
@@ -16,10 +18,11 @@ export const instant = false;
 /** The menu around every CMS page. It protects nothing: each page and action calls requireUser() itself. */
 export default async function CmsLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
+  const unread = hasRole(user.role, 'admin') ? await countUnread() : 0;
   const menu = (
     <>
       <nav aria-label={t.nav.label} className="flex-1 overflow-y-auto px-3 py-4">
-        <NavList groups={menuFor(user.role)} soon={t.nav.soon} />
+        <NavList groups={menuFor(user.role, { requests: unread })} soon={t.nav.soon} unread={t.nav.unread} />
       </nav>
       <div className="border-t border-line p-3">
         <Link href="/espace/compte" className="flex min-h-[52px] items-center gap-3 rounded-lg px-3 transition-colors hover:bg-soft">

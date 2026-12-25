@@ -6,6 +6,7 @@
     "skip": "Aller au contenu",
     "site": "Voir le site",
     "soon": "Bientôt",
+    "unread": "non lues",
     "logout": "Se déconnecter",
     "groups": { "main": "", "content": "Contenu", "settings": "Réglages" },
     "items": {
@@ -38,10 +39,98 @@
     "recentRequests": "Dernières demandes",
     "noRequests": "Aucune demande pour le moment.",
     "recentActivity": "Activité récente",
-    "seeAll": "Tout voir",
-    "columns": { "name": "Nom", "type": "Type", "date": "Reçue le", "status": "Statut" },
+    "seeAll": "Tout voir"
+  },
+  "requests": {
+    "title": "Demandes",
+    "one": "Demande",
+    "intro": "Tout ce que les visiteurs envoient depuis le site : contact, démonstrations, devis, SAV et brochures.",
+    "search": "Nom, téléphone, e-mail, référence ou produit",
+    "allTypes": "Tous les types",
+    "notArchived": "Toutes, sauf archivées",
+    "empty": "Aucune demande pour le moment.",
+    "noMatch": "Aucune demande ne correspond à ces filtres.",
+    "columns": { "name": "Nom", "type": "Type", "device": "Produit", "date": "Reçue le", "status": "Statut" },
     "categories": { "CONTACT": "Contact", "DEMO": "Démonstration", "QUOTE": "Devis", "SAV": "SAV", "BROCHURE": "Brochure" },
-    "statuses": { "unread": "Non lue", "read": "Lue", "archived": "Archivée" }
+    "statuses": { "unread": "Non lue", "read": "Lue", "archived": "Archivée" },
+    "urgencies": { "low": "Faible", "medium": "Moyenne", "high": "Élevée", "critical": "Critique" },
+    "languages": { "fr": "français", "en": "anglais" },
+    "channels": { "email": "E-mail", "whatsapp": "WhatsApp" },
+    "back": "Toutes les demandes",
+    "open": "Ouvrir et répondre",
+    "openHelp": "Détails, notes et réponse",
+    "markRead": "Marquer lue",
+    "markReadHelp": "Vue, mais encore à traiter",
+    "markUnread": "Marquer non lue",
+    "markUnreadHelp": "Pour y revenir plus tard",
+    "archive": "Archiver",
+    "archiveHelp": "Traitée : sort de la liste, sans être supprimée",
+    "restore": "Désarchiver",
+    "restoreHelp": "La remet dans la liste",
+    "fields": {
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "company": "Établissement",
+      "profession": "Profession",
+      "city": "Ville",
+      "device": "Produit",
+      "serialNumber": "Numéro de série",
+      "urgency": "Urgence",
+      "brochureLocale": "Langue de la brochure",
+      "brochureChannel": "À envoyer par",
+      "attachment": "Pièce jointe",
+      "message": "Message"
+    },
+    "noMessage": "Aucun message.",
+    "fileSent": "Le fichier est dans l’e-mail reçu par le SAV. Il n’est pas gardé ici.",
+    "fileLost": "Le fichier n’a pas pu être transmis. Demandez au client de le renvoyer.",
+    "notNotified": "Aucun e-mail n’a prévenu l’équipe de cette demande.",
+    "notes": "Notes internes",
+    "notesHelp": "Visibles seulement par les administrateurs. Le client ne les voit jamais.",
+    "notesLabel": "Suivi de la demande",
+    "notesSaved": "Notes enregistrées.",
+    "brochure": {
+      "title": "Brochure à envoyer",
+      "help": "Téléchargez le PDF, puis joignez-le à votre réponse.",
+      "none": "Aucune brochure ne correspond à ce produit.",
+      "otherLanguage": {
+        "fr": "Cette brochure n’existe pas en français. Prévenez le client avant de l’envoyer.",
+        "en": "Cette brochure n’existe pas en anglais. Prévenez le client avant de l’envoyer."
+      },
+      "others": "Choisir une autre brochure",
+      "download": "Télécharger"
+    },
+    "reply": {
+      "title": "Répondre",
+      "language": "Langue de la réponse",
+      "message": "Message à adapter",
+      "email": "Ouvrir dans l’e-mail",
+      "whatsapp": "Ouvrir dans WhatsApp",
+      "copy": "Copier le message",
+      "copied": "Message copié",
+      "help": "Rien ne part d’ici : vous envoyez le message vous-même.",
+      "noEmail": "Le client n’a pas laissé d’e-mail.",
+      "noWhatsapp": "Ce numéro ne permet pas d’ouvrir WhatsApp.",
+      "subject": { "fr": "Votre demande {reference} – Medical Concept", "en": "Your request {reference} – Medical Concept" },
+      "messages": {
+        "fr": {
+          "CONTACT": "Bonjour {name},\n\nMerci pour votre message. \n\nCordialement,\nL’équipe Medical Concept",
+          "DEMO": "Bonjour {name},\n\nMerci pour votre demande de démonstration. Quelles dates vous conviendraient ?\n\nCordialement,\nL’équipe Medical Concept",
+          "QUOTE": "Bonjour {name},\n\nMerci pour votre demande de devis. Quand pouvons-nous vous appeler pour en parler ?\n\nCordialement,\nL’équipe Medical Concept",
+          "SAV": "Bonjour {name},\n\nNous avons bien reçu votre demande SAV {reference} concernant : {device}. Quand pouvons-nous vous appeler ?\n\nCordialement,\nLe service après-vente Medical Concept",
+          "BROCHURE": "Bonjour {name},\n\nVoici la brochure que vous avez demandée : {device}. Nous restons à votre disposition pour toute question.\n\nCordialement,\nL’équipe Medical Concept",
+          "BROCHURE_ANY": "Bonjour {name},\n\nMerci pour votre demande de brochure. Quel équipement vous intéresse ?\n\nCordialement,\nL’équipe Medical Concept"
+        },
+        "en": {
+          "CONTACT": "Hello {name},\n\nThank you for your message. \n\nKind regards,\nThe Medical Concept team",
+          "DEMO": "Hello {name},\n\nThank you for requesting a demonstration. Which dates would suit you?\n\nKind regards,\nThe Medical Concept team",
+          "QUOTE": "Hello {name},\n\nThank you for your quote request. When can we call you to discuss it?\n\nKind regards,\nThe Medical Concept team",
+          "SAV": "Hello {name},\n\nWe have received your support request {reference} about: {device}. When can we call you?\n\nKind regards,\nMedical Concept after-sales service",
+          "BROCHURE": "Hello {name},\n\nHere is the brochure you asked for: {device}. Please let us know if you have any questions.\n\nKind regards,\nThe Medical Concept team",
+          "BROCHURE_ANY": "Hello {name},\n\nThank you for your brochure request. Which equipment are you interested in?\n\nKind regards,\nThe Medical Concept team"
+        }
+      }
+    }
   },
   "history": {
     "title": "Historique",
@@ -63,7 +152,11 @@
       "RESET": "Mot de passe réinitialisé",
       "DISABLE": "Compte désactivé",
       "ENABLE": "Compte réactivé",
-      "UPDATE_CONTACT": "Coordonnées modifiées"
+      "UPDATE_CONTACT": "Coordonnées modifiées",
+      "REQUEST_UNREAD": "Demande marquée non lue",
+      "REQUEST_ARCHIVE": "Demande archivée",
+      "REQUEST_RESTORE": "Demande désarchivée",
+      "REQUEST_NOTES": "Notes d’une demande modifiées"
     },
     "details": {
       "command line": "Depuis le serveur",

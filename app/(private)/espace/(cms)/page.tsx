@@ -2,19 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { TriangleAlert } from 'lucide-react';
 import { DataTable } from '@/components/cms/data-table';
-import { Badge, PageHeader, Panel, type Tone } from '@/components/cms/parts';
-import type { MessageStatus } from '@/generated/prisma/enums';
+import { Badge, PageHeader, Panel } from '@/components/cms/parts';
 import { hasRole } from '@/lib/auth/roles';
 import { requireUser } from '@/lib/auth/session';
 import { formatDateTime, labelOf } from '@/lib/cms/format';
+import { countUnread, REQUESTS_PATH, STATUS_TONES } from '@/lib/cms/requests';
 import { getPrisma } from '@/lib/db';
 import { getEventsTimeline } from '@/lib/events';
 import t from '@/locales/fr/cms.json';
 
 export const metadata: Metadata = { title: t.nav.items.dashboard };
 export const instant = false;
-
-const STATUS_TONES: Record<MessageStatus, Tone> = { unread: 'info', read: 'neutral', archived: 'neutral' };
 
 export default async function DashboardPage() {
   const user = await requireUser();
@@ -26,9 +24,10 @@ export default async function DashboardPage() {
     getEventsTimeline(),
     prisma.brand.count({ where: { active: true } }),
     prisma.product.count({ where: { status: 'published', deletedAt: null } }),
-    isAdmin ? prisma.message.count({ where: { status: 'unread' } }) : null,
+    isAdmin ? countUnread() : null,
     isAdmin
       ? prisma.message.findMany({
+          where: { status: { not: 'archived' } },
           orderBy: { createdAt: 'desc' }, take: 5,
           select: { id: true, fullName: true, formCategory: true, createdAt: true, status: true },
         })
@@ -62,14 +61,17 @@ export default async function DashboardPage() {
       </dl>
       {requests && activity && (
         <div className="grid gap-5 xl:grid-cols-[3fr_2fr]">
-          <Panel title={t.dashboard.recentRequests}>
+          <Panel
+            title={t.dashboard.recentRequests}
+            action={<Link href={REQUESTS_PATH} className="shrink-0 text-sm font-semibold text-brand hover:underline">{t.dashboard.seeAll}</Link>}
+          >
             <DataTable
               caption={t.dashboard.recentRequests} rows={requests} empty={t.dashboard.noRequests}
               columns={[
-                { id: 'name', label: t.dashboard.columns.name, render: (row) => <span className="font-semibold text-heading">{row.fullName}</span> },
-                { id: 'type', label: t.dashboard.columns.type, render: (row) => t.dashboard.categories[row.formCategory] },
-                { id: 'date', label: t.dashboard.columns.date, render: (row) => formatDateTime(row.createdAt) },
-                { id: 'status', label: t.dashboard.columns.status, render: (row) => <Badge tone={STATUS_TONES[row.status]}>{t.dashboard.statuses[row.status]}</Badge> },
+                { id: 'name', label: t.requests.columns.name, render: (row) => <Link href={`${REQUESTS_PATH}/${row.id}`} className={`text-brand hover:underline ${row.status === 'unread' ? 'font-bold' : 'font-medium'}`}>{row.fullName}</Link> },
+                { id: 'type', label: t.requests.columns.type, render: (row) => t.requests.categories[row.formCategory] },
+                { id: 'date', label: t.requests.columns.date, render: (row) => formatDateTime(row.createdAt) },
+                { id: 'status', label: t.requests.columns.status, render: (row) => <Badge tone={STATUS_TONES[row.status]}>{t.requests.statuses[row.status]}</Badge> },
               ]}
             />
           </Panel>

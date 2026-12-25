@@ -7,7 +7,7 @@ type GroupId = keyof typeof t.nav.groups;
 
 /** `href` is missing until the page exists. `role` only hides the link: each page checks the role itself. */
 const MENU: { group: GroupId; items: { id: ItemId; href?: string; role?: UserRole }[] }[] = [
-  { group: 'main', items: [{ id: 'dashboard', href: '/espace' }, { id: 'requests' }] },
+  { group: 'main', items: [{ id: 'dashboard', href: '/espace' }, { id: 'requests', href: '/espace/demandes', role: 'admin' }] },
   {
     group: 'content',
     items: [
@@ -28,15 +28,16 @@ const MENU: { group: GroupId; items: { id: ItemId; href?: string; role?: UserRol
 export interface NavGroup {
   id: GroupId;
   label: string;
-  items: { id: ItemId; label: string; href?: string }[];
+  items: { id: ItemId; label: string; href?: string; count?: number }[];
 }
 
-export function menuFor(role: UserRole): NavGroup[] {
+/** `counts` shows a number next to an item, such as the unread requests. */
+export function menuFor(role: UserRole, counts: Partial<Record<ItemId, number>> = {}): NavGroup[] {
   return MENU.map(({ group, items }) => ({
     id: group,
     label: t.nav.groups[group],
     items: items
       .filter((item) => hasRole(role, item.role ?? 'editor'))
-      .map(({ id, href }) => ({ id, href, label: t.nav.items[id] })),
+      .map(({ id, href }) => ({ id, href, label: t.nav.items[id], count: counts[id] })),
   })).filter(({ items }) => items.length);
 }

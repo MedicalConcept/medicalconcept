@@ -14,14 +14,14 @@ const ICONS: Record<NavGroup['items'][number]['id'], LucideIcon> = {
   accounts: UsersRound, history: History,
 };
 
-export function NavList({ groups, soon }: { groups: NavGroup[]; soon: string }) {
+export function NavList({ groups, soon, unread }: { groups: NavGroup[]; soon: string; unread: string }) {
   const pathname = usePathname();
   const row = 'flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm font-semibold lg:min-h-[40px]';
   return groups.map((group) => (
     <div key={group.id} className="mb-5">
       {group.label && <p className="mb-1.5 px-3 text-xs font-bold text-ink-muted">{group.label}</p>}
       <ul className="space-y-0.5">
-        {group.items.map(({ id, label, href }) => {
+        {group.items.map(({ id, label, href, count }) => {
           const Icon = ICONS[id];
           if (!href) {
             return (
@@ -40,7 +40,12 @@ export function NavList({ groups, soon }: { groups: NavGroup[]; soon: string }) 
                 className={`${row} transition-colors ${current ? 'bg-accent text-brand' : 'text-ink hover:bg-soft hover:text-brand'}`}
               >
                 <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-                {label}
+                <span className="flex-1">{label}</span>
+                {Boolean(count) && (
+                  <span className="rounded-full bg-[#007DA5] px-2 py-0.5 text-xs font-bold tabular-nums text-white">
+                    {count}<span className="sr-only"> {unread}</span>
+                  </span>
+                )}
               </Link>
             </li>
           );
