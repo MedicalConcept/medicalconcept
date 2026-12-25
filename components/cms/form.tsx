@@ -12,9 +12,13 @@ const FormContext = createContext<Pick<FormState, 'errors' | 'values'>>({});
  * Every CMS form. It keeps what was typed when saving fails, shows the errors next to their fields,
  * and warns before leaving with unsaved changes. `values` are the texts stored now, by field name.
  */
-export function CmsForm({ action, values, children }: {
+export function CmsForm({ action, values, savedText = t.form.saved, inline = false, children }: {
   action: (state: FormState, form: FormData) => Promise<FormState>;
   values: Record<string, string>;
+  /** For what visitors never see, instead of "the site is up to date". */
+  savedText?: string;
+  /** A small form inside a panel: the save button stays under the fields instead of following the scroll. */
+  inline?: boolean;
   children: React.ReactNode;
 }) {
   const [state, submit, pending] = useActionState<FormState, FormData>(action, {});
@@ -35,28 +39,36 @@ export function CmsForm({ action, values, children }: {
     if (!dirty) return;
     const onUnload = (event: BeforeUnloadEvent) => event.preventDefault();
     const onClick = (event: MouseEvent) => {
-      const link = (event.target as HTMLElement).closest?.('a[href]');
-      if (!link || link.getAttribute('target') === '_blank' || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const link = (event.target as HTMLElement).closest?.<HTMLAnchorElement>('a[href]');
+      if (!link?.protocol.startsWith('http') || link.target === '_blank' || link.hasAttribute('download') || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (!window.confirm(t.form.leave)) {
         event.preventDefault();
         event.stopPropagation();
       }
     };
+    // Another form of the page, such as "Archive", would leave too.
+    const onSubmit = (event: SubmitEvent) => {
+      if (event.target === form.current || window.confirm(t.form.leave)) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
     window.addEventListener('beforeunload', onUnload);
     document.addEventListener('click', onClick, true);
+    document.addEventListener('submit', onSubmit, true);
     return () => {
       window.removeEventListener('beforeunload', onUnload);
       document.removeEventListener('click', onClick, true);
+      document.removeEventListener('submit', onSubmit, true);
     };
   }, [dirty]);
 
   const good = state.status === 'saved' || state.status === 'unchanged';
-  const message = dirty && good ? null : state.status && t.form[state.status];
+  const message = dirty && good ? null : state.status && (state.status === 'saved' ? savedText : t.form[state.status]);
   return (
     <FormContext value={{ errors: state.errors, values: state.values ?? values }}>
       <form ref={form} action={submit} onChange={() => setDirty(true)} noValidate>
         <div className="space-y-5">{children}</div>
-        <div className="sticky bottom-0 z-10 -mx-4 mt-6 flex flex-col-reverse gap-3 border-t border-line bg-soft px-4 py-4 sm:mx-0 sm:flex-row sm:items-center sm:justify-end sm:px-0">
+        <div className={`flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end ${inline ? 'mt-4' : 'sticky bottom-0 z-10 -mx-4 mt-6 border-t border-line bg-soft px-4 py-4 sm:mx-0 sm:px-0'}`}>
           <div role="status" className="text-sm font-semibold sm:mr-auto">
             {message ? (
               <p className={`flex items-start gap-2 ${good ? 'text-emerald-700' : 'text-rose-700'}`}>

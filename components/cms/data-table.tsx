@@ -1,12 +1,14 @@
-import Form from 'next/form';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
-import { BUTTON_SECONDARY } from '@/lib/button-styles';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { listHref, type ListFilters } from '@/lib/cms/list';
 import t from '@/locales/fr/cms.json';
+import { PerPage } from './per-page';
 
 export interface Column<Row> {
   id: string;
   label: string;
+  /** Still read by screen readers. */
+  hideLabel?: boolean;
   render: (row: Row) => React.ReactNode;
   className?: string;
 }
@@ -25,17 +27,17 @@ export function DataTable<Row extends { id: string }>({ caption, columns, rows, 
       <caption className="sr-only">{caption}</caption>
       <thead className="hidden md:table-header-group">
         <tr className="border-b border-line">
-          {columns.map(({ id, label }) => (
-            <th key={id} scope="col" className="px-3 pb-2.5 text-xs font-bold text-ink-muted first:pl-0 last:pr-0">{label}</th>
+          {columns.map(({ id, label, hideLabel }) => (
+            <th key={id} scope="col" className="px-3 pb-2.5 text-xs font-bold text-ink-muted first:pl-0 last:pr-0">{hideLabel ? <span className="sr-only">{label}</span> : label}</th>
           ))}
         </tr>
       </thead>
       <tbody className="block md:table-row-group">
         {rows.map((row) => (
           <tr key={row.id} className="block border-b border-line-soft py-3 last:border-0 md:table-row md:py-0">
-            {columns.map(({ id, label, render, className = '' }) => (
+            {columns.map(({ id, label, hideLabel, render, className = '' }) => (
               <td key={id} className={`flex justify-between gap-4 py-1 text-right text-ink md:table-cell md:px-3 md:py-3 md:text-left md:first:pl-0 md:last:pr-0 ${className}`}>
-                <span className="shrink-0 text-ink-muted md:hidden">{label}</span>
+                {!hideLabel && <span className="shrink-0 text-ink-muted md:hidden">{label}</span>}
                 <span className="min-w-0 break-words">{render(row)}</span>
               </td>
             ))}
@@ -46,43 +48,28 @@ export function DataTable<Row extends { id: string }>({ caption, columns, rows, 
   );
 }
 
-const control = 'min-h-[44px] w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink-strong focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';
-
-/** Search and one choice, kept in the address so a filtered list can be reloaded or shared. */
-export function Filters({ action, search, choice, active }: {
-  action: string;
-  search: { label: string; value: string };
-  choice: { name: string; label: string; all: string; value: string; options: Record<string, string> };
-  active: boolean;
-}) {
-  return (
-    <Form action={action} className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-      <div className="relative flex-1">
-        <input key={search.value} type="search" name="q" defaultValue={search.value} maxLength={80} aria-label={search.label} placeholder={search.label} className={`${control} pl-10`} />
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-muted" aria-hidden="true" />
-      </div>
-      <select key={`c-${choice.value}`} name={choice.name} defaultValue={choice.value} aria-label={choice.label} className={`${control} sm:w-52`}>
-        <option value="">{choice.all}</option>
-        {Object.entries(choice.options).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-      </select>
-      <button type="submit" className={`${BUTTON_SECONDARY} !min-h-[44px] !py-2`}>{t.table.filter}</button>
-      {active && <Link href={action} className="py-2 text-center text-sm font-semibold text-brand hover:underline">{t.table.reset}</Link>}
-    </Form>
-  );
-}
-
-export function Pagination({ page, pages, hrefFor }: { page: number; pages: number; hrefFor: (page: number) => string }) {
-  if (pages <= 1) return null;
-  const link = 'inline-flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-sm font-semibold';
+/** Always under a list: which rows are shown, how many per page, and which page this is. */
+export function Pagination({ path, filters, page, perPage, total }: { path: string; filters: ListFilters; page: number; perPage: number; total: number }) {
+  if (!total) return null;
+  const pages = Math.ceil(total / perPage);
+  const link = 'inline-flex min-h-[44px] items-center gap-1 rounded-lg px-3 text-sm font-semibold md:min-h-[36px]';
   const step = (to: number, label: React.ReactNode) =>
     to >= 1 && to <= pages
-      ? <Link href={hrefFor(to)} className={`${link} text-brand hover:bg-soft`}>{label}</Link>
+      ? <Link href={listHref(path, filters, perPage, to)} className={`${link} text-brand hover:bg-soft`}>{label}</Link>
       : <span className={`${link} text-ink-faint`} aria-hidden="true">{label}</span>;
   return (
-    <nav aria-label={t.table.pages} className="mt-4 flex items-center justify-between gap-2 border-t border-line-soft pt-3">
-      {step(page - 1, <><ChevronLeft className="h-4 w-4" aria-hidden="true" />{t.table.previous}</>)}
-      <span className="text-sm text-ink-muted">{t.table.page} {page} {t.table.of} {pages}</span>
-      {step(page + 1, <>{t.table.next}<ChevronRight className="h-4 w-4" aria-hidden="true" /></>)}
-    </nav>
+    <div className="mt-4 flex flex-col gap-3 border-t border-line-soft pt-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex items-center justify-between gap-6">
+        <p role="status" className="text-sm tabular-nums text-ink-muted">
+          <span className="font-semibold text-ink">{(page - 1) * perPage + 1}–{Math.min(page * perPage, total)}</span> {t.table.of} {total}
+        </p>
+        <PerPage path={path} filters={filters} value={perPage} />
+      </div>
+      <nav aria-label={t.table.pages} className="flex items-center justify-between gap-2">
+        {step(page - 1, <><ChevronLeft className="h-4 w-4" aria-hidden="true" />{t.table.previous}</>)}
+        <span className="text-sm tabular-nums text-ink-muted">{t.table.page} {page} {t.table.of} {pages}</span>
+        {step(page + 1, <>{t.table.next}<ChevronRight className="h-4 w-4" aria-hidden="true" /></>)}
+      </nav>
+    </div>
   );
 }

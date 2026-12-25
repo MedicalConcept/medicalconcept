@@ -110,12 +110,13 @@
     }
   },
   "table": {
-    "filter": "Filtrer",
+    "actions": "Actions",
     "reset": "Effacer les filtres",
     "previous": "Précédent",
     "next": "Suivant",
     "page": "Page",
     "of": "sur",
-    "pages": "Pages du tableau"
+    "pages": "Pages du tableau",
+    "perPage": "Par page"
   }
 }
