@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import t from '@/locales/fr/cms.json';
 
@@ -13,6 +13,9 @@ export function ActionMenu({ name, children }: { name: string; children: React.R
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const open = side !== null;
+
+  // Next keeps the page just left: without this, coming back would show the menu still open.
+  useLayoutEffect(() => () => setSide(null), []);
 
   useEffect(() => {
     if (!open) return;

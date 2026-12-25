@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Check, Copy, Mail } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/common/whatsapp-link';
 import { BUTTON_PRIMARY, BUTTON_SECONDARY, BUTTON_WHATSAPP } from '@/lib/button-styles';
@@ -19,6 +19,7 @@ export function ReplyBox({ email, whatsapp, locale, subjects, messages }: {
   subjects: Record<Locale, string>;
   messages: Record<Locale, string>;
 }) {
+  const id = useId();
   const [language, setLanguage] = useState(locale);
   const [texts, setTexts] = useState(messages);
   const [copied, setCopied] = useState(false);
@@ -35,7 +36,7 @@ export function ReplyBox({ email, whatsapp, locale, subjects, messages }: {
         {LOCALES.map((value) => (
           <label key={value} className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-semibold text-ink">
             <input
-              type="radio" name="reply-language" checked={language === value} className="h-4 w-4 accent-[#007DA5]"
+              type="radio" name={`${id}-language`} checked={language === value} className="h-4 w-4 accent-[#007DA5]"
               onChange={() => { setLanguage(value); setCopied(false); }}
             />
             {value === 'fr' ? t.form.french : t.form.english}
@@ -43,9 +44,9 @@ export function ReplyBox({ email, whatsapp, locale, subjects, messages }: {
         ))}
       </fieldset>
       <div>
-        <label htmlFor="reply" className="mb-1.5 block text-sm font-semibold text-heading">{t.requests.reply.message}</label>
+        <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-heading">{t.requests.reply.message}</label>
         <textarea
-          id="reply" rows={10} lang={language} maxLength={MAX_LENGTH} value={text} onChange={(event) => write(event.target.value)}
+          id={id} rows={10} lang={language} maxLength={MAX_LENGTH} value={text} onChange={(event) => write(event.target.value)}
           className="w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-base text-ink-strong focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
       </div>
