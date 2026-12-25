@@ -17,7 +17,8 @@ export async function seedSliders(prisma: PrismaClient) {
       nameEn: str(s.nameEn, str(s.nameFr, s.key ?? s.id)),
       location: str(s.location),
       active: bool(s.active, true),
-      slides: jsonArr(s.slides),
+      // The number of brands is counted when the page is read (lib/brand-count.ts).
+      slides: JSON.parse(JSON.stringify(jsonArr(s.slides)).replace(/\b7 (?=marques internationales|exclusive international brands)/g, '{brandCount} ')),
       order: num(s.order) ?? 0,
     };
     await prisma.slider.upsert({ where: { id: s.id }, create: { id: s.id, ...data }, update: data });

@@ -6,5 +6,9 @@
     "subtitleEn": "Explore our complete collection of clinical guides, field case studies, and scientific updates.",
     "heroBadgeFr": "Bibliothèque complète",
     "heroBadgeEn": "Full library"
+  },
+  "brands-overview": {
+    "titleFr": "Nos {brandCount} marques exclusives mondiales",
+    "titleEn": "Our {brandCount} Exclusive Global Brands"
   }
 }

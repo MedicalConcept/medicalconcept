@@ -1,5 +1,6 @@
 import { cacheLife } from 'next/cache';
 import { getPrisma } from './db';
+import { fillBrandCount } from './brand-count';
 
 /**
  * CMS content queries. Every function is a 'use cache' boundary so pages get
@@ -7,11 +8,16 @@ import { getPrisma } from './db';
  * cacheTag when the admin CMS lands — tags: 'site-config', '<model>'.
  */
 
+const countBrands = () => getPrisma().brand.count({ where: { active: true } });
+
 async function siteConfig<T = Record<string, unknown>>(key: string): Promise<T | null> {
   'use cache';
   cacheLife('hours');
-  const row = await getPrisma().siteConfig.findUnique({ where: { key } });
-  return (row?.data as T) ?? null;
+  const [row, brandCount] = await Promise.all([
+    getPrisma().siteConfig.findUnique({ where: { key } }),
+    countBrands(),
+  ]);
+  return row ? fillBrandCount(row.data as T, brandCount) : null;
 }
 
 export const getHomepage = () => siteConfig<Record<string, any>>('homepage');
@@ -25,7 +31,11 @@ export const getSeo = () => siteConfig<Record<string, any>>('seo');
 export async function getHeroSlider() {
   'use cache';
   cacheLife('hours');
-  return getPrisma().slider.findUnique({ where: { key: 'home-hero' } });
+  const [slider, brandCount] = await Promise.all([
+    getPrisma().slider.findUnique({ where: { key: 'home-hero' } }),
+    countBrands(),
+  ]);
+  return fillBrandCount(slider, brandCount);
 }
 
 /** Active professions/brands for nav dropdowns and listing pages. */
@@ -37,7 +47,7 @@ export async function getProfessions() {
     orderBy: { order: 'asc' },
     select: {
       id: true, slugFr: true, slugEn: true, nameFr: true, nameEn: true,
-      navTitleFr: true, navTitleEn: true, heroHeadlineFr: true, heroHeadlineEn: true,
+      navTitleFr: true, navTitleEn: true, cardTextFr: true, cardTextEn: true, heroHeadlineFr: true, heroHeadlineEn: true,
       heroBadgeFr: true, heroBadgeEn: true,
       icon: true, order: true,
       heroImageUrl: true, coverImageUrl: true, overviewFr: true, overviewEn: true,
@@ -55,7 +65,7 @@ export async function getBrands() {
     select: {
       id: true, slugFr: true, slugEn: true, name: true, logoUrl: true, order: true,
       taglineFr: true, taglineEn: true, shortDescFr: true, shortDescEn: true,
-      coverImageUrl: true, heroImageUrl: true, countryFr: true, countryEn: true,
+      cardTextFr: true, cardTextEn: true, coverImageUrl: true, heroImageUrl: true, countryFr: true, countryEn: true,
       category: true, audiences: true,
     },
   });
@@ -133,7 +143,11 @@ export async function getArticles(opts?: { featured?: boolean; take?: number }) 
 export async function getPageBySystemKey(systemKey: string) {
   'use cache';
   cacheLife('hours');
-  return getPrisma().page.findUnique({ where: { systemKey } });
+  const [page, brandCount] = await Promise.all([
+    getPrisma().page.findUnique({ where: { systemKey } }),
+    countBrands(),
+  ]);
+  return fillBrandCount(page, brandCount);
 }
 
 // ---------------------------------------------------------------------------
