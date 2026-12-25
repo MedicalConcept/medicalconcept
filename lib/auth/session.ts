@@ -4,6 +4,7 @@ import { cache } from 'react';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getPrisma } from '@/lib/db';
+import { MENU_COOKIE } from '@/lib/menu-cookie';
 import type { UserRole } from '@/generated/prisma/enums';
 import { SECURE_COOKIE, SESSION_COOKIE } from './cookie';
 import { audit, getClient, sha256 } from './request';
@@ -35,6 +36,7 @@ export async function createSession(userId: string) {
   });
   await session.create({ data: { tokenHash: sha256(token), userId, expiresAt, ...(await getClient()) } });
   store.set(SESSION_COOKIE, token, { ...cookieOptions, expires: expiresAt });
+  store.set(MENU_COOKIE, '1', { ...cookieOptions, httpOnly: false, expires: expiresAt });
 }
 
 export async function endSession() {
@@ -42,6 +44,7 @@ export async function endSession() {
   const token = store.get(SESSION_COOKIE)?.value;
   if (token) await getPrisma().session.deleteMany({ where: { tokenHash: sha256(token) } });
   store.set(SESSION_COOKIE, '', { ...cookieOptions, maxAge: 0 });
+  store.set(MENU_COOKIE, '', { ...cookieOptions, httpOnly: false, maxAge: 0 });
 }
 
 /** Read from the database on every request, so a disabled account or a new role applies at once. */

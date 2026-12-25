@@ -5,6 +5,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { useParams, useSelectedLayoutSegments } from 'next/navigation';
 import { BrandLogo } from '@/components/common/brand-logo';
 import { ThemedLogo } from '@/components/common/themed-logo';
+import { UserMenuButton, UserMenuPanel, useUserMenu } from '@/components/user-menu';
 import { ThemeSwitch } from '@/components/common/theme-switch';
 import {
   Activity,
@@ -135,6 +136,7 @@ function HeaderView({
   const isEn = locale === 'en';
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { menu, signOut } = useUserMenu();
   const [expanded, setExpanded] = useState<'metiers' | 'marques' | null>(null);
 
   const path = rawPath === null ? '' : rawPath.replace(/^\/en(?=\/|$)/, '') || '/';
@@ -267,8 +269,8 @@ function HeaderView({
 
   return (
     <>
-      {/* Top contact strip */}
-      <div className="border-b border-slate-800 bg-[#102B3B] py-1.5 text-xs text-slate-200 sm:py-2">
+      {/* Top contact strip. Above the sticky nav, for the dropdown it contains. */}
+      <div className="relative z-[60] border-b border-slate-800 bg-[#102B3B] py-1.5 text-xs text-slate-200 sm:py-2">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 md:px-8">
           <div className="flex min-w-0 items-center gap-3 text-xs sm:gap-4">
             <span className="hidden shrink-0 items-center gap-1.5 text-slate-300 lg:inline-flex">
@@ -304,6 +306,7 @@ function HeaderView({
               </>
             )}
             <ThemeSwitch labels={themeLabels} onDark className="max-md:hidden" />
+            {menu && <UserMenuButton menu={menu} onSignOut={signOut} className="max-md:hidden" />}
           </div>
         </div>
       </div>
@@ -567,6 +570,7 @@ function HeaderView({
             </div>
 
             <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain touch-pan-y px-4 py-4 sm:px-5">
+              {menu && <UserMenuPanel menu={menu} onSignOut={signOut} />}
               <div className="space-y-2">
                 <Link
                   href="/"

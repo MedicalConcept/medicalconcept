@@ -29,6 +29,12 @@
     "logoutOthers": "Déconnecter les autres appareils",
     "logout": "Se déconnecter"
   },
+  "menu": {
+    "label": "Compte de",
+    "space": "Mon espace",
+    "changePassword": "Changer le mot de passe",
+    "logout": "Se déconnecter"
+  },
   "roles": {
     "superadmin": "Super administrateur",
     "admin": "Administrateur",
