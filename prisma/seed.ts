@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../generated/prisma/client';
+import { cleanWording } from './content/wording';
 
 import { seedSiteConfig } from './seeders/siteConfig';
 import { seedRedirects } from './seeders/redirects';
@@ -29,7 +30,18 @@ import { seedMessages } from './seeders/messages';
  */
 async function main() {
   const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
-  const prisma = new PrismaClient({ adapter });
+  const client = new PrismaClient({ adapter });
+  // Every content row goes through the house style. Accounts, logs, messages and redirects are kept as they are.
+  const prisma = client.$extends({
+    query: {
+      $allModels: {
+        upsert({ model, args, query }) {
+          if (/^(User|AuditLog|Message|RedirectRule)$/.test(model)) return query(args);
+          return query({ ...args, create: cleanWording(args.create), update: cleanWording(args.update) } as typeof args);
+        },
+      },
+    },
+  }) as unknown as PrismaClient;
 
   try {
     console.log('Seeding Medical Concept…');

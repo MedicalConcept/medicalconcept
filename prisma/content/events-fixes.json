@@ -1,0 +1,74 @@
+{
+  "event-1": {
+    "titleEn": "Advanced International Human Tecar Masterclass",
+    "typeEn": "In-person masterclass",
+    "badgeEn": "In-person masterclass",
+    "dateEn": "May 16 & 17, 2026",
+    "durationEn": "2 days (16 hours of clinical practice)",
+    "locationEn": "Medical Concept showroom, Golf Center Complex, La Soukra – Tunis",
+    "priceEn": "450 TND (official certificate and course materials)",
+    "instructorRoleEn": "Scientific Director, Human Tecar Academy Milan",
+    "targetAudienceEn": "Physiotherapists, osteopaths, sports physicians",
+    "objectivesEn": [
+      "Mastering athermal protocols in acute trauma care",
+      "Targeted treatment of persistent chronic tendinopathies",
+      "Combining palpation and mobilization positions under a capacitive field",
+      "Live practical cases with professional athletes"
+    ],
+    "descriptionEn": "Mastering athermal protocols in acute trauma care. Targeted treatment of persistent chronic tendinopathies. Combining palpation and mobilization positions under a capacitive field. Live practical cases with professional athletes"
+  },
+  "event-2": {
+    "titleEn": "Mad-Up Clinical Certification in Blood Flow Restriction (BFR)",
+    "typeEn": "Clinical certification",
+    "badgeEn": "Clinical certification",
+    "dateEn": "June 6, 2026",
+    "durationEn": "1 intensive day (8 hours)",
+    "locationEn": "Mövenpick Hotel Les Berges du Lac, Tunis",
+    "priceEn": "380 TND (manufacturer certification included)",
+    "instructorRoleEn": "Biomechanics researcher and BFR specialist, France",
+    "targetAudienceEn": "Physiotherapists, strength and conditioning coaches, surgeons",
+    "objectivesEn": [
+      "Vascular and hormonal physiology of personalized occlusion",
+      "Automatic calculation and interpretation of arterial occlusion pressure (AOP)",
+      "Protocols after knee ligament reconstruction and rotator cuff surgery",
+      "Safety, contraindications and pressure settings"
+    ],
+    "descriptionEn": "Vascular and hormonal physiology of personalized occlusion. Automatic calculation and interpretation of arterial occlusion pressure (AOP). Protocols after knee ligament reconstruction and rotator cuff surgery. Safety, contraindications and pressure settings"
+  },
+  "event-3": {
+    "titleEn": "Scientific Webinar: The InBody Phase Angle in Daily Practice",
+    "typeEn": "Interactive webinar",
+    "badgeEn": "Interactive webinar",
+    "dateEn": "June 24, 2026 — 7:00 PM",
+    "durationEn": "1.5 hours (talk and live Q&A)",
+    "locationEn": "Online (secure Zoom platform)",
+    "priceEn": "Free, registration required",
+    "instructorRoleEn": "Nutrition physician and InBody medical consultant, Tunisia",
+    "targetAudienceEn": "Nutritionists, dietitians, general practitioners, endocrinologists",
+    "objectivesEn": [
+      "Understanding what the 50 kHz phase angle says about cells",
+      "Screening for hidden malnutrition in older patients or those with multiple conditions",
+      "Using the ECW/TBW ratio to monitor subclinical edema",
+      "Real case studies carried out in Tunisia"
+    ],
+    "descriptionEn": "Understanding what the 50 kHz phase angle says about cells. Screening for hidden malnutrition in older patients or those with multiple conditions. Using the ECW/TBW ratio to monitor subclinical edema. Real case studies carried out in Tunisia"
+  },
+  "event-4": {
+    "titleEn": "National Congress of Physical Medicine & Rehabilitation (Medical Concept booth)",
+    "typeEn": "Medical congress",
+    "badgeEn": "Medical congress",
+    "dateEn": "September 25 to 27, 2026",
+    "durationEn": "3 days",
+    "locationEn": "Laico Convention Center, Tunis",
+    "priceEn": "Free entry for healthcare professionals",
+    "instructorRoleEn": "Medical Concept product specialists",
+    "targetAudienceEn": "All medical and allied health professionals",
+    "objectivesEn": [
+      "Live demonstration of the Lojer Manuthera 242C table",
+      "Free InBody 770 and BWA 2.0 tests with a personal report",
+      "Meet the technical directors of our 7 exclusive brands",
+      "Special financing offers for the 2026 congress"
+    ],
+    "descriptionEn": "Live demonstration of the Lojer Manuthera 242C table. Free InBody 770 and BWA 2.0 tests with a personal report. Meet the technical directors of our 7 exclusive brands. Special financing offers for the 2026 congress"
+  }
+}

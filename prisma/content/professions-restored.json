@@ -1,5 +1,6 @@
 {
   "medecine-du-sport": {
+    "slugEn": "sports-medicine",
     "heroVariant": "tint",
     "heroBadgeFr": "RÉCUPÉRATION ET SUIVI DES SPORTIFS",
     "heroBadgeEn": "ATHLETE RECOVERY & MONITORING",
@@ -56,8 +57,8 @@
         "imageUrl": "/api/media/file/optimized/prod3-madup.webp",
         "imageAltFr": "Mad-Up Pro",
         "imageAltEn": "Mad-Up Pro",
-        "badgeFr": "MAD-UP · BFR",
-        "badgeEn": "MAD-UP · BFR",
+        "badgeFr": "Mad-Up · BFR",
+        "badgeEn": "Mad-Up · BFR",
         "titleFr": "Mad-Up Pro",
         "titleEn": "Mad-Up Pro",
         "descriptionFr": "Renforcer le muscle sans charger l'articulation, 1 ou 2 patients à la fois.",
@@ -69,10 +70,10 @@
       {
         "brandId": "humantecar",
         "imageUrl": "/api/media/file/optimized/prod1-hcr1002.webp",
-        "imageAltFr": "Humantecar HCR 1002 HydraFascia",
-        "imageAltEn": "Humantecar HCR 1002 HydraFascia",
-        "badgeFr": "HUMANTECAR · TÉCARTHÉRAPIE",
-        "badgeEn": "HUMANTECAR · TECAR THERAPY",
+        "imageAltFr": "Human Tecar HCR 1002 HydraFascia",
+        "imageAltEn": "Human Tecar HCR 1002 HydraFascia",
+        "badgeFr": "Human Tecar · TÉCARTHÉRAPIE",
+        "badgeEn": "Human Tecar · TECAR THERAPY",
         "titleFr": "HCR 1002 HydraFascia",
         "titleEn": "HCR 1002 HydraFascia",
         "descriptionFr": "Chaleur produite dans les tissus, télécommande sans fil : vos deux mains restent sur le patient.",
@@ -102,7 +103,7 @@
       {
         "name": "Dr. Mariem Trabelsi",
         "initials": "MT",
-        "roleFr": "Médecin Angiologue",
+        "roleFr": "Médecin angiologue",
         "roleEn": "Angiologist & Vascular Physician",
         "specialtyFr": "Cabinet de médecine vasculaire et lymphologie",
         "specialtyEn": "Vascular Medicine & Lymphology Practice",
@@ -116,8 +117,8 @@
       {
         "questionFr": "Les appareils sont-ils transportables sur le terrain ?",
         "questionEn": "Can the devices be transported to pitch-side and training camps?",
-        "answerFr": "Oui, la majorité de nos dispositifs comme Humantecar HCR 1002, Zamar Care Z-Clyo / Z-ONE et Mad-Up Pro disposent de valises de transport antichoc rigides spécifiquement conçues pour suivre les staffs médicaux et les athlètes lors de leurs déplacements, compétitions et stages.",
-        "answerEn": "Yes. Systems like Humantecar HCR 1002, Zamar Z-ONE, and Mad-Up Pro come with rugged flight cases designed for traveling medical teams, away fixtures, and training camps."
+        "answerFr": "Oui, la majorité de nos dispositifs comme Human Tecar HCR 1002, Zamar Care Z-Clyo / Z-ONE et Mad-Up Pro disposent de valises de transport antichoc rigides spécifiquement conçues pour suivre les staffs médicaux et les athlètes lors de leurs déplacements, compétitions et stages.",
+        "answerEn": "Yes. Systems like Human Tecar HCR 1002, Zamar Z-ONE, and Mad-Up Pro come with rugged flight cases designed for traveling medical teams, away fixtures, and training camps."
       },
       {
         "questionFr": "Peut-on essayer l'appareil avant d'acheter ?",
@@ -128,8 +129,8 @@
       {
         "questionFr": "Que se passe-t-il en cas de panne ?",
         "questionEn": "What happens in case of a technical breakdown?",
-        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24 à 48h ouvrées. En cas d'immobilisation prolongée de l'équipement, nous mettons à votre disposition un appareil de prêt de remplacement pour ne jamais interrompre la prise en charge et la préparation de vos sportifs.",
-        "answerEn": "Our Tunisia-based biomedical after-sales team responds within 24–48 business hours and provides a replacement loaner unit whenever needed so athlete care never stops."
+        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24-48h. Si la réparation demande du temps, un appareil de prêt peut vous être proposé.",
+        "answerEn": "Our Tunisia-based biomedical after-sales team responds within 24-48h. If the repair takes time, a loaner unit may be offered."
       },
       {
         "questionFr": "Existe-t-il des solutions de financement ?",
@@ -149,12 +150,13 @@
     "customConfig": {
       "heroImageRatio": "4 / 3"
     },
-    "seoTitleFr": "Médecine du Sport & Performance Athlétique",
+    "seoTitleFr": "Médecine du sport & performance athlétique",
     "seoTitleEn": "Sports Medicine & Athletic Performance",
     "seoDescriptionFr": "Technologies adoptées par les staffs médicaux d’élite pour réduire l’indisponibilité et optimiser la réathlétisation.",
     "seoDescriptionEn": "Technologies trusted by elite medical staffs to speed recovery, protect athletes, and optimize return-to-play."
   },
   "cliniques": {
+    "slugEn": "clinics",
     "heroVariant": "tint",
     "heroBadgeFr": "PLATEAUX TECHNIQUES EN TUNISIE",
     "heroBadgeEn": "CLINICAL REHABILITATION UNITS IN TUNISIA",
@@ -194,10 +196,10 @@
       {
         "brandId": "humantecar",
         "imageUrl": "/api/media/file/optimized/prod1-hcr1002.webp",
-        "imageAltFr": "Humantecar HCR 1002 HydraFascia",
-        "imageAltEn": "Humantecar HCR 1002 HydraFascia",
-        "badgeFr": "HUMANTECAR · TÉCARTHÉRAPIE",
-        "badgeEn": "HUMANTECAR · TECAR THERAPY",
+        "imageAltFr": "Human Tecar HCR 1002 HydraFascia",
+        "imageAltEn": "Human Tecar HCR 1002 HydraFascia",
+        "badgeFr": "Human Tecar · TÉCARTHÉRAPIE",
+        "badgeEn": "Human Tecar · TECAR THERAPY",
         "titleFr": "HCR 1002 HydraFascia",
         "titleEn": "HCR 1002 HydraFascia",
         "descriptionFr": "Chaleur produite dans les tissus, télécommande sans fil : vos deux mains restent sur le patient.",
@@ -226,8 +228,8 @@
         "imageUrl": "/api/media/file/optimized/prod3-madup.webp",
         "imageAltFr": "Mad-Up Pro",
         "imageAltEn": "Mad-Up Pro",
-        "badgeFr": "MAD-UP · BFR",
-        "badgeEn": "MAD-UP · BFR",
+        "badgeFr": "Mad-Up · BFR",
+        "badgeEn": "Mad-Up · BFR",
         "titleFr": "Mad-Up Pro",
         "titleEn": "Mad-Up Pro",
         "descriptionFr": "Renforcer le muscle sans charger l'articulation, 1 ou 2 patients à la fois.",
@@ -239,12 +241,12 @@
       {
         "brandId": "lojer",
         "imageUrl": "/api/media/file/optimized/prod6-manuthera.webp",
-        "imageAltFr": "Lojer Manuthera 242",
-        "imageAltEn": "Lojer Manuthera 242",
+        "imageAltFr": "Lojer Manuthera 242C",
+        "imageAltEn": "Lojer Manuthera 242C",
         "badgeFr": "LOJER · TABLE DE SOIN",
         "badgeEn": "LOJER · TREATMENT TABLE",
-        "titleFr": "Manuthera 242",
-        "titleEn": "Manuthera 242",
+        "titleFr": "Manuthera 242C",
+        "titleEn": "Manuthera 242C",
         "descriptionFr": "Table finlandaise de mobilisation et de thérapie manuelle, structure garantie 10 ans.",
         "descriptionEn": "Finnish 3D mobilization and manual therapy table with a 10-year structural warranty.",
         "linkUrl": "/marques/lojer",
@@ -287,8 +289,8 @@
       {
         "questionFr": "Que se passe-t-il en cas de panne ?",
         "questionEn": "What happens if a unit requires servicing?",
-        "answerFr": "Notre service après-vente biomédical intervient sous 24 à 48h ouvrées partout en Tunisie. En cas d'immobilisation de l'appareil, un équipement de prêt équivalent est mis à disposition pour garantir la continuité des soins.",
-        "answerEn": "Our biomedical technicians intervene within 24–48 business hours across Tunisia and provide a loaner unit whenever workshop service is needed."
+        "answerFr": "Notre service après-vente biomédical intervient sous 24-48h partout en Tunisie. Si la réparation demande du temps, un appareil de prêt peut vous être proposé.",
+        "answerEn": "Our biomedical technicians intervene within 24-48h across Tunisia. If the repair takes time, a loaner unit may be offered."
       },
       {
         "questionFr": "Existe-t-il des solutions de financement ?",
@@ -308,12 +310,13 @@
     "customConfig": {
       "heroImageRatio": "1 / 1"
     },
-    "seoTitleFr": "Cliniques & Centres de Rééducation — Dispositifs Médicaux CE",
+    "seoTitleFr": "Cliniques & centres de rééducation — Dispositifs médicaux CE",
     "seoTitleEn": "Clinics & Rehabilitation Centers — Medical Grade Systems",
-    "seoDescriptionFr": "Équipements pour plateaux de rééducation, néphrologie et hôpitaux avec InBody, Humantecar, Lojer et Zamar.",
+    "seoDescriptionFr": "Équipements pour plateaux de rééducation, néphrologie et hôpitaux avec InBody, Human Tecar, Lojer et Zamar.",
     "seoDescriptionEn": "Hospital and rehab center solutions with InBody, Human Tecar, Lojer, Mad-Up, and Zamar."
   },
   "nutritionnistes": {
+    "slugEn": "nutritionists",
     "heroVariant": "tint",
     "heroBadgeFr": "ANALYSE DE COMPOSITION CORPORELLE EN TUNISIE",
     "heroBadgeEn": "CLINICAL BODY COMPOSITION IN TUNISIA",
@@ -385,8 +388,8 @@
         "imageUrl": "/api/media/file/optimized/prod5-proicon.webp",
         "imageAltFr": "PRO-icon EMS",
         "imageAltEn": "PRO-icon EMS",
-        "badgeFr": "PRO-ICON · EMS",
-        "badgeEn": "PRO-ICON · EMS",
+        "badgeFr": "PRO-icon · EMS",
+        "badgeEn": "PRO-icon · EMS",
         "titleFr": "PRO-icon EMS",
         "titleEn": "PRO-icon EMS",
         "descriptionFr": "Électrostimulation avec programmes de rééducation et d'amincissement, pilotée depuis une tablette.",
@@ -403,7 +406,7 @@
         "initials": "EB",
         "roleFr": "Nutritionniste",
         "roleEn": "Clinical Nutritionist",
-        "specialtyFr": "Nutrition & Diététique Clinique",
+        "specialtyFr": "Nutrition & diététique clinique",
         "specialtyEn": "Clinical Nutrition & Dietetics",
         "quoteFr": "« InBody me permet d'obtenir une analyse précise de la composition corporelle et d'assurer un meilleur suivi de mes patients. »",
         "quoteEn": "“InBody gives me an accurate analysis of body composition and helps me deliver far better follow-up for my patients.”"
@@ -413,7 +416,7 @@
         "initials": "MD",
         "roleFr": "Nutritionniste",
         "roleEn": "Nutritionist",
-        "specialtyFr": "Prise en charge Métabolique & Bien-être",
+        "specialtyFr": "Prise en charge métabolique & bien-être",
         "specialtyEn": "Metabolic Care & Wellness",
         "quoteFr": "« Omeoenergetica représente une approche complémentaire intéressante pour accompagner les personnes présentant un métabolisme ralenti et enrichir leur parcours de prise en charge. »",
         "quoteEn": "“Omeoenergetica provides a valuable complementary approach for patients with a slowed metabolism and enriches their care journey.”"
@@ -437,8 +440,8 @@
       {
         "questionFr": "Que se passe-t-il en cas de panne ?",
         "questionEn": "What happens in case of a technical issue?",
-        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24 à 48h ouvrées. En cas d'immobilisation de l'appareil, nous mettons à votre disposition un appareil de prêt de remplacement afin que vos consultations et bilans se poursuivent sans interruption.",
-        "answerEn": "Our local technical team intervenes within 24–48 business hours across Tunisia and supplies a loaner analyzer if workshop service is needed."
+        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24-48h. Si la réparation demande du temps, un appareil de prêt peut vous être proposé.",
+        "answerEn": "Our local technical team intervenes within 24-48h across Tunisia. If the repair takes time, a loaner unit may be offered."
       },
       {
         "questionFr": "Existe-t-il des solutions de financement ?",
@@ -458,12 +461,13 @@
     "customConfig": {
       "heroImageRatio": "1 / 1"
     },
-    "seoTitleFr": "Nutritionnistes & Diététiciens — Impédancemétrie Médicale InBody",
+    "seoTitleFr": "Nutritionnistes & diététiciens — Impédancemétrie médicale InBody",
     "seoTitleEn": "Nutritionists & Dietitians — InBody Medical Bioimpedance",
     "seoDescriptionFr": "L’étalon-or InBody pour valoriser vos bilans nutritionnels, fidéliser vos patients et objectiver la perte de masse grasse.",
     "seoDescriptionEn": "The InBody gold standard to elevate nutritional consultations, track fat loss vs muscle mass, and retain patients."
   },
   "salles-de-sport": {
+    "slugEn": "gyms",
     "heroVariant": "tint",
     "heroBadgeFr": "ÉQUIPEMENTS POUR SALLES DE SPORT EN TUNISIE",
     "heroBadgeEn": "GYM & STUDIO EQUIPMENT IN TUNISIA",
@@ -520,8 +524,8 @@
         "imageUrl": "/api/media/file/optimized/prod5-proicon.webp",
         "imageAltFr": "PRO-icon EMS",
         "imageAltEn": "PRO-icon EMS",
-        "badgeFr": "PRO-ICON · EMS",
-        "badgeEn": "PRO-ICON · EMS",
+        "badgeFr": "PRO-icon · EMS",
+        "badgeEn": "PRO-icon · EMS",
         "titleFr": "PRO-icon EMS",
         "titleEn": "PRO-icon EMS",
         "descriptionFr": "Électrostimulation avec programmes de rééducation et d'entraînement, pilotée depuis une tablette.",
@@ -536,12 +540,12 @@
       {
         "name": "Salle de sport Alta Fit",
         "initials": "AF",
-        "roleFr": "Club de Fitness & Studio Training",
+        "roleFr": "Club de fitness & studio training",
         "roleEn": "Fitness Club & Training Studio",
         "specialtyFr": "Équipé en technologie PRO-icon EMS",
         "specialtyEn": "Equipped with PRO-icon EMS technology",
-        "quoteFr": "« ProIcon est un véritable atout pour le renforcement musculaire, en permettant de compléter et de diversifier les entraînements de nos adhérents. »",
-        "quoteEn": "“ProIcon is a major asset for muscle conditioning, allowing us to complement and diversify our members’ training routines.”"
+        "quoteFr": "« PRO-icon est un véritable atout pour le renforcement musculaire, en permettant de compléter et de diversifier les entraînements de nos adhérents. »",
+        "quoteEn": "“PRO-icon is a major asset for muscle conditioning, allowing us to complement and diversify our members’ training routines.”"
       }
     ],
     "accompanimentTextFr": null,
@@ -562,8 +566,8 @@
       {
         "questionFr": "Que se passe-t-il en cas de panne ?",
         "questionEn": "What if an analyzer or EMS unit breaks down?",
-        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24 à 48h ouvrées. En cas d'immobilisation de l'appareil, nous mettons à votre disposition un appareil de prêt de remplacement afin que vos bilans et vos prestations ne soient jamais interrompus.",
-        "answerEn": "Our local biomedical team responds within 24–48 business hours across Tunisia and provides a loaner unit if extended repair is needed."
+        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24-48h. Si la réparation demande du temps, un appareil de prêt peut vous être proposé.",
+        "answerEn": "Our local biomedical team responds within 24-48h across Tunisia. If the repair takes time, a loaner unit may be offered."
       },
       {
         "questionFr": "Existe-t-il des solutions de financement ?",
@@ -583,12 +587,13 @@
     "customConfig": {
       "heroImageRatio": "1 / 1"
     },
-    "seoTitleFr": "Salles de Sport & Studios Fitness — InBody & EMS",
+    "seoTitleFr": "Salles de sport & studios fitness — InBody & EMS",
     "seoTitleEn": "Gyms & Fitness Studios — InBody & EMS Solutions",
     "seoDescriptionFr": "Monétisez les bilans de composition corporelle et proposez l’entraînement EMS connecté PRO-icon.",
     "seoDescriptionEn": "Upgrade member onboarding and retention with InBody body composition tracking and wireless PRO-icon EMS."
   },
   "amincissement": {
+    "slugEn": "slimming-centers",
     "heroVariant": "tint",
     "heroBadgeFr": "ÉQUIPEMENTS MINCEUR EN TUNISIE",
     "heroBadgeEn": "SLIMMING & CONTOURING EQUIPMENT IN TUNISIA",
@@ -618,7 +623,7 @@
       {
         "titleFr": "Compléter vos soins",
         "titleEn": "Combine complementary care",
-        "descriptionFr": "Associer la mesure InBody aux soins corps Omeoenergetica et à l'électrostimulation ProIcon.",
+        "descriptionFr": "Associer la mesure InBody aux soins corps Omeoenergetica et à l'électrostimulation PRO-icon.",
         "descriptionEn": "Pair InBody assessments with Omeoenergetica body treatments and PRO-icon EMS toning."
       }
     ],
@@ -660,8 +665,8 @@
         "imageUrl": "/api/media/file/optimized/prod5-proicon.webp",
         "imageAltFr": "PRO-icon EMS",
         "imageAltEn": "PRO-icon EMS",
-        "badgeFr": "PRO-ICON · EMS",
-        "badgeEn": "PRO-ICON · EMS",
+        "badgeFr": "PRO-icon · EMS",
+        "badgeEn": "PRO-icon · EMS",
         "titleFr": "PRO-icon EMS",
         "titleEn": "PRO-icon EMS",
         "descriptionFr": "Électrostimulation avec programmes de rééducation et d'entraînement, pilotée depuis une tablette.",
@@ -691,8 +696,8 @@
       {
         "questionFr": "Que se passe-t-il en cas de panne ?",
         "questionEn": "What support is included if a machine needs service?",
-        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24 à 48h ouvrées. En cas d'immobilisation de l'appareil, nous mettons à votre disposition un appareil de prêt de remplacement afin que vos cures et bilans ne soient jamais interrompus.",
-        "answerEn": "Our local service team intervenes within 24–48 business hours across Tunisia and supplies a loaner replacement unit whenever needed."
+        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24-48h. Si la réparation demande du temps, un appareil de prêt peut vous être proposé.",
+        "answerEn": "Our local service team intervenes within 24-48h across Tunisia. If the repair takes time, a loaner unit may be offered."
       },
       {
         "questionFr": "Existe-t-il des solutions de financement ?",
@@ -712,18 +717,19 @@
     "customConfig": {
       "heroImageRatio": "3 / 2"
     },
-    "seoTitleFr": "Centres d’Amincissement — Remodelage Corporel Non-Invasif",
+    "seoTitleFr": "Centres d’amincissement — Remodelage corporel non-invasif",
     "seoTitleEn": "Slimming Centers — Non-Invasive Body Contouring",
-    "seoDescriptionFr": "Technologies Omeoenergetica, ProIcon BodySculpt et bilans InBody pour des cures minceur mesurables et rentables.",
+    "seoDescriptionFr": "Technologies Omeoenergetica, PRO-icon BodySculpt et bilans InBody pour des cures minceur mesurables et rentables.",
     "seoDescriptionEn": "Combine Omeoenergetica, PRO-icon BodySculpt, and InBody scans for measurable, high-ROI slimming programs."
   },
   "esthetique": {
+    "slugEn": "aesthetic-medicine",
     "heroVariant": "tint",
     "heroBadgeFr": "TECHNOLOGIES ESTHÉTIQUES EN TUNISIE",
     "heroBadgeEn": "AESTHETIC TECHNOLOGIES IN TUNISIA",
     "heroHeadlineFr": "Des soins visage et corps fondés sur le fascia, pour une clientèle exigeante",
     "heroHeadlineEn": "Fascia-focused facial and body treatments for discerning clientele",
-    "heroSubheadlineFr": "Omeoenergetica pour les soins visage et corps, ProIcon pour l'électrostimulation : une offre complète pour les instituts et les médecins esthétiques.",
+    "heroSubheadlineFr": "Omeoenergetica pour les soins visage et corps, PRO-icon pour l'électrostimulation : une offre complète pour les instituts et les médecins esthétiques.",
     "heroSubheadlineEn": "Omeoenergetica for face and body rejuvenation, PRO-icon for EMS toning: a turnkey portfolio for institutes and aesthetic clinics.",
     "heroCtaLabelFr": "Demander une démo",
     "heroCtaLabelEn": "Request a demo",
@@ -741,7 +747,7 @@
       {
         "titleFr": "Une offre corps complète",
         "titleEn": "Complete body contouring menu",
-        "descriptionFr": "Associer les soins à des séances d'électrostimulation ProIcon.",
+        "descriptionFr": "Associer les soins à des séances d'électrostimulation PRO-icon.",
         "descriptionEn": "Combine biophysical body care with targeted PRO-icon EMS sessions."
       },
       {
@@ -774,8 +780,8 @@
         "imageUrl": "/api/media/file/optimized/prod5-proicon.webp",
         "imageAltFr": "PRO-icon EMS",
         "imageAltEn": "PRO-icon EMS",
-        "badgeFr": "PRO-ICON · EMS",
-        "badgeEn": "PRO-ICON · EMS",
+        "badgeFr": "PRO-icon · EMS",
+        "badgeEn": "PRO-icon · EMS",
         "titleFr": "PRO-icon EMS",
         "titleEn": "PRO-icon EMS",
         "descriptionFr": "Électrostimulation avec programmes de rééducation et d'entraînement, pilotée depuis une tablette.",
@@ -805,8 +811,8 @@
       {
         "questionFr": "Que se passe-t-il en cas de panne ?",
         "questionEn": "What happens if a unit requires service?",
-        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24 à 48h ouvrées. En cas d'immobilisation de l'appareil, nous mettons à votre disposition un équipement de prêt de remplacement pour ne jamais interrompre vos rendez-vous clients.",
-        "answerEn": "Our local service team intervenes within 24–48 business hours across Tunisia and supplies a loaner unit so client appointments are never canceled."
+        "answerFr": "Notre service après-vente basé en Tunisie intervient sous 24-48h. Si la réparation demande du temps, un appareil de prêt peut vous être proposé.",
+        "answerEn": "Our local service team intervenes within 24-48h across Tunisia. If the repair takes time, a loaner unit may be offered."
       },
       {
         "questionFr": "Existe-t-il des solutions de financement ?",
@@ -826,12 +832,13 @@
     "customConfig": {
       "heroImageRatio": "1 / 1"
     },
-    "seoTitleFr": "Instituts & Médecins Esthétiques — Technologies Régénératives",
+    "seoTitleFr": "Instituts & médecins esthétiques — Technologies régénératives",
     "seoTitleEn": "Aesthetic Clinics & Doctors — Regenerative Technologies",
     "seoDescriptionFr": "Rajeunissement tissulaire, stimulation de collagène Omeoenergetica et remodelage corporel non-invasif.",
     "seoDescriptionEn": "Tissue rejuvenation, Omeoenergetica collagen stimulation, and non-invasive facial and body sculpting."
   },
   "kinesitherapeutes": {
+    "slugEn": "physiotherapists",
     "heroVariant": "plain",
     "heroBadgeFr": "MATÉRIEL DE KINÉSITHÉRAPIE EN TUNISIE",
     "heroBadgeEn": "PHYSIOTHERAPY EQUIPMENT IN TUNISIA",
@@ -871,10 +878,10 @@
       {
         "brandId": "humantecar",
         "imageUrl": "/api/media/file/optimized/prod1-hcr1002.webp",
-        "imageAltFr": "Humantecar HCR 1002 HydraFascia",
-        "imageAltEn": "Humantecar HCR 1002 HydraFascia",
-        "badgeFr": "HUMANTECAR · TÉCARTHÉRAPIE",
-        "badgeEn": "HUMANTECAR · TECAR THERAPY",
+        "imageAltFr": "Human Tecar HCR 1002 HydraFascia",
+        "imageAltEn": "Human Tecar HCR 1002 HydraFascia",
+        "badgeFr": "Human Tecar · TÉCARTHÉRAPIE",
+        "badgeEn": "Human Tecar · TECAR THERAPY",
         "titleFr": "HCR 1002 HydraFascia",
         "titleEn": "HCR 1002 HydraFascia",
         "descriptionFr": "Chaleur produite dans les tissus, télécommande sans fil : vos deux mains restent sur le patient.",
@@ -903,8 +910,8 @@
         "imageUrl": "/api/media/file/optimized/prod3-madup.webp",
         "imageAltFr": "Mad-Up Pro",
         "imageAltEn": "Mad-Up Pro",
-        "badgeFr": "MAD-UP · BFR",
-        "badgeEn": "MAD-UP · BFR",
+        "badgeFr": "Mad-Up · BFR",
+        "badgeEn": "Mad-Up · BFR",
         "titleFr": "Mad-Up Pro",
         "titleEn": "Mad-Up Pro",
         "descriptionFr": "Renforcer le muscle sans charger l'articulation, 1 ou 2 patients à la fois.",
@@ -933,8 +940,8 @@
         "imageUrl": "/api/media/file/optimized/prod5-proicon.webp",
         "imageAltFr": "PRO-icon EMS",
         "imageAltEn": "PRO-icon EMS",
-        "badgeFr": "PRO-ICON · EMS",
-        "badgeEn": "PRO-ICON · EMS",
+        "badgeFr": "PRO-icon · EMS",
+        "badgeEn": "PRO-icon · EMS",
         "titleFr": "PRO-icon EMS",
         "titleEn": "PRO-icon EMS",
         "descriptionFr": "Électrostimulation avec programmes de rééducation, piloté depuis une tablette.",
@@ -963,7 +970,7 @@
       {
         "questionFr": "Quelle différence entre la tecar et la cryothérapie ?",
         "questionEn": "What is the difference between tecar therapy and cryotherapy?",
-        "answerFr": "La técarthérapie (notamment avec Humantecar) agit par transfert d'énergie capacitive et résistive pour générer une bio-stimulation cellulaire et une hyperthermie profonde, idéale pour relâcher les contractures musculaires, relancer la microcirculation et accélérer la cicatrisation tissulaire. La cryothérapie compressive (comme Zamar) associe un froid régulé sans glace ni eau à une pression dynamique pour juguler l'inflammation aiguë, réduire les œdèmes et procurer un effet antalgique immédiat. Les deux approches sont complémentaires selon la phase de prise en charge du patient.",
+        "answerFr": "La técarthérapie (notamment avec Human Tecar) agit par transfert d'énergie capacitive et résistive pour générer une bio-stimulation cellulaire et une hyperthermie profonde, idéale pour relâcher les contractures musculaires, relancer la microcirculation et accélérer la cicatrisation tissulaire. La cryothérapie compressive (comme Zamar) associe un froid régulé sans glace ni eau à une pression dynamique pour juguler l'inflammation aiguë, réduire les œdèmes et procurer un effet antalgique immédiat. Les deux approches sont complémentaires selon la phase de prise en charge du patient.",
         "answerEn": "Tecar therapy (like Human Tecar) uses capacitive and resistive energy transfer for deep cellular bio-stimulation, muscle relaxation, and microcirculation. Compressive cryotherapy (like Zamar) combines regulated ice-free cooling with dynamic pneumatic pressure to control acute inflammation, clear edema, and relieve pain. Both complement each other across rehab phases."
       },
       {
@@ -975,8 +982,8 @@
       {
         "questionFr": "Que se passe-t-il en cas de panne ?",
         "questionEn": "What happens in case of a breakdown?",
-        "answerFr": "Medical Concept dispose d'un service après-vente interne basé en Tunisie avec des ingénieurs et techniciens biomédicaux certifiés par nos marques partenaires. Nous intervenons en 24h à 48h ouvrées. Si une réparation en atelier est nécessaire, un appareil de prêt équivalent est mis à votre disposition pour assurer la continuité ininterrompue de vos séances.",
-        "answerEn": "Medical Concept maintains an in-house biomedical team certified by our partner manufacturers. We intervene within 24–48 business hours and provide an equivalent loaner unit whenever workshop service is needed."
+        "answerFr": "Medical Concept dispose d'un service après-vente interne basé en Tunisie avec des ingénieurs et techniciens biomédicaux certifiés par nos marques partenaires. Nous intervenons sous 24-48h. Si une réparation en atelier est nécessaire, un appareil de prêt peut vous être proposé.",
+        "answerEn": "Medical Concept maintains an in-house biomedical team certified by our partner manufacturers. We intervene within 24-48h. If the repair takes time, a loaner unit may be offered."
       },
       {
         "questionFr": "Existe-t-il des solutions de financement ?",
@@ -996,9 +1003,9 @@
     "customConfig": {
       "heroImageRatio": "4 / 3"
     },
-    "seoTitleFr": "Kinésithérapie & Rééducation — Équipements de Pointe",
+    "seoTitleFr": "Kinésithérapie & rééducation — Équipements de pointe",
     "seoTitleEn": "Physiotherapists & Rehabilitation — Clinical Equipment",
-    "seoDescriptionFr": "Équipez votre cabinet : Tecarthérapie Humantecar, cryothérapie Zamar, table Manuthera 242, Mad-Up BFR et PRO-icon.",
-    "seoDescriptionEn": "Equip your clinic with Human Tecar therapy, Zamar cryo-compression, Manuthera 242, Mad-Up BFR, and PRO-icon."
+    "seoDescriptionFr": "Équipez votre cabinet : Técarthérapie Human Tecar, cryothérapie Zamar, table Manuthera 242C, Mad-Up BFR et PRO-icon.",
+    "seoDescriptionEn": "Equip your clinic with Human Tecar therapy, Zamar cryo-compression, Manuthera 242C, Mad-Up BFR, and PRO-icon."
   }
 }

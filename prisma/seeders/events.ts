@@ -1,5 +1,6 @@
 import type { PrismaClient } from '../../generated/prisma/client';
 import { collectionItems, str, strOrNull, num, strArr, intOrNull } from './helpers';
+import fixes from '../content/events-fixes.json';
 
 interface LegacyEvent {
   id: string;
@@ -11,7 +12,11 @@ const EVENT_KINDS = new Set(['upcoming', 'training_card', 'past', 'academy']);
 const EVENT_STATUSES = new Set(['published', 'draft', 'archived', 'scheduled', 'trash']);
 
 export async function seedEvents(prisma: PrismaClient) {
-  const items = collectionItems<LegacyEvent>('events.json');
+  // The CMS export has French text in the English fields.
+  const items = collectionItems<LegacyEvent>('events.json').map((e) => ({
+    ...e,
+    ...(fixes as Record<string, Partial<LegacyEvent>>)[e.id],
+  }));
 
   for (const e of items) {
     const data = {

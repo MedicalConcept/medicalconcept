@@ -6,7 +6,7 @@
   },
   "ref-2": {
     "categoryEn": "Elite Sports",
-    "quoteEn": "Combining Humantecar with Zamar cryotherapy helps our professional players recover twice as fast between Champions League fixtures.",
+    "quoteEn": "Combining Human Tecar with Zamar cryotherapy helps our professional players recover twice as fast between Champions League fixtures.",
     "representativeEn": "EST Pro Medical Staff"
   },
   "ref-3": {
@@ -36,7 +36,7 @@
   },
   "ref-6": {
     "categoryEn": "Rehab Center",
-    "quoteEn": "The Manuthera 242 table and Tecar therapy propelled our clinic to the forefront of manual therapy nationwide.",
+    "quoteEn": "The Manuthera 242C table and Tecar therapy propelled our clinic to the forefront of manual therapy nationwide.",
     "representativeEn": "M. T. Trabelsi — Lead Physiotherapist"
   },
   "practitioner-1": {
@@ -49,7 +49,7 @@
     ],
     "quoteFr": "InBody me permet d'obtenir une analyse précise de la composition corporelle et d'assurer un meilleur suivi de mes patients.",
     "quoteEn": "InBody gives me an accurate analysis of body composition and helps me deliver far better follow-up for my patients.",
-    "representativeFr": "Nutrition & Diététique Clinique",
+    "representativeFr": "Nutrition & diététique clinique",
     "representativeEn": "Clinical Nutrition & Dietetics",
     "year": "",
     "featured": false,
@@ -58,11 +58,11 @@
   },
   "practitioner-2": {
     "name": "Dr. Mariem Trabelsi",
-    "categoryFr": "Médecin Angiologue",
+    "categoryFr": "Médecin angiologue",
     "categoryEn": "Angiologist & Vascular Physician",
     "location": "",
     "installedBrands": [
-      "Humantecar"
+      "Human Tecar"
     ],
     "quoteFr": "Human Tecar est un véritable allié dans la prise en charge du lymphœdème, en complément de mes protocoles thérapeutiques.",
     "quoteEn": "Human Tecar is a true clinical ally in managing lymphedema alongside my therapeutic protocols.",
@@ -100,7 +100,7 @@
     ],
     "quoteFr": "Omeoenergetica représente une approche complémentaire intéressante pour accompagner les personnes présentant un métabolisme ralenti et enrichir leur parcours de prise en charge.",
     "quoteEn": "Omeoenergetica provides a valuable complementary approach for patients with a slowed metabolism and enriches their care journey.",
-    "representativeFr": "Prise en charge Métabolique & Bien-être",
+    "representativeFr": "Prise en charge métabolique & bien-être",
     "representativeEn": "Metabolic Care & Wellness",
     "year": "",
     "featured": false,
@@ -109,14 +109,14 @@
   },
   "practitioner-5": {
     "name": "Salle de sport Alta Fit",
-    "categoryFr": "Club de Fitness & Studio Training",
+    "categoryFr": "Club de fitness & studio training",
     "categoryEn": "Fitness Club & Training Studio",
     "location": "",
     "installedBrands": [
-      "ProIcon"
+      "PRO-icon"
     ],
-    "quoteFr": "ProIcon est un véritable atout pour le renforcement musculaire, en permettant de compléter et de diversifier les entraînements de nos adhérents.",
-    "quoteEn": "ProIcon is a major asset for muscle conditioning, allowing us to complement and diversify our members’ training routines.",
+    "quoteFr": "PRO-icon est un véritable atout pour le renforcement musculaire, en permettant de compléter et de diversifier les entraînements de nos adhérents.",
+    "quoteEn": "PRO-icon is a major asset for muscle conditioning, allowing us to complement and diversify our members’ training routines.",
     "representativeFr": "Équipé en technologie PRO-icon EMS",
     "representativeEn": "Equipped with PRO-icon EMS technology",
     "year": "",

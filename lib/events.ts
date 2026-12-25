@@ -30,7 +30,7 @@ const EVENT_MEDIA = '/media/events';
 
 /** Temporary covers for events without a photo, by brand (photos from the legacy site). */
 const BRAND_COVERS: Record<string, { url: string; altFr: string; altEn: string }> = {
-  humantecar: { url: `${EVENT_MEDIA}/tecar-session.webp`, altFr: 'Séance de tecarthérapie du genou', altEn: 'Tecar therapy session on a knee' },
+  'human tecar': { url: `${EVENT_MEDIA}/tecar-session.webp`, altFr: 'Séance de técarthérapie du genou', altEn: 'Tecar therapy session on a knee' },
   'mad-up': { url: `${MEDIA}/product-madup-pro.webp`, altFr: 'Appareil Mad-Up Pro', altEn: 'Mad-Up Pro device' },
   inbody: { url: `${EVENT_MEDIA}/inbody-970s-showroom.webp`, altFr: 'InBody 970S en showroom', altEn: 'InBody 970S in a showroom' },
   lojer: { url: `${MEDIA}/product-lojer-manuthera.png`, altFr: 'Table Lojer Manuthera', altEn: 'Lojer Manuthera table' },
