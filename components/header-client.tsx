@@ -547,15 +547,15 @@ function HeaderView({
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-5 touch-none overscroll-none sm:p-8 lg:hidden" role="dialog" aria-modal="true">
           <div className="fixed inset-0 touch-none bg-slate-900/45 backdrop-blur-[2px]" onClick={() => setMobileOpen(false)} aria-hidden="true" />
           <aside className="relative z-10 flex max-h-[88vh] w-[92vw] max-w-md flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
-            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line-soft px-4 py-3 sm:px-5">
-              <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center" aria-label={t('navigation.logoHome')}>
+            <div className="flex shrink-0 items-center justify-between gap-1 border-b border-line-soft px-3 py-3 min-[360px]:gap-2 min-[360px]:px-4 sm:px-5">
+              <Link href="/" onClick={() => setMobileOpen(false)} className="flex shrink-0 items-center" aria-label={t('navigation.logoHome')}>
                 {logoUrl ? (
                   <BrandLogo src={logoUrl} className="h-10 w-auto object-contain" />
                 ) : (
                   <span className="font-bold text-brand">Medical Concept</span>
                 )}
               </Link>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 min-[360px]:gap-2">
                 {showLang && <LangSwitch />}
                 <ThemeSwitch labels={themeLabels} />
                 <button

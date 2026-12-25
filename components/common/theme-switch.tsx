@@ -59,7 +59,7 @@ export function ThemeSwitch({ labels, onDark = false, className = '' }: {
         <button
           key={choice} type="button" title={labels[choice]} aria-label={labels[choice]} aria-pressed={current === choice}
           onClick={() => save(choice)}
-          className={`flex h-6 w-7 items-center justify-center rounded transition-colors ${
+          className={`flex h-6 w-6 items-center min-[360px]:w-7 justify-center rounded transition-colors ${
             current === choice
               ? 'bg-[#007DA5] text-white'
               : onDark ? 'text-slate-300 hover:text-white' : 'text-ink-soft hover:text-heading'
