@@ -172,7 +172,6 @@ function UpcomingEvent({ event: e, locale, whatsapp }: { event: EventItem; local
   const title = pick(e.titleFr, e.titleEn, locale);
   const location = pick(e.locationFr, e.locationEn, locale);
   const duration = pick(e.durationFr, e.durationEn, locale);
-  const price = pick(e.priceFr, e.priceEn, locale);
   const type = pick(e.typeFr, e.typeEn, locale);
   const description = pick(e.descriptionFr, e.descriptionEn, locale);
   const ctaLabel = pick(e.ctaLabelFr, e.ctaLabelEn, locale) || tt('En savoir plus', 'Learn more');
@@ -195,7 +194,6 @@ function UpcomingEvent({ event: e, locale, whatsapp }: { event: EventItem; local
             {duration}
           </p>
         )}
-        {price && <p className="font-semibold text-emerald-700">{price}</p>}
       </div>
       <div className="flex-1 space-y-3">
         {type && <p className="text-xs font-bold uppercase tracking-wider text-[#007DA5]">{type}</p>}
