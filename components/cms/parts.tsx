@@ -1,3 +1,5 @@
+import type { LucideIcon } from 'lucide-react';
+
 /** Building blocks shared by every CMS page. */
 
 export function PageHeader({ title, intro, children }: { title: string; intro?: string; children?: React.ReactNode }) {
@@ -45,4 +47,17 @@ export type Tone = keyof typeof TONES;
 
 export function Badge({ tone, children }: { tone: Tone; children: React.ReactNode }) {
   return <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${TONES[tone]}`}>{children}</span>;
+}
+
+/** What an action of an ActionMenu says: an icon, the action, and what it does. */
+export function MenuText({ icon: Icon, label, help }: { icon: LucideIcon; label: string; help: string }) {
+  return (
+    <>
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+      <span>
+        {label}
+        <span className="block text-xs font-normal text-ink-muted">{help}</span>
+      </span>
+    </>
+  );
 }

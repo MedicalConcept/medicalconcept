@@ -3,14 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Building2, CalendarDays, Contact, FileText, History, Images, Inbox, LayoutDashboard, type LucideIcon, MessageSquareQuote,
+  BookOpen, Building2, CalendarDays, Contact, FileText, History, Images, Inbox, LayoutDashboard, type LucideIcon, MessageSquareQuote,
   Newspaper, Package, Stethoscope, UsersRound,
 } from 'lucide-react';
 import type { NavGroup } from '@/lib/cms/nav';
 
 const ICONS: Record<NavGroup['items'][number]['id'], LucideIcon> = {
   dashboard: LayoutDashboard, requests: Inbox, articles: Newspaper, events: CalendarDays, brands: Building2, products: Package,
-  professions: Stethoscope, testimonials: MessageSquareQuote, media: Images, pages: FileText, contact: Contact,
+  professions: Stethoscope, testimonials: MessageSquareQuote, media: Images, brochures: BookOpen, pages: FileText, contact: Contact,
   accounts: UsersRound, history: History,
 };
 
