@@ -6,12 +6,13 @@ import {
   Navigation,
   Phone,
 } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
 import { CmsLink } from '@/components/cms-link';
 import { SocialIcon } from '@/components/common/social-icons';
-import { getFooter, getContact } from '@/lib/queries';
+import { getBrands, getFooter, getContact } from '@/lib/queries';
 import { copyrightYear } from '@/lib/dates';
 import { pick } from '@/lib/i18n/pick';
-import { localizePath } from '@/lib/i18n/paths';
+import { entityHref, localizePath } from '@/lib/i18n/paths';
 import type { AppLocale } from '@/i18n/routing';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -35,9 +36,10 @@ interface SocialAccount {
 }
 
 export async function SiteFooter({ locale }: { locale: AppLocale }) {
-  const [footer, contact, year] = await Promise.all([
+  const [footer, contact, brands, year] = await Promise.all([
     getFooter(),
     getContact(),
+    getBrands(),
     copyrightYear(),
   ]);
   const f: Json = footer ?? {};
@@ -48,7 +50,7 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
 
   const description =
     pickL(f.descriptionFr, f.descriptionEn) ||
-    (t('footer.exclusiveDistributorTunisia7Leading'));
+    (t('footer.exclusiveDistributorTunisia', { count: brands.length }));
 
   const address =
     pickL(f.addressFr, f.addressEn) || pickL(c.addressFr, c.addressEn) || 'La Soukra, Tunis';
@@ -71,7 +73,6 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
 
   const sortLinks = (links?: FooterLink[]) =>
     (links ?? []).slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-  const brandsLinks = sortLinks(f.brandsLinks);
   const infoLinks = sortLinks(f.infoLinks);
 
   const socialAccounts = ((c.socialAccounts ?? []) as SocialAccount[])
@@ -187,7 +188,15 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
           {/* Col 3: brands */}
           <div className="space-y-3">
             <h3 className="text-[15px] font-bold tracking-tight text-white">{brandsTitle}</h3>
-            <ul className="space-y-2 text-[13px] sm:text-sm">{brandsLinks.map(renderLink)}</ul>
+            <ul className="space-y-2 text-[13px] sm:text-sm">
+              {brands.map((brand) => (
+                <li key={brand.id}>
+                  <Link href={entityHref('brand', brand.slugFr, brand.slugEn, locale)} className={linkCls}>
+                    {brand.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Col 4: info */}

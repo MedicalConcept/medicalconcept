@@ -7,7 +7,12 @@ import { ContactForm } from '@/components/contact-form';
 import { AnimatedCounter } from '@/components/common/animated-counter';
 import { LogoMarquee } from '@/components/common/logo-marquee';
 import { CountryFlag } from '@/components/common/country-flag';
-import { getHomepage, getHeroSlider, getContact, getProfessions, getBrands } from '@/lib/queries';
+import {
+  getAllArticles, getBrands, getContact, getHeroSlider, getHomepage, getMediaVariants, getProfessions, getReferences,
+  type MediaVariants,
+} from '@/lib/queries';
+import { initialsOf } from '@/lib/initials';
+import { mediaSrcSet } from '@/lib/media';
 import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { BUTTON_PRIMARY, HERO_ACTIONS } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
@@ -19,16 +24,10 @@ type Json = Record<string, any>;
 const active = (x: Json) => x?.active !== false;
 const byOrder = (a: Json, b: Json) => (a.order ?? 0) - (b.order ?? 0);
 
-// Literal class names so Tailwind picks them up; CMS avatarColor values that
-// aren't in this list fall back to the brand blue.
-const AVATAR_COLORS = [
-  'bg-[#007DA5]',
-  'bg-cyan-600',
-  'bg-teal-600',
-  'bg-sky-600',
-  'bg-blue-700',
-  'bg-indigo-600',
-];
+/** The items whose ids were chosen in the home page settings, in that order. */
+function chosen<T extends { id: string }>(ids: unknown, items: T[]): T[] {
+  return (Array.isArray(ids) ? ids : []).flatMap((id) => items.find((item) => item.id === id) ?? []);
+}
 
 // ---------------------------------------------------------------------------
 // Hero — slider-driven when enabled, static hero fields otherwise
@@ -147,22 +146,19 @@ function BrandsSection({
   section,
   locale,
   brands,
-  linkFor,
 }: {
   section: Json;
   locale: AppLocale;
   brands: Json[];
-  linkFor: (card: Json) => ComponentProps<typeof Link>['href'];
 }) {
   const t = useTranslations();
-  const cards = (section?.cards ?? []).filter(active).sort(byOrder);
-  if (!cards.length) return null;
+  if (!brands.length) return null;
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
       <div className="mb-8 max-w-3xl">
         <h2 className="text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
           {pick(section?.titleFr, section?.titleEn, locale) ||
-            (t('home.sevenBrands'))}
+            (t('common.brands'))}
         </h2>
         <p className="mt-2 text-sm font-medium leading-relaxed text-ink-soft sm:text-base">
           {pick(section?.subtitleFr, section?.subtitleEn, locale) ||
@@ -171,25 +167,22 @@ function BrandsSection({
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-        {cards.map((card: Json) => {
-          const brand = brands.find((b: Json) => b.id === card.targetId);
-          const country =
-            pick(card.countryFr, card.countryEn, locale) ||
-            pick(brand?.countryFr, brand?.countryEn, locale);
+        {brands.map((brand) => {
+          const country = pick(brand.countryFr, brand.countryEn, locale);
           const description =
-            pick(card.subtitleFr, card.subtitleEn, locale) ||
-            pick(brand?.shortDescFr, brand?.shortDescEn, locale) ||
-            pick(brand?.taglineFr, brand?.taglineEn, locale);
+            pick(brand.cardTextFr, brand.cardTextEn, locale) ||
+            pick(brand.shortDescFr, brand.shortDescEn, locale) ||
+            pick(brand.taglineFr, brand.taglineEn, locale);
           return (
             <Link
-              key={card.id}
-              href={linkFor(card)}
+              key={brand.id}
+              href={entityHref('brand', brand.slugFr, brand.slugEn, locale)}
               className="group flex min-h-[160px] flex-col justify-between rounded-xl bg-tint p-5 transition-all duration-200 hover:bg-accent active:scale-[0.99] sm:p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-base font-bold text-heading transition-colors group-hover:text-brand sm:text-[17px]">
-                    {pick(card.titleFr, card.titleEn, locale)}
+                    {brand.name}
                   </h3>
                   {country && <CountryFlag country={country} />}
                 </div>
@@ -198,10 +191,7 @@ function BrandsSection({
                 )}
               </div>
               <div className="mt-4 flex items-center pt-3 text-sm font-semibold text-brand transition-transform group-hover:translate-x-0.5">
-                <span>
-                  {pick(card.ctaLabelFr, card.ctaLabelEn, locale) ||
-                    (t('home.discover'))} →
-                </span>
+                <span>{t('home.exploreRange')} →</span>
               </div>
             </Link>
           );
@@ -214,15 +204,14 @@ function BrandsSection({
 function ProfessionsSection({
   section,
   locale,
-  linkFor,
+  professions,
 }: {
   section: Json;
   locale: AppLocale;
-  linkFor: (card: Json) => ComponentProps<typeof Link>['href'];
+  professions: Json[];
 }) {
   const t = useTranslations();
-  const cards = (section?.cards ?? []).filter(active).sort(byOrder);
-  if (!cards.length) return null;
+  if (!professions.length) return null;
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
       <div className="mb-8 max-w-3xl">
@@ -237,27 +226,24 @@ function ProfessionsSection({
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-        {cards.map((card: Json) => (
+        {professions.map((profession) => (
           <Link
-            key={card.id}
-            href={linkFor(card)}
+            key={profession.id}
+            href={entityHref('profession', profession.slugFr, profession.slugEn, locale)}
             className="group flex min-h-[170px] flex-col justify-between rounded-xl border border-line/80 bg-surface p-5 shadow-sm transition-all duration-200 hover:border-brand hover:shadow-md active:scale-[0.99] sm:p-6"
           >
             <div>
               <h3 className="text-base font-bold text-heading transition-colors group-hover:text-brand sm:text-[17px]">
-                {pick(card.titleFr, card.titleEn, locale)}
+                {pick(profession.nameFr, profession.nameEn, locale)}
               </h3>
-              {pick(card.subtitleFr, card.subtitleEn, locale) && (
+              {pick(profession.cardTextFr, profession.cardTextEn, locale) && (
                 <p className="mt-2 text-sm font-medium leading-relaxed text-ink-soft">
-                  {pick(card.subtitleFr, card.subtitleEn, locale)}
+                  {pick(profession.cardTextFr, profession.cardTextEn, locale)}
                 </p>
               )}
             </div>
             <div className="mt-4 flex items-center pt-3 text-sm font-semibold text-brand transition-transform group-hover:translate-x-0.5">
-              <span>
-                {pick(card.ctaLabelFr, card.ctaLabelEn, locale) ||
-                  (t('common.viewSolutions'))} →
-              </span>
+              <span>{t('home.exploreSolutions')} →</span>
             </div>
           </Link>
         ))}
@@ -340,9 +326,20 @@ function Partners({ hp, locale }: { hp: Json; locale: AppLocale }) {
   );
 }
 
-function Testimonials({ hp, locale }: { hp: Json; locale: AppLocale }) {
+function Testimonials({ hp, locale, references }: { hp: Json; locale: AppLocale; references: Awaited<ReturnType<typeof getReferences>> }) {
   const t = useTranslations();
-  const items = (hp.testimonials ?? []).filter(active);
+  const items = chosen(hp.testimonialIds, references).map((r) => {
+    const category = pick(r.categoryFr, r.categoryEn, locale);
+    const representative = pick(r.representativeFr, r.representativeEn, locale);
+    // An establishment (it has a location) speaks through its representative; a practitioner in their own name.
+    const [name, details] = r.location ? [representative || r.name, r.location] : [r.name, representative];
+    return {
+      id: r.id,
+      name,
+      byline: [category, details].filter(Boolean).join(' — '),
+      quote: pick(r.quoteFr, r.quoteEn, locale),
+    };
+  });
   if (!items.length) return null;
   return (
     <section id="references" className="scroll-mt-20 bg-soft py-12 md:py-16">
@@ -352,28 +349,21 @@ function Testimonials({ hp, locale }: { hp: Json; locale: AppLocale }) {
             (t('home.whatPartnersSay'))}
         </h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {items.slice(0, 6).map((t: Json) => (
-            <figure key={t.id} className="rounded-xl border border-line-soft bg-surface p-6 shadow-sm">
+          {items.map((item) => (
+            <figure key={item.id} className="rounded-xl border border-line-soft bg-surface p-6 shadow-sm">
               <blockquote className="text-sm leading-relaxed text-ink-soft">
-                “{pick(t.quoteFr, t.quoteEn, locale)}”
+                “{item.quote}”
               </blockquote>
               <figcaption className="mt-4 flex items-center gap-3">
                 <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white shadow-sm ${
-                    AVATAR_COLORS.includes(t.avatarColor)
-                      ? t.avatarColor
-                      : AVATAR_COLORS[(t.order ?? 0) % AVATAR_COLORS.length]
-                  }`}
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-600 text-xs font-extrabold text-white shadow-sm"
                   aria-hidden
                 >
-                  {t.initials || '—'}
+                  {initialsOf(item.name)}
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold text-heading">{pick(t.name, t.nameEn, locale)}</span>
-                  <span className="block text-xs text-ink-muted">
-                    {pick(t.roleFr, t.roleEn, locale)}
-                    {t.specialtyFr ? ` — ${pick(t.specialtyFr, t.specialtyEn, locale)}` : ''}
-                  </span>
+                  <span className="block text-sm font-semibold text-heading">{item.name}</span>
+                  <span className="block text-xs text-ink-muted">{item.byline}</span>
                 </span>
               </figcaption>
             </figure>
@@ -393,9 +383,14 @@ function Testimonials({ hp, locale }: { hp: Json; locale: AppLocale }) {
   );
 }
 
-function News({ hp, locale }: { hp: Json; locale: AppLocale }) {
+function News({ hp, locale, articles, variants }: {
+  hp: Json;
+  locale: AppLocale;
+  articles: Awaited<ReturnType<typeof getAllArticles>>;
+  variants: Record<string, MediaVariants>;
+}) {
   const section = hp.newsSection ?? {};
-  const cards = (section.featuredCards ?? []).filter(active).sort(byOrder);
+  const cards = chosen(section.articleIds, articles);
   if (!cards.length) return null;
   return (
     <section className="overflow-hidden border-b border-line/60 bg-soft py-10 md:py-12">
@@ -409,33 +404,37 @@ function News({ hp, locale }: { hp: Json; locale: AppLocale }) {
         </Link>
       </div>
       <div className="mt-8 grid gap-6 md:grid-cols-3">
-        {cards.map((card: Json) => (
-          <Link
-            key={card.id}
-            href={entityHref('article', card.slug, card.slugEn || card.slug, locale)}
-            className="group overflow-hidden rounded-xl border border-line-soft bg-surface shadow-sm transition hover:shadow-md"
-          >
-            {card.imageUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={card.imageUrl} alt={pick(card.imageAltFr, card.imageAltEn, locale)} className="h-44 w-full object-cover" />
-            )}
-            <div className="p-5">
-              {pick(card.badgeFr, card.badgeEn, locale) && (
-                <span className="text-xs font-semibold uppercase tracking-wide text-brand">
-                  {pick(card.badgeFr, card.badgeEn, locale)}
-                </span>
+        {cards.map((article) => {
+          const image = article.coverImageUrl || article.imageUrl;
+          const title = pick(article.titleFr, article.titleEn, locale);
+          const badge = pick(article.metaFr, article.metaEn, locale);
+          const description = pick(article.subtitleFr, article.subtitleEn, locale);
+          return (
+            <Link
+              key={article.id}
+              href={entityHref('article', article.slugFr, article.slugEn, locale)}
+              className="group overflow-hidden rounded-xl border border-line-soft bg-surface shadow-sm transition hover:shadow-md"
+            >
+              {image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={image}
+                  srcSet={mediaSrcSet(image, variants)}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  alt={pick(article.imageAltFr, article.imageAltEn, locale) || title}
+                  className="h-44 w-full object-cover"
+                />
               )}
-              <h3 className="mt-1 font-semibold leading-snug text-heading group-hover:text-brand">
-                {pick(card.titleFr, card.titleEn, locale)}
-              </h3>
-              {pick(card.descriptionFr, card.descriptionEn, locale) && (
-                <p className="mt-2 line-clamp-2 text-sm text-ink-muted">
-                  {pick(card.descriptionFr, card.descriptionEn, locale)}
-                </p>
-              )}
-            </div>
-          </Link>
-        ))}
+              <div className="p-5">
+                {badge && (
+                  <span className="text-xs font-semibold uppercase tracking-wide text-brand">{badge}</span>
+                )}
+                <h3 className="mt-1 font-semibold leading-snug text-heading group-hover:text-brand">{title}</h3>
+                {description && <p className="mt-2 line-clamp-2 text-sm text-ink-muted">{description}</p>}
+              </div>
+            </Link>
+          );
+        })}
       </div>
       </div>
     </section>
@@ -580,24 +579,19 @@ function Demo({
 // ---------------------------------------------------------------------------
 
 export async function HomeContent({ locale }: { locale: AppLocale }) {
-  const [hp, contact, professions, brands] = await Promise.all([
+  const [hp, contact, professions, brands, references, articles, variants] = await Promise.all([
     getHomepage(),
     getContact(),
     getProfessions(),
     getBrands(),
+    getReferences(),
+    getAllArticles(),
+    getMediaVariants(),
   ]);
   if (!hp) return null;
 
   const hpd = hp as Json;
   const cd = (contact ?? {}) as Json;
-
-  // Card targetId -> canonical nested entity path for the current locale.
-  const pathFor = (targetId: string | undefined, kind: 'profession' | 'brand') => {
-    const list = kind === 'profession' ? professions : brands;
-    const item = list.find((x) => x.id === targetId);
-    if (!item) return (targetId ?? '#') as ComponentProps<typeof Link>['href'];
-    return entityHref(kind, item.slugFr, item.slugEn, locale);
-  };
 
   const order = (hpd.blocksOrder?.length ? hpd.blocksOrder : [
     'hero', 'trustBadges', 'professionsSection', 'brandsSection', 'stats',
@@ -613,7 +607,7 @@ export async function HomeContent({ locale }: { locale: AppLocale }) {
         key="professionsSection"
         section={hpd.professionsSection}
         locale={locale}
-        linkFor={(c) => pathFor(c.targetId, 'profession')}
+        professions={professions}
       />
     ),
     brandsSection: (
@@ -622,13 +616,12 @@ export async function HomeContent({ locale }: { locale: AppLocale }) {
         section={hpd.brandsSection}
         locale={locale}
         brands={brands}
-        linkFor={(c) => pathFor(c.targetId, 'brand')}
       />
     ),
     stats: <Stats key="stats" hp={hpd} locale={locale} />,
     partnersSection: <Partners key="partnersSection" hp={hpd} locale={locale} />,
-    testimonials: <Testimonials key="testimonials" hp={hpd} locale={locale} />,
-    newsSection: <News key="newsSection" hp={hpd} locale={locale} />,
+    testimonials: <Testimonials key="testimonials" hp={hpd} locale={locale} references={references} />,
+    newsSection: <News key="newsSection" hp={hpd} locale={locale} articles={articles} variants={variants} />,
     demoSection: (
       <Demo key="demoSection" hp={hpd} contact={cd} locale={locale} professions={professions} brands={brands} />
     ),

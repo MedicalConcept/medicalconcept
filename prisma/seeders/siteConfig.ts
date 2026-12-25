@@ -14,7 +14,7 @@ interface LegacySettings {
  *
  * - settings: smtpPass is stripped — mail secrets live in env vars only.
  * - seo: `redirects` is excluded; they become RedirectRule rows instead.
- * - homepage/contact: corrections to the CMS export come from site-config-fixes.json.
+ * - homepage/footer/contact: corrections to the CMS export come from site-config-fixes.json.
  * - navigation.json has no .data wrapper; its whole document is stored.
  */
 export async function seedSiteConfig(prisma: PrismaClient) {
@@ -24,13 +24,19 @@ export async function seedSiteConfig(prisma: PrismaClient) {
   const seo = { ...singletonData<Record<string, unknown>>('seo.json') };
   delete seo.redirects;
 
+  // Brands, professions, testimonials and news are shown from their own records, not from copies.
+  const homepage: Record<string, unknown> = { ...singletonData<Record<string, unknown>>('homepage.json'), ...fixes.homepage };
+  delete homepage.testimonials;
+  const footer: Record<string, unknown> = { ...singletonData<Record<string, unknown>>('footer.json'), ...fixes.footer };
+  delete footer.brandsLinks;
+
   const navigation = singletonData<Record<string, unknown>>('navigation.json');
 
   const entries: Array<{ key: string; data: object }> = [
     { key: 'settings', data: settings },
-    { key: 'homepage', data: { ...singletonData<object>('homepage.json'), ...fixes.homepage } },
+    { key: 'homepage', data: homepage },
     { key: 'header', data: singletonData('header.json') },
-    { key: 'footer', data: singletonData('footer.json') },
+    { key: 'footer', data: footer },
     { key: 'navigation', data: navigation },
     { key: 'contact', data: { ...singletonData<object>('contact.json'), ...fixes.contact } },
     { key: 'seo', data: seo },

@@ -6,6 +6,7 @@ import { CtaBanner } from '@/components/common/cta-banner';
 import { LogoMarquee } from '@/components/common/logo-marquee';
 import { PageHero } from '@/components/common/page-hero';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
+import { initialsOf } from '@/lib/initials';
 import { getContact, getHomepage, getPageBySystemKey, getReferences, getSettings } from '@/lib/queries';
 import { pick } from '@/lib/i18n/pick';
 import type { AppLocale } from '@/i18n/routing';
@@ -30,12 +31,6 @@ const AVATAR_COLORS = [
   'bg-blue-700',
   'bg-indigo-600',
 ];
-
-/** Initials of the capitalised words, without the title: "Dr. Mariem Trabelsi" -> MT. */
-function initialsOf(value: string): string {
-  const words = value.replace(/^(Dr|Pr|M|Mme)\.? /, '').split(/[^A-Za-zÀ-ÿ]+/);
-  return words.filter((w) => /^[A-ZÀ-Þ]/.test(w)).slice(0, 2).map((w) => w[0]).join('') || '—';
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
