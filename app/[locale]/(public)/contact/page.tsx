@@ -23,6 +23,7 @@ import {
   getPageBySystemKey,
   getProfessions,
 } from '@/lib/queries';
+import { pageTitle } from '@/lib/page-title';
 import { pick } from '@/lib/i18n/pick';
 import type { AppLocale } from '@/i18n/routing';
 
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const page = await getPageBySystemKey('contact');
   const loc = locale as AppLocale;
   return {
-    title: page ? pick(page.titleFr, page.titleEn, loc) : 'Contact',
+    title: pageTitle(page ? pick(page.titleFr, page.titleEn, loc) : 'Contact'),
     description: page ? pick(page.subtitleFr, page.subtitleEn, loc) || undefined : undefined,
   };
 }

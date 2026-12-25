@@ -10,9 +10,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const isEn = locale === 'en';
   return {
-    title: isEn
-      ? 'Medical Concept Tunisia — High-End Medical & Sports Technologies'
-      : 'Medical Concept Tunisie — Technologies Médicales Haut de Gamme',
+    title: {
+      absolute: isEn
+        ? 'Medical Concept Tunisia — High-End Medical & Sports Technologies'
+        : 'Medical Concept Tunisie — Technologies médicales haut de gamme',
+    },
     description: isEn
       ? 'Official distributor of world-leading brands in body composition, rehabilitation, physiotherapy and medical aesthetics.'
       : 'Distributeur officiel des plus grandes marques mondiales en analyse corporelle, rééducation, physiothérapie et esthétique.',

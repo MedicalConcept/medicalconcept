@@ -114,12 +114,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
               'Manage commercial follow-up and after-sales support.'
             )}
           </li>
-          <li>
-            {tt(
-              'Mesurer l’audience du site et l’efficacité de nos publicités, si vous avez accepté les cookies correspondants.',
-              'Measure website traffic and campaign effectiveness, if you have consented to the corresponding cookies.'
-            )}
-          </li>
         </ul>
       </div>
 
@@ -130,8 +124,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
           {tt(
-            'L’équipe de Medical Concept et nos prestataires techniques (hébergement chez OVH, Google Analytics, pixel Meta), pour ces seules finalités. Google et Meta peuvent traiter des données hors de Tunisie, uniquement si vous acceptez leurs cookies. Vos données ne sont jamais vendues.',
-            'The Medical Concept team and our technical service providers (OVH hosting, Google Analytics, Meta Pixel), strictly for these purposes. Google and Meta may process data outside Tunisia only if you accept their cookies. Your data is never sold.'
+            'L’équipe de Medical Concept et notre hébergeur (OVH), pour ces seules finalités. Vos données ne sont jamais vendues.',
+            'The Medical Concept team and our hosting provider (OVH), strictly for these purposes. Your data is never sold.'
           )}
         </p>
       </div>
@@ -156,8 +150,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
           {tt(
-            'Google Analytics et le pixel Meta ne sont activés qu’avec votre accord, donné dans le bandeau affiché à votre première visite. Vous pouvez changer d’avis à tout moment.',
-            'Google Analytics and the Meta Pixel are only activated with your consent, given in the banner shown on your first visit. You may change your preference at any time.'
+            'Ce site n’utilise aucun cookie publicitaire ni outil de mesure d’audience. Un cookie technique peut mémoriser la langue choisie. La carte Google Maps des pages Contact et À propos est fournie par Google, qui peut déposer ses propres cookies.',
+            'This website uses no advertising cookies and no audience measurement tools. A technical cookie may remember your chosen language. The Google Maps map on the Contact and About pages is provided by Google, which may set its own cookies.'
           )}
         </p>
       </div>

@@ -94,8 +94,8 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
   const subtitle =
     pick(page?.subtitleFr, page?.subtitleEn, loc) ||
     (isEn
-      ? 'Each manufacturer is exclusively represented in Tunisia by Medical Concept. We handle product demos, installation, on-site training, and after-sales service within 24-48 hours.'
-      : 'Chaque marque est représentée en exclusivité par Medical Concept en Tunisie. Nous assurons les démonstrations, l’installation, la formation sur site et le service après-vente sous 24-48 h.');
+      ? 'Each manufacturer is exclusively represented in Tunisia by Medical Concept. We handle product demos, installation, on-site training, and after-sales service within 24-48h.'
+      : 'Chaque marque est représentée en exclusivité par Medical Concept en Tunisie. Nous assurons les démonstrations, l’installation, la formation sur site et le service après-vente sous 24-48h.');
 
   return (
     <div className="pb-0">
@@ -138,8 +138,8 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
               </h3>
               <p className="text-sm leading-relaxed text-slate-600">
                 {isEn
-                  ? 'Original spare parts stocked in Tunis · 2-year warranty · Certified on-site training · 24-48h after-sales response.'
-                  : 'Pièces d’origine constructeur en stock à Tunis · Garantie 2 ans · Formation certifiante sur site · Intervention SAV sous 24-48 h.'}
+                  ? 'Genuine manufacturer parts · 2-year warranty · Certified on-site training · 24-48h after-sales response.'
+                  : 'Pièces d’origine constructeur · Garantie 2 ans · Formation certifiante sur site · Intervention SAV sous 24-48h.'}
               </p>
             </div>
           </div>

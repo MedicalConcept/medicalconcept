@@ -485,7 +485,7 @@ function Demo({
       ? brands.map((b: Json) => ({ value: b.name, label: b.name }))
       : [
           { value: 'InBody', label: 'InBody' },
-          { value: 'Humantecar', label: 'Humantecar' },
+          { value: 'Human Tecar', label: 'Human Tecar' },
           { value: 'Zamar', label: 'Zamar' },
         ];
 

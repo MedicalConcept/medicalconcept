@@ -6,6 +6,7 @@ import { CmsExtraBlocks } from '@/components/entity/cms-page';
 import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
 import { AnimatedCounter } from '@/components/common/animated-counter';
+import { pageTitle } from '@/lib/page-title';
 import { getBrands, getContact, getPageBySystemKey, getSettings } from '@/lib/queries';
 import { BUTTON_ON_BLUE } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const page = await getPageBySystemKey('why-us');
   const loc = locale as AppLocale;
   return {
-    title: page ? pick(page.titleFr, page.titleEn, loc) : 'Pourquoi Medical Concept',
+    title: pageTitle(page ? pick(page.titleFr, page.titleEn, loc) : 'Pourquoi Medical Concept'),
     description: page ? pick(page.subtitleFr, page.subtitleEn, loc) || undefined : undefined,
   };
 }
@@ -99,7 +100,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
     },
     {
       icon: ICONS.sav,
-      title: tt('Le SAV sous 24-48 h', '24-48h after-sales support'),
+      title: tt('Le SAV sous 24-48h', '24-48h after-sales support'),
       text: tt(
         'Notre technicien intervient le jour même dans la plupart des cas. Garantie 2 ans.',
         'Our technician intervenes the same day in most cases. 2-year warranty included.'
@@ -155,7 +156,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
     {
       title: tt('Le suivi', 'Ongoing follow-up'),
       text: tt(
-        'SAV sous 24-48 h, garantie 2 ans, et un pack marketing offert pour chaque achat de nos solutions.',
+        'SAV sous 24-48h, garantie 2 ans, et un pack marketing offert pour chaque achat de nos solutions.',
         '24-48h technical support, 2-year warranty, and a complimentary marketing pack with every purchase.'
       ),
     },

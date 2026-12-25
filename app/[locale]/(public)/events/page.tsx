@@ -47,8 +47,8 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
     {
       title: tt('Formations de marque', 'Brand masterclasses'),
       text: tt(
-        'Humantecar, Omeoenergetica et InBody proposent des formations sur les protocoles. Dates annoncées ici.',
-        'Humantecar, Omeoenergetica, and InBody host protocol-specific trainings. Upcoming dates are published here.'
+        'Human Tecar, Omeoenergetica et InBody proposent des formations sur les protocoles. Dates annoncées ici.',
+        'Human Tecar, Omeoenergetica, and InBody host protocol-specific trainings. Upcoming dates are published here.'
       ),
     },
     {

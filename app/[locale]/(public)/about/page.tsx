@@ -6,6 +6,7 @@ import { CmsLink } from '@/components/cms-link';
 import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
+import { pageTitle } from '@/lib/page-title';
 import { getBrands, getContact, getPageBySystemKey, getSettings } from '@/lib/queries';
 import { BUTTON_ON_BLUE } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const page = await getPageBySystemKey('about');
   const loc = locale as AppLocale;
   return {
-    title: page ? pick(page.titleFr, page.titleEn, loc) : 'À propos',
+    title: pageTitle(page ? pick(page.titleFr, page.titleEn, loc) : 'À propos'),
     description: page ? pick(page.subtitleFr, page.subtitleEn, loc) || undefined : undefined,
   };
 }
@@ -140,7 +141,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
                 {tt(
-                  'Démonstration dans votre établissement, formation incluse, SAV sous 24-48 h.',
+                  'Démonstration dans votre établissement, formation incluse, SAV sous 24-48h.',
                   'On-site demos at your facility, included clinical training, 24-48h after-sales response.'
                 )}
               </p>

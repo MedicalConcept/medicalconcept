@@ -172,8 +172,8 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
           {tt(
-            'Les textes, photos et vidéos du site appartiennent à Medical Concept ou sont utilisés avec l’autorisation de leurs auteurs. InBody, Humantecar, Omeoenergetica, Zamar, Mad-Up, Lojer et PRO-icon sont des marques de leurs propriétaires respectifs. Toute reproduction sans autorisation écrite est interdite.',
-            'All texts, photos, and videos on this site belong to Medical Concept or are used with the permission of their respective owners. InBody, Humantecar, Omeoenergetica, Zamar, Mad-Up, Lojer, and PRO-icon are trademarks of their respective owners. Any reproduction without prior written authorization is prohibited.'
+            'Les textes, photos et vidéos du site appartiennent à Medical Concept ou sont utilisés avec l’autorisation de leurs auteurs. InBody, Human Tecar, Omeoenergetica, Zamar, Mad-Up, Lojer et PRO-icon sont des marques de leurs propriétaires respectifs. Toute reproduction sans autorisation écrite est interdite.',
+            'All texts, photos, and videos on this site belong to Medical Concept or are used with the permission of their respective owners. InBody, Human Tecar, Omeoenergetica, Zamar, Mad-Up, Lojer, and PRO-icon are trademarks of their respective owners. Any reproduction without prior written authorization is prohibited.'
           )}
         </p>
       </div>
