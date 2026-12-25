@@ -20,10 +20,22 @@ const FR_TO_EN: Record<string, string> = {
   '/merci': '/thank-you',
 };
 
+/** English addresses of the profession pages, for French paths stored in the content. */
+const PROFESSION_SLUGS_EN: Record<string, string> = {
+  'kinesitherapeutes': 'physiotherapists',
+  'medecine-du-sport': 'sports-medicine',
+  'cliniques': 'clinics',
+  'salles-de-sport': 'gyms',
+  'nutritionnistes': 'nutritionists',
+  'amincissement': 'slimming-centers',
+  'esthetique': 'aesthetic-medicine',
+};
+
 export function localizePath(path: string, locale: AppLocale | string): string {
   if (locale !== 'en' || !path.startsWith('/')) return path;
   const [pathname, ...rest] = path.split('?');
   const [seg, ...tail] = pathname.split('/').filter(Boolean);
+  if (seg === 'solutions-par-metier' && tail.length === 1) tail[0] = PROFESSION_SLUGS_EN[tail[0]] ?? tail[0];
   const suffix = tail.length ? `/${tail.join('/')}` : '';
   const query = rest.length ? `?${rest.join('?')}` : '';
 
