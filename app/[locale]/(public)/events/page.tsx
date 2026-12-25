@@ -54,7 +54,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
   ];
 
   return (
-    <div className="bg-white">
+    <div className="bg-surface">
       <PageHero
         badge={pick(page?.heroBadgeFr, page?.heroBadgeEn, loc)}
         title={pick(page?.titleFr, page?.titleEn, loc) || t('events.eventsTrainings')}
@@ -68,7 +68,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
 
       {/* Upcoming */}
       <section className="mx-auto max-w-7xl space-y-6 px-4 py-12 sm:py-16 md:px-8">
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl">{t('events.upcoming')}</h2>
+        <h2 className="text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">{t('events.upcoming')}</h2>
         {upcoming.length > 0 ? (
           <div className="space-y-4">
             {upcoming.map((e) => (
@@ -76,16 +76,16 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
             ))}
           </div>
         ) : (
-          <div className="flex flex-col gap-5 rounded-2xl border border-slate-200/90 bg-[#f8fafc] p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-5 rounded-2xl border border-line/90 bg-soft p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#007DA5]/10 text-[#007DA5]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
                 <CalendarClock className="h-6 w-6" aria-hidden="true" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-[#102B3B] sm:text-lg">
+                <h3 className="text-base font-bold text-heading sm:text-lg">
                   {t('events.newDatesComingSoon')}
                 </h3>
-                <p className="max-w-2xl text-sm leading-relaxed text-slate-600">
+                <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
                   {t('events.messageUsHearAboutNext')}
                 </p>
               </div>
@@ -101,14 +101,14 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
 
       {/* Trainings */}
       <section className="mx-auto max-w-7xl space-y-6 px-4 pb-12 sm:pb-16 md:px-8">
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl">
+        <h2 className="text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
           {t('events.trainingSessions')}
         </h2>
         <div className="grid gap-6 md:grid-cols-3">
           {trainings.map((t) => (
-            <div key={t.title} className="rounded-xl border-t-4 border-t-[#007DA5] bg-[#f8fafc] p-6 shadow-xs">
-              <h3 className="text-base font-bold text-[#102B3B] sm:text-lg">{t.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{t.text}</p>
+            <div key={t.title} className="rounded-xl border-t-4 border-t-brand bg-soft p-6 shadow-xs">
+              <h3 className="text-base font-bold text-heading sm:text-lg">{t.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t.text}</p>
             </div>
           ))}
         </div>
@@ -116,9 +116,9 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
 
       {/* Past */}
       {past.length > 0 && (
-        <section className="bg-[#f0f6fa] py-12 sm:py-16">
+        <section className="bg-tint py-12 sm:py-16">
           <div className="mx-auto max-w-7xl space-y-6 px-4 md:px-8">
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
               {t('events.pastEvents')}
             </h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -156,37 +156,37 @@ function UpcomingEvent({ event: e, locale, whatsapp }: { event: EventItem; local
     'inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#007DA5] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#006687]';
 
   return (
-    <article className="flex flex-col gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8 md:flex-row">
-      <div className="space-y-2 border-b border-slate-100 pb-4 text-sm text-slate-600 md:w-1/4 md:shrink-0 md:border-b-0 md:border-r md:pb-0 md:pr-6">
-        <p className="text-xl font-extrabold text-[#007DA5] sm:text-2xl">{pick(e.dateFr, e.dateEn, locale)}</p>
+    <article className="flex flex-col gap-6 rounded-2xl border border-line/90 bg-surface p-6 shadow-xs sm:p-8 md:flex-row">
+      <div className="space-y-2 border-b border-line-soft pb-4 text-sm text-ink-soft md:w-1/4 md:shrink-0 md:border-b-0 md:border-r md:pb-0 md:pr-6">
+        <p className="text-xl font-extrabold text-brand sm:text-2xl">{pick(e.dateFr, e.dateEn, locale)}</p>
         {location && (
           <p className="flex items-start gap-1.5">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ink-faint" aria-hidden="true" />
             {location}
           </p>
         )}
         {duration && (
           <p className="flex items-start gap-1.5">
-            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-ink-faint" aria-hidden="true" />
             {duration}
           </p>
         )}
       </div>
       <div className="flex-1 space-y-3">
-        {type && <p className="text-xs font-bold uppercase tracking-wider text-[#007DA5]">{type}</p>}
-        <h3 className="text-lg font-bold text-[#102B3B] sm:text-xl">{title}</h3>
-        {description && <p className="text-sm leading-relaxed text-slate-600">{description}</p>}
+        {type && <p className="text-xs font-bold uppercase tracking-wider text-brand">{type}</p>}
+        <h3 className="text-lg font-bold text-heading sm:text-xl">{title}</h3>
+        {description && <p className="text-sm leading-relaxed text-ink-soft">{description}</p>}
         {(e.instructor || e.seatsLeft !== null) && (
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
             {e.instructor && (
               <span className="inline-flex items-center gap-1.5">
-                <GraduationCap className="h-4 w-4 text-[#007DA5]" aria-hidden="true" />
+                <GraduationCap className="h-4 w-4 text-brand" aria-hidden="true" />
                 {e.instructor}
               </span>
             )}
             {e.seatsLeft !== null && (
               <span className="inline-flex items-center gap-1.5">
-                <Users className="h-4 w-4 text-[#007DA5]" aria-hidden="true" />
+                <Users className="h-4 w-4 text-brand" aria-hidden="true" />
                 {e.seatsLeft > 0
                   ? t('events.seatsLeft', { seatsLeft: e.seatsLeft })
                   : t('events.fullyBooked')}

@@ -105,10 +105,10 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
     t('warranty.photoShortVideoProblem'),
   ];
 
-  const h2 = 'text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl';
+  const h2 = 'text-2xl font-extrabold tracking-tight text-heading sm:text-3xl';
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       <PageHero
         badge={pick(cmsPage?.heroBadgeFr, cmsPage?.heroBadgeEn, loc)}
         title={pick(cmsPage?.titleFr, cmsPage?.titleEn, loc) || t('warranty.afterSalesServiceWarranty')}
@@ -139,9 +139,9 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
         <h2 className={h2}>{t('warranty.commitments')}</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {commitments.map((item) => (
-            <div key={item.title} className="rounded-2xl border-t-4 border-[#007DA5] bg-[#f4f8fa] p-6 shadow-xs">
-              <h3 className="text-base font-bold text-[#102B3B]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</p>
+            <div key={item.title} className="rounded-2xl border-t-4 border-brand bg-soft p-6 shadow-xs">
+              <h3 className="text-base font-bold text-heading">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.text}</p>
             </div>
           ))}
         </div>
@@ -151,28 +151,28 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
         <h2 className={h2}>{t('warranty.howServiceVisitWorks')}</h2>
         <ol className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li key={step.title} className="border-t border-slate-200 pt-5">
-              <span className="text-3xl font-black text-[#007DA5]">{i + 1}</span>
-              <h3 className="mt-2 text-base font-bold text-[#102B3B]">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.text}</p>
+            <li key={step.title} className="border-t border-line pt-5">
+              <span className="text-3xl font-black text-brand">{i + 1}</span>
+              <h3 className="mt-2 text-base font-bold text-heading">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section id={FORM_ANCHOR.slice(1)} className="scroll-mt-20 border-t border-slate-200/60 bg-[#f0f6fa] py-12 md:py-16">
+      <section id={FORM_ANCHOR.slice(1)} className="scroll-mt-20 border-t border-line/60 bg-tint py-12 md:py-16">
         <div className="mx-auto grid max-w-7xl items-start gap-8 px-4 md:px-8 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-6 lg:col-span-5">
             <h2 className={h2}>{t('warranty.whatHaveReady')}</h2>
-            <ul className="list-disc space-y-2.5 pl-5 text-[15px] leading-relaxed text-slate-700 marker:text-[#007DA5]">
+            <ul className="list-disc space-y-2.5 pl-5 text-[15px] leading-relaxed text-ink marker:text-brand">
               {checklist.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h3 className="text-base font-bold text-[#102B3B]">{t('warranty.reachSupportDirectly')}</h3>
-              <div className="mt-2 text-sm font-semibold text-[#007DA5]">
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="text-base font-bold text-heading">{t('warranty.reachSupportDirectly')}</h3>
+              <div className="mt-2 text-sm font-semibold text-brand">
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center gap-2.5 hover:underline">
                   <MessageCircle className="h-4 w-4 shrink-0 text-[#25D366]" aria-hidden="true" />
                   WhatsApp {whatsappDisplay}
@@ -188,7 +188,7 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
               </div>
             </div>
 
-            <p className="text-sm leading-relaxed text-slate-600">
+            <p className="text-sm leading-relaxed text-ink-soft">
               {t('warranty.preventiveMaintenancePostWarrantyService')}
             </p>
           </div>
@@ -208,14 +208,14 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
       {faqs.length > 0 && (
         <section className="mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
           <h2 className={h2}>{t('warranty.frequentlyAskedQuestions')}</h2>
-          <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+          <div className="mt-6 divide-y divide-line border-y border-line">
             {faqs.map((faq) => (
               <details key={faq.id} className="group">
-                <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold text-[#102B3B] [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold text-heading [&::-webkit-details-marker]:hidden">
                   {pick(faq.questionFr, faq.questionEn, loc)}
-                  <ChevronDown className="h-5 w-5 shrink-0 text-[#007DA5] transition-transform group-open:rotate-180" aria-hidden="true" />
+                  <ChevronDown className="h-5 w-5 shrink-0 text-brand transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
-                <p className="pb-5 text-[15px] leading-relaxed text-slate-600">{pick(faq.answerFr, faq.answerEn, loc)}</p>
+                <p className="pb-5 text-[15px] leading-relaxed text-ink-soft">{pick(faq.answerFr, faq.answerEn, loc)}</p>
               </details>
             ))}
           </div>

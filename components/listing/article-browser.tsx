@@ -32,8 +32,8 @@ interface ArticleBrowserProps {
 }
 
 const FIELD =
-  'min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2.5 text-base text-[#102B3B] placeholder:text-slate-500 focus:border-[#007DA5] focus:outline-none focus:ring-2 focus:ring-[#007DA5]/20 sm:text-sm';
-const LABEL = 'mb-1.5 block text-[13px] font-semibold text-slate-700';
+  'min-h-[44px] w-full rounded-xl border border-line-strong bg-surface py-2.5 text-base text-heading placeholder:text-ink-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm';
+const LABEL = 'mb-1.5 block text-[13px] font-semibold text-ink';
 
 /** Full article list with search, category, period and sort controls. */
 export function ArticleBrowser({ items, categories, initialCategory = '', initialQuery = '' }: ArticleBrowserProps) {
@@ -79,13 +79,13 @@ export function ArticleBrowser({ items, categories, initialCategory = '', initia
     <div className="space-y-8">
       <section
         aria-label={t('articles.articleSearchFilters')}
-        className="space-y-5 rounded-2xl border border-slate-200/90 bg-[#f8fbfd] p-5 sm:p-6"
+        className="space-y-5 rounded-2xl border border-line/90 bg-soft p-5 sm:p-6"
       >
         <div className="grid items-end gap-4 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <label htmlFor="articles-search" className={LABEL}>{t('articles.searchArticles')}</label>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
               <input
                 id="articles-search"
                 type="search"
@@ -100,7 +100,7 @@ export function ArticleBrowser({ items, categories, initialCategory = '', initia
           <div className="lg:col-span-3">
             <label htmlFor="articles-sort" className={LABEL}>{t('articles.sortDate')}</label>
             <div className="relative">
-              <ArrowUpDown className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+              <ArrowUpDown className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
               <select
                 id="articles-sort"
                 value={oldestFirst ? 'oldest' : 'newest'}
@@ -124,7 +124,7 @@ export function ArticleBrowser({ items, categories, initialCategory = '', initia
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 border-t border-slate-200/80 pt-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 border-t border-line/80 pt-4 sm:flex-row sm:items-center">
           <div role="group" aria-label={t('articles.filterCategory')} className="flex flex-wrap gap-2">
             {[{ key: '', label: t('articles.all') }, ...categories].map((c) => (
               <button
@@ -135,7 +135,7 @@ export function ArticleBrowser({ items, categories, initialCategory = '', initia
                 className={`min-h-[40px] rounded-xl border px-4 py-2 text-sm font-semibold transition-colors ${
                   c.key === category
                     ? 'border-[#007DA5] bg-[#007DA5] text-white'
-                    : 'border-slate-200 bg-white text-[#102B3B] hover:border-[#007DA5] hover:text-[#007DA5]'
+                    : 'border-line bg-surface text-heading hover:border-brand hover:text-brand'
                 }`}
               >
                 {c.label}
@@ -143,9 +143,9 @@ export function ArticleBrowser({ items, categories, initialCategory = '', initia
             ))}
           </div>
           <div className="flex shrink-0 items-center gap-4 text-sm">
-            <span role="status" className="font-medium tabular-nums text-slate-600">{count}</span>
+            <span role="status" className="font-medium tabular-nums text-ink-soft">{count}</span>
             {filtered && (
-              <button type="button" onClick={reset} className="inline-flex min-h-[36px] items-center gap-1.5 font-bold text-[#007DA5] hover:underline">
+              <button type="button" onClick={reset} className="inline-flex min-h-[36px] items-center gap-1.5 font-bold text-brand hover:underline">
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 {t('articles.reset')}
               </button>
@@ -159,9 +159,9 @@ export function ArticleBrowser({ items, categories, initialCategory = '', initia
       </section>
 
       {results.length === 0 ? (
-        <div className="space-y-2 rounded-2xl border border-slate-200/90 bg-[#f8fbfd] p-10 text-center">
-          <p className="text-lg font-bold text-[#102B3B]">{t('articles.noArticlesMatchTheseCriteria')}</p>
-          <p className="text-sm text-slate-600">
+        <div className="space-y-2 rounded-2xl border border-line/90 bg-soft p-10 text-center">
+          <p className="text-lg font-bold text-heading">{t('articles.noArticlesMatchTheseCriteria')}</p>
+          <p className="text-sm text-ink-soft">
             {t('articles.widenDatesChangeSearchReset')}
           </p>
         </div>
@@ -171,11 +171,11 @@ export function ArticleBrowser({ items, categories, initialCategory = '', initia
           {results.map((a) => (
             <article
               key={a.id}
-              className={`group overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-shadow hover:shadow-md ${
+              className={`group overflow-hidden rounded-2xl border border-line/90 bg-surface shadow-xs transition-shadow hover:shadow-md ${
                 wide ? 'grid md:grid-cols-12' : 'flex flex-col'
               }`}
             >
-              <Link href={a.href} tabIndex={-1} aria-hidden="true" className={`relative block aspect-[16/10] overflow-hidden bg-[#e3f0f7] ${wide ? 'md:col-span-4 md:aspect-auto md:min-h-[240px]' : ''}`}>
+              <Link href={a.href} tabIndex={-1} aria-hidden="true" className={`relative block aspect-[16/10] overflow-hidden bg-accent ${wide ? 'md:col-span-4 md:aspect-auto md:min-h-[240px]' : ''}`}>
                 {a.image && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -194,30 +194,30 @@ export function ArticleBrowser({ items, categories, initialCategory = '', initia
                     {a.categories.map((c, i) => (
                       <span key={c.key} className="flex items-center gap-2">
                         {i > 0 && <span aria-hidden="true" className="text-slate-300">/</span>}
-                        <button type="button" onClick={() => selectCategory(c.key)} className="font-bold uppercase tracking-wider text-[#007DA5] hover:underline">
+                        <button type="button" onClick={() => selectCategory(c.key)} className="font-bold uppercase tracking-wider text-brand hover:underline">
                           {c.label}
                         </button>
                       </span>
                     ))}
                     <span aria-hidden="true" className="text-slate-300">·</span>
-                    <time dateTime={a.date} className="font-medium text-slate-600">{a.dateLabel}</time>
+                    <time dateTime={a.date} className="font-medium text-ink-soft">{a.dateLabel}</time>
                   </div>
-                  <h2 className={`text-balance text-xl font-bold leading-snug text-[#102B3B] transition-colors group-hover:text-[#007DA5] ${wide ? 'md:text-2xl' : ''}`}>
+                  <h2 className={`text-balance text-xl font-bold leading-snug text-heading transition-colors group-hover:text-brand ${wide ? 'md:text-2xl' : ''}`}>
                     <Link href={a.href}>{a.title}</Link>
                   </h2>
-                  <p className="text-sm leading-relaxed text-slate-600">{a.subtitle}</p>
+                  <p className="text-sm leading-relaxed text-ink-soft">{a.subtitle}</p>
                   {a.thumbs.length > 0 && (
                     <div className="flex gap-2 pt-1">
                       {a.thumbs.map((src) => (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img key={src} src={src} alt="" loading="lazy" className="h-12 w-12 rounded-lg border border-slate-200 object-cover object-top" />
+                        <img key={src} src={src} alt="" loading="lazy" className="h-12 w-12 rounded-lg border border-line object-cover object-top" />
                       ))}
                     </div>
                   )}
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-                  <span className="text-[13px] font-medium text-slate-600">{a.meta}</span>
-                  <Link href={a.href} aria-label={`${t('articles.readArticle')} : ${a.title}`} className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-bold text-[#007DA5] hover:underline">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft pt-4">
+                  <span className="text-[13px] font-medium text-ink-soft">{a.meta}</span>
+                  <Link href={a.href} aria-label={`${t('articles.readArticle')} : ${a.title}`} className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-bold text-brand hover:underline">
                     {t('articles.readArticle')}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
@@ -226,14 +226,14 @@ export function ArticleBrowser({ items, categories, initialCategory = '', initia
             </article>
           ))}
         </div>
-        <div className="flex flex-col items-center gap-2 pt-2 text-center text-sm text-slate-600">
+        <div className="flex flex-col items-center gap-2 pt-2 text-center text-sm text-ink-soft">
           <p>
             {narrowed
               ? t('articles.endResultsTheseFilters')
               : t('articles.youHaveReachedEndArticles')}
           </p>
           {narrowed && (
-            <button type="button" onClick={reset} className="min-h-[36px] font-bold text-[#007DA5] hover:underline">
+            <button type="button" onClick={reset} className="min-h-[36px] font-bold text-brand hover:underline">
               {t('articles.viewAllArticles', { count: items.length })}
             </button>
           )}

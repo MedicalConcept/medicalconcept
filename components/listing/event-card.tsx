@@ -24,11 +24,11 @@ export function EventCard({
   const type = pick(e.typeFr, e.typeEn, locale);
   const description = pick(e.descriptionFr, e.descriptionEn, locale);
   const className =
-    'group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-shadow';
+    'group flex flex-col overflow-hidden rounded-2xl border border-line/90 bg-surface shadow-xs transition-shadow';
 
   const content = (
     <>
-      <div className="aspect-[16/10] overflow-hidden bg-[#e2edf4]">
+      <div className="aspect-[16/10] overflow-hidden bg-accent">
         {e.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -40,19 +40,19 @@ export function EventCard({
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-[#007DA5]/30">
+          <div className="flex h-full items-center justify-center text-brand/30">
             <CalendarDays className="h-12 w-12" aria-hidden="true" />
           </div>
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#007DA5]">
+        <p className="text-xs font-bold uppercase tracking-wider text-brand">
           {[date, type].filter(Boolean).join(' · ')}
         </p>
-        <h3 className="mt-2 text-base font-bold leading-snug text-[#102B3B] sm:text-lg">{title}</h3>
-        {description && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">{description}</p>}
+        <h3 className="mt-2 text-base font-bold leading-snug text-heading sm:text-lg">{title}</h3>
+        {description && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-soft">{description}</p>}
         {e.article && (
-          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-[#007DA5] group-hover:underline">
+          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-brand group-hover:underline">
             {t('events.learnMore')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </span>

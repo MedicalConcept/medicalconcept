@@ -40,8 +40,8 @@ export function SolutionsExplorer({ items, recommendedPrefix }: Props) {
 
   return (
     <>
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200/80 pb-2 sm:flex-row sm:items-center">
-        <div className="flex w-full flex-wrap items-center gap-1.5 rounded-xl bg-slate-100 p-1.5 sm:w-fit">
+      <div className="flex flex-col justify-between gap-4 border-b border-line/80 pb-2 sm:flex-row sm:items-center">
+        <div className="flex w-full flex-wrap items-center gap-1.5 rounded-xl bg-muted p-1.5 sm:w-fit">
           {SECTOR_TABS.map((id) => (
             <button
               key={id}
@@ -49,8 +49,8 @@ export function SolutionsExplorer({ items, recommendedPrefix }: Props) {
               onClick={() => setFilter(id)}
               className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-[13px] font-semibold transition-colors sm:flex-none sm:text-sm ${
                 filter === id
-                  ? 'bg-white text-[#102B3B] shadow-xs'
-                  : 'text-slate-600 hover:text-[#102B3B]'
+                  ? 'bg-surface text-heading shadow-xs'
+                  : 'text-ink-soft hover:text-heading'
               }`}
             >
               {t(`solutions.sectors.${id}`)}
@@ -59,7 +59,7 @@ export function SolutionsExplorer({ items, recommendedPrefix }: Props) {
           ))}
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[13px] font-medium tabular-nums text-slate-600">
+          <span className="text-[13px] font-medium tabular-nums text-ink-soft">
             {t('solutions.shown', { count: filtered.length })}
           </span>
           <GridViewToggle value={cols} onChange={setCols} />
@@ -70,13 +70,13 @@ export function SolutionsExplorer({ items, recommendedPrefix }: Props) {
         {filtered.map((item) => (
           <article
             key={item.id}
-            className={`group flex overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-200 hover:border-[#007DA5]/40 hover:shadow-md ${
+            className={`group flex overflow-hidden rounded-2xl border border-line/90 bg-surface shadow-xs transition-all duration-200 hover:border-[#007DA5]/40 hover:shadow-md ${
               cols === 1 ? 'flex-col md:flex-row' : 'flex-col'
             }`}
           >
             <Link
               href={item.href}
-              className={`relative block aspect-[16/10] overflow-hidden bg-slate-100 ${
+              className={`relative block aspect-[16/10] overflow-hidden bg-muted ${
                 cols === 1 ? 'md:aspect-auto md:w-2/5 md:self-stretch' : ''
               }`}
             >
@@ -106,37 +106,37 @@ export function SolutionsExplorer({ items, recommendedPrefix }: Props) {
 
             <div className="flex flex-1 flex-col justify-between space-y-5 p-6">
               <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs text-slate-500">
-                  <span className="truncate font-semibold text-[#007DA5]">{item.sectorLabel}</span>
+                <div className="flex items-center gap-2 text-xs text-ink-muted">
+                  <span className="truncate font-semibold text-brand">{item.sectorLabel}</span>
                   <span aria-hidden="true">·</span>
                   <span className="shrink-0 tabular-nums">{item.brandsLabel}</span>
                 </div>
 
-                <h2 className="text-xl font-extrabold text-[#102B3B] transition-colors group-hover:text-[#007DA5]">
+                <h2 className="text-xl font-extrabold text-heading transition-colors group-hover:text-brand">
                   <Link href={item.href}>{item.title}</Link>
                 </h2>
 
-                <p className="line-clamp-3 text-sm leading-relaxed text-slate-600">{item.summary}</p>
+                <p className="line-clamp-3 text-sm leading-relaxed text-ink-soft">{item.summary}</p>
 
                 <ul className="space-y-1.5 pt-1">
                   {item.highlights.map((hl, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-[13px] text-slate-700">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#007DA5]" />
+                    <li key={idx} className="flex items-start gap-2 text-[13px] text-ink">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                       <span>{hl}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="space-y-3 border-t border-slate-100 pt-4">
+              <div className="space-y-3 border-t border-line-soft pt-4">
                 {item.recommendedBrands.length > 0 && (
-                  <div className="text-[13px] text-slate-600">
-                    <span className="font-semibold text-slate-800">{recommendedPrefix}</span>
+                  <div className="text-[13px] text-ink-soft">
+                    <span className="font-semibold text-ink-strong">{recommendedPrefix}</span>
                     <span>
                       {item.recommendedBrands.map((b, idx) => (
                         <span key={b.id}>
                           {idx > 0 && ' · '}
-                          <Link href={b.href} className="transition-colors hover:text-[#007DA5] hover:underline">
+                          <Link href={b.href} className="transition-colors hover:text-brand hover:underline">
                             {b.name}
                           </Link>
                         </span>

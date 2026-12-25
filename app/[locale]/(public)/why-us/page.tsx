@@ -127,7 +127,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
   ];
 
   return (
-    <div className="bg-white min-h-screen text-[#102B3B]">
+    <div className="bg-surface min-h-screen text-heading">
       {/* Hero */}
       <PageHero
         badge={heroBadge}
@@ -143,7 +143,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
       {bodyHtml && (
         <section className="py-10 px-4 md:px-8 max-w-7xl mx-auto">
           <div
-            className="prose prose-slate max-w-none bg-[#f8fafc] rounded-2xl border border-slate-200/80 p-6 sm:p-8"
+            className="prose prose-slate max-w-none bg-soft rounded-2xl border border-line/80 p-6 sm:p-8"
             dangerouslySetInnerHTML={{ __html: bodyHtml }}
           />
         </section>
@@ -151,7 +151,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
 
       {/* Six reasons */}
       <section className="py-14 md:py-16 px-4 md:px-8 max-w-7xl mx-auto overflow-hidden">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B3B] mb-8">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-heading mb-8">
           {t('whyUs.sixReasonsChooseUs')}
         </h2>
 
@@ -159,7 +159,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
           {reasons.map((r) => (
             <div
               key={r.title}
-              className="bg-[#f8fafc] p-6 sm:p-7 rounded-2xl border-t-4 border-[#007DA5] shadow-xs group hover:shadow-md hover:bg-white transition-all duration-300 flex flex-col justify-between"
+              className="bg-soft p-6 sm:p-7 rounded-2xl border-t-4 border-brand shadow-xs group hover:shadow-md hover:bg-surface transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -168,8 +168,8 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
                   alt={r.title}
                   className="w-14 h-14 sm:w-16 sm:h-16 object-contain mb-4 group-hover:scale-105 transition-transform duration-300 drop-shadow-sm"
                 />
-                <h3 className="text-base sm:text-lg font-bold text-[#102B3B] mb-2">{r.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{r.text}</p>
+                <h3 className="text-base sm:text-lg font-bold text-heading mb-2">{r.title}</h3>
+                <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">{r.text}</p>
               </div>
             </div>
           ))}
@@ -177,9 +177,9 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Process steps */}
-      <section className="bg-[#f0f6fa] py-14 md:py-16 overflow-hidden">
+      <section className="bg-tint py-14 md:py-16 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B3B] mb-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-heading mb-8">
             {t('whyUs.fromFirstInquiryOngoingSupport')}
           </h2>
 
@@ -187,12 +187,12 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
             {steps.map((s, i) => (
               <div
                 key={s.title}
-                className="bg-white/80 p-5 rounded-xl border border-slate-200/60 shadow-xs flex flex-col justify-between"
+                className="bg-surface/80 p-5 rounded-xl border border-line/60 shadow-xs flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-2xl font-black text-[#007DA5] block mb-2">{i + 1}</span>
-                  <h3 className="text-sm font-bold text-[#102B3B] mb-2">{s.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{s.text}</p>
+                  <span className="text-2xl font-black text-brand block mb-2">{i + 1}</span>
+                  <h3 className="text-sm font-bold text-heading mb-2">{s.title}</h3>
+                  <p className="text-xs text-ink-soft leading-relaxed">{s.text}</p>
                 </div>
               </div>
             ))}
@@ -204,37 +204,37 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
       <section className="py-14 md:py-16 px-4 md:px-8 max-w-7xl mx-auto overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#007DA5] tracking-tight mb-1">
+            <div className="text-3xl sm:text-4xl font-extrabold text-brand tracking-tight mb-1">
               <AnimatedCounter end={foundedYear} start={2000} duration={1800} />
             </div>
-            <div className="text-xs sm:text-sm text-slate-600 font-medium">
+            <div className="text-xs sm:text-sm text-ink-soft font-medium">
               {t('whyUs.yearMedicalConceptWasFounded')}
             </div>
           </div>
 
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#007DA5] tracking-tight mb-1">
+            <div className="text-3xl sm:text-4xl font-extrabold text-brand tracking-tight mb-1">
               <AnimatedCounter end={officialBrands} duration={1800} />
             </div>
-            <div className="text-xs sm:text-sm text-slate-600 font-medium">
+            <div className="text-xs sm:text-sm text-ink-soft font-medium">
               {t('whyUs.exclusiveInternationalBrands')}
             </div>
           </div>
 
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#007DA5] tracking-tight mb-1">
+            <div className="text-3xl sm:text-4xl font-extrabold text-brand tracking-tight mb-1">
               <AnimatedCounter end={50} suffix="+" duration={1800} />
             </div>
-            <div className="text-xs sm:text-sm text-slate-600 font-medium">
+            <div className="text-xs sm:text-sm text-ink-soft font-medium">
               {t('whyUs.inbodyAnalyzersInstalledSince2023')}
             </div>
           </div>
 
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#007DA5] tracking-tight mb-1">
+            <div className="text-3xl sm:text-4xl font-extrabold text-brand tracking-tight mb-1">
               <AnimatedCounter end={50} duration={1800} />
             </div>
-            <div className="text-xs sm:text-sm text-slate-600 font-medium">
+            <div className="text-xs sm:text-sm text-ink-soft font-medium">
               {t('whyUs.congressesTradeShowsEventsSince')}
             </div>
           </div>
@@ -243,7 +243,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
         <div>
           <Link
             href="/testimonials"
-            className="inline-flex items-center text-xs sm:text-sm font-semibold text-[#007DA5] hover:underline gap-1"
+            className="inline-flex items-center text-xs sm:text-sm font-semibold text-brand hover:underline gap-1"
           >
             {t('whyUs.viewClientTestimonials')}
           </Link>

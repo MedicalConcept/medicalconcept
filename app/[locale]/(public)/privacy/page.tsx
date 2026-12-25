@@ -46,12 +46,12 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
     >
       {/* Section 1: Responsable du traitement */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('privacy.dataController')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('privacy.rueTaiebMhiri2050', { legalName: settings?.legalName || 'Medical Concept SARL' })}
-          <a href={`mailto:${email}`} className="text-[#007DA5] hover:underline font-medium">
+          <a href={`mailto:${email}`} className="text-brand hover:underline font-medium">
             {email}
           </a>
           .
@@ -60,24 +60,24 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
       {/* Section 2: Cadre légal */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('privacy.legalFramework')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('privacy.weProcessPersonalDataAccordance')}
         </p>
       </div>
 
       {/* Section 3: Données collectées */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('privacy.dataWeCollect')}
         </h2>
-        <div className="text-sm sm:text-[15px] text-slate-700 leading-relaxed space-y-2">
+        <div className="text-sm sm:text-[15px] text-ink leading-relaxed space-y-2">
           <p>
             {t('privacy.viaFormsFullNamePhone')}
           </p>
-          <p className="font-medium text-[#102B3B]">
+          <p className="font-medium text-heading">
             {t('privacy.pleaseDoNotSendUs')}
           </p>
         </div>
@@ -85,10 +85,10 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
       {/* Section 4: Pourquoi nous les utilisons */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('privacy.whyWeUseData')}
         </h2>
-        <ul className="list-disc pl-5 text-sm sm:text-[15px] text-slate-700 leading-relaxed space-y-1.5">
+        <ul className="list-disc pl-5 text-sm sm:text-[15px] text-ink leading-relaxed space-y-1.5">
           <li>
             {t('privacy.callYouBackRespondDemonstration')}
           </li>
@@ -100,52 +100,52 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
       {/* Section 5: Qui y a accès */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('privacy.whoHasAccess')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('privacy.medicalConceptTeamHostingProvider')}
         </p>
       </div>
 
       {/* Section 6: Durée de conservation */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('privacy.dataRetention')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('privacy.contactInquiriesRetained3Years')}
         </p>
       </div>
 
       {/* Section 7: Cookies */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('privacy.cookies')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('privacy.thisWebsiteUsesNoAdvertising')}
         </p>
       </div>
 
       {/* Section 8: Sécurité */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('privacy.security')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('privacy.thisWebsiteUsesEncryptedConnection')}
         </p>
       </div>
 
       {/* Section 9: Vos droits */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('privacy.rights')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('privacy.youMayRequestAccessRectification')}
-          <a href={`mailto:${email}`} className="text-[#007DA5] hover:underline font-medium">
+          <a href={`mailto:${email}`} className="text-brand hover:underline font-medium">
             {email}
           </a>
           {t('privacy.weRespondWithin30Days')}

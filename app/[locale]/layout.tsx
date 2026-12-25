@@ -3,6 +3,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { ThemeScript } from "@/components/common/theme-script";
 import { manrope, plusJakarta } from "../brand-fonts";
 import "../globals.css";
 
@@ -47,9 +48,11 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      suppressHydrationWarning
       className={`${plusJakarta.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-slate-900">
+      <head><ThemeScript /></head>
+      <body className="min-h-full flex flex-col bg-background text-ink-strong">
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>

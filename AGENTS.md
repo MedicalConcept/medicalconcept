@@ -41,9 +41,9 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 ## Project notes
 
-### Deferred: dark mode
+### Light and dark themes
 
-Decided against dark mode for now (light-only B2B medical site, matching legacy). If ever requested, scope it as a `prefers-color-scheme`-only pass on header/footer chrome first — full `dark:` coverage across all page types is a large job. The create-next-app dark-mode block in `globals.css` was already removed.
+Both exist on the public site and the private area. Use the named colours of `app/globals.css` (`bg-surface`, `text-ink`, `border-line`, `text-brand`...), never `bg-white` or `text-slate-*` for normal content. Keep fixed white only behind logos and product photos.
 
 ### Known pending items
 

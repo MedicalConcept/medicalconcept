@@ -57,12 +57,12 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
     .filter((a) => a.active !== false && a.url)
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
-  const h2 = 'text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl';
+  const h2 = 'text-2xl font-extrabold tracking-tight text-heading sm:text-3xl';
   const moreLink =
-    'inline-flex min-h-[36px] shrink-0 items-center gap-1.5 text-sm font-semibold text-[#007DA5] hover:underline';
+    'inline-flex min-h-[36px] shrink-0 items-center gap-1.5 text-sm font-semibold text-brand hover:underline';
 
   return (
-    <div className="bg-white">
+    <div className="bg-surface">
       <PageHero
         badge={
           pick(page?.heroBadgeFr, page?.heroBadgeEn, loc) ||
@@ -98,7 +98,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 
       {/* Events */}
       {events.length > 0 && (
-        <section className="bg-[#f0f6fa] py-12 sm:py-16">
+        <section className="bg-tint py-12 sm:py-16">
           <div className="mx-auto max-w-7xl space-y-6 px-4 md:px-8">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <h2 className={h2}>
@@ -125,12 +125,12 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       {/* Social accounts */}
       {socials.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-12 sm:py-16 md:px-8">
-          <div className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-200/80 bg-[#f8fafc] p-6 sm:p-8 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-5 rounded-2xl border border-line/80 bg-soft p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="space-y-1">
-              <h2 className="text-lg font-bold text-[#102B3B]">
+              <h2 className="text-lg font-bold text-heading">
                 {t('blog.followUsSocialMedia')}
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-ink-soft">
                 {t('blog.demosTrainingsInstallationsAcrossTunisia')}
               </p>
             </div>
@@ -141,11 +141,11 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                   href={a.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#102B3B] transition-colors hover:border-[#007DA5] hover:text-[#007DA5]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-heading transition-colors hover:border-brand hover:text-brand"
                 >
                   <SocialIcon id={a.id} />
                   {a.label}
-                  <span className="font-medium text-slate-500">{a.handle}</span>
+                  <span className="font-medium text-ink-muted">{a.handle}</span>
                 </a>
               ))}
             </div>

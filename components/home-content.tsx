@@ -160,11 +160,11 @@ function BrandsSection({
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
       <div className="mb-8 max-w-3xl">
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl">
+        <h2 className="text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
           {pick(section?.titleFr, section?.titleEn, locale) ||
             (t('home.sevenBrands'))}
         </h2>
-        <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-2 text-sm font-medium leading-relaxed text-ink-soft sm:text-base">
           {pick(section?.subtitleFr, section?.subtitleEn, locale) ||
             (t('home.exploreFullPortfolioBelowComplete'))}
         </p>
@@ -184,20 +184,20 @@ function BrandsSection({
             <Link
               key={card.id}
               href={linkFor(card)}
-              className="group flex min-h-[160px] flex-col justify-between rounded-xl bg-[#f2f7fa] p-5 transition-all duration-200 hover:bg-[#eaf3f8] active:scale-[0.99] sm:p-6"
+              className="group flex min-h-[160px] flex-col justify-between rounded-xl bg-tint p-5 transition-all duration-200 hover:bg-accent active:scale-[0.99] sm:p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-base font-bold text-[#102B3B] transition-colors group-hover:text-[#007DA5] sm:text-[17px]">
+                  <h3 className="text-base font-bold text-heading transition-colors group-hover:text-brand sm:text-[17px]">
                     {pick(card.titleFr, card.titleEn, locale)}
                   </h3>
                   {country && <CountryFlag country={country} />}
                 </div>
                 {description && (
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{description}</p>
                 )}
               </div>
-              <div className="mt-4 flex items-center pt-3 text-sm font-semibold text-[#007DA5] transition-transform group-hover:translate-x-0.5">
+              <div className="mt-4 flex items-center pt-3 text-sm font-semibold text-brand transition-transform group-hover:translate-x-0.5">
                 <span>
                   {pick(card.ctaLabelFr, card.ctaLabelEn, locale) ||
                     (t('home.discover'))} →
@@ -226,11 +226,11 @@ function ProfessionsSection({
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
       <div className="mb-8 max-w-3xl">
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl">
+        <h2 className="text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
           {pick(section?.titleFr, section?.titleEn, locale) ||
             (t('home.selectSpecialty'))}
         </h2>
-        <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-2 text-sm font-medium leading-relaxed text-ink-soft sm:text-base">
           {pick(section?.subtitleFr, section?.subtitleEn, locale) ||
             (t('home.chooseFieldDiscoverEquipmentTailored'))}
         </p>
@@ -241,19 +241,19 @@ function ProfessionsSection({
           <Link
             key={card.id}
             href={linkFor(card)}
-            className="group flex min-h-[170px] flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-200 hover:border-[#007DA5] hover:shadow-md active:scale-[0.99] sm:p-6"
+            className="group flex min-h-[170px] flex-col justify-between rounded-xl border border-line/80 bg-surface p-5 shadow-sm transition-all duration-200 hover:border-brand hover:shadow-md active:scale-[0.99] sm:p-6"
           >
             <div>
-              <h3 className="text-base font-bold text-[#102B3B] transition-colors group-hover:text-[#007DA5] sm:text-[17px]">
+              <h3 className="text-base font-bold text-heading transition-colors group-hover:text-brand sm:text-[17px]">
                 {pick(card.titleFr, card.titleEn, locale)}
               </h3>
               {pick(card.subtitleFr, card.subtitleEn, locale) && (
-                <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600">
+                <p className="mt-2 text-sm font-medium leading-relaxed text-ink-soft">
                   {pick(card.subtitleFr, card.subtitleEn, locale)}
                 </p>
               )}
             </div>
-            <div className="mt-4 flex items-center pt-3 text-sm font-semibold text-[#007DA5] transition-transform group-hover:translate-x-0.5">
+            <div className="mt-4 flex items-center pt-3 text-sm font-semibold text-brand transition-transform group-hover:translate-x-0.5">
               <span>
                 {pick(card.ctaLabelFr, card.ctaLabelEn, locale) ||
                   (t('common.viewSolutions'))} →
@@ -300,22 +300,22 @@ function Partners({ hp, locale }: { hp: Json; locale: AppLocale }) {
   if (!logos.length) return null;
   const ctaUrl = section.ctaUrl || '/temoignages';
   return (
-    <section className="relative overflow-hidden border-b border-slate-200/60 bg-[#F8FAFC] py-12 sm:py-16">
+    <section className="relative overflow-hidden border-b border-line/60 bg-soft py-12 sm:py-16">
       <div className="mx-auto mb-8 flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-end md:px-8">
         <div>
-          <div className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-sky-100/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#007DA5]">
+          <div className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-sky-100/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">
             <Building className="h-3.5 w-3.5" />
             <span>
               {pick(section.badgeFr, section.badgeEn, locale) ||
                 (t('common.testimonials'))}
             </span>
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl md:text-4xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-heading sm:text-3xl md:text-4xl">
             {pick(section.titleFr, section.titleEn, locale) ||
               (t('common.theyTrustUs'))}
           </h2>
           {pick(section.subtitleFr, section.subtitleEn, locale) && (
-            <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-slate-600 md:text-base">
+            <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-ink-soft md:text-base">
               {pick(section.subtitleFr, section.subtitleEn, locale)}
             </p>
           )}
@@ -324,7 +324,7 @@ function Partners({ hp, locale }: { hp: Json; locale: AppLocale }) {
         <div className="w-full shrink-0 sm:w-auto">
           <CmsLink
             href={localizePath(ctaUrl, locale)}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#007DA5] bg-white px-5 py-2.5 text-sm font-semibold text-[#007DA5] shadow-xs transition-all duration-300 hover:bg-[#007DA5] hover:text-white group sm:w-auto"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-brand bg-surface px-5 py-2.5 text-sm font-semibold text-brand shadow-xs transition-all duration-300 hover:bg-[#007DA5] hover:text-white group sm:w-auto"
           >
             <span>
               {pick(section.ctaLabelFr, section.ctaLabelEn, locale) ||
@@ -345,16 +345,16 @@ function Testimonials({ hp, locale }: { hp: Json; locale: AppLocale }) {
   const items = (hp.testimonials ?? []).filter(active);
   if (!items.length) return null;
   return (
-    <section id="references" className="scroll-mt-20 bg-slate-50 py-12 md:py-16">
+    <section id="references" className="scroll-mt-20 bg-soft py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <h2 className="text-center text-2xl font-bold text-[#102B3B] md:text-3xl">
+        <h2 className="text-center text-2xl font-bold text-heading md:text-3xl">
           {pick(hp.testimonialsHeader?.titleFr, hp.testimonialsHeader?.titleEn, locale) ||
             (t('home.whatPartnersSay'))}
         </h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {items.slice(0, 6).map((t: Json) => (
-            <figure key={t.id} className="rounded-xl border border-slate-100 bg-white p-6 shadow-sm">
-              <blockquote className="text-sm leading-relaxed text-slate-600">
+            <figure key={t.id} className="rounded-xl border border-line-soft bg-surface p-6 shadow-sm">
+              <blockquote className="text-sm leading-relaxed text-ink-soft">
                 “{pick(t.quoteFr, t.quoteEn, locale)}”
               </blockquote>
               <figcaption className="mt-4 flex items-center gap-3">
@@ -369,8 +369,8 @@ function Testimonials({ hp, locale }: { hp: Json; locale: AppLocale }) {
                   {t.initials || '—'}
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold text-[#102B3B]">{pick(t.name, t.nameEn, locale)}</span>
-                  <span className="block text-xs text-slate-500">
+                  <span className="block text-sm font-semibold text-heading">{pick(t.name, t.nameEn, locale)}</span>
+                  <span className="block text-xs text-ink-muted">
                     {pick(t.roleFr, t.roleEn, locale)}
                     {t.specialtyFr ? ` — ${pick(t.specialtyFr, t.specialtyEn, locale)}` : ''}
                   </span>
@@ -382,7 +382,7 @@ function Testimonials({ hp, locale }: { hp: Json; locale: AppLocale }) {
         <div className="mt-8 text-center">
           <Link
             href="/testimonials"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#007DA5] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
           >
             {t('home.viewAllTestimonials')}
             <ArrowRight className="h-4 w-4" />
@@ -398,13 +398,13 @@ function News({ hp, locale }: { hp: Json; locale: AppLocale }) {
   const cards = (section.featuredCards ?? []).filter(active).sort(byOrder);
   if (!cards.length) return null;
   return (
-    <section className="overflow-hidden border-b border-slate-200/60 bg-[#F4F8FA] py-10 md:py-12">
+    <section className="overflow-hidden border-b border-line/60 bg-soft py-10 md:py-12">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
       <div className="flex items-end justify-between">
-        <h2 className="text-2xl font-bold text-[#102B3B] md:text-3xl">
+        <h2 className="text-2xl font-bold text-heading md:text-3xl">
           {pick(section.titleFr, section.titleEn, locale)}
         </h2>
-        <Link href="/blog" className="text-sm font-medium text-[#007DA5] hover:underline">
+        <Link href="/blog" className="text-sm font-medium text-brand hover:underline">
           {pick(section.viewAllFr, section.viewAllEn, locale)} →
         </Link>
       </div>
@@ -413,7 +413,7 @@ function News({ hp, locale }: { hp: Json; locale: AppLocale }) {
           <Link
             key={card.id}
             href={entityHref('article', card.slug, card.slugEn || card.slug, locale)}
-            className="group overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md"
+            className="group overflow-hidden rounded-xl border border-line-soft bg-surface shadow-sm transition hover:shadow-md"
           >
             {card.imageUrl && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -421,15 +421,15 @@ function News({ hp, locale }: { hp: Json; locale: AppLocale }) {
             )}
             <div className="p-5">
               {pick(card.badgeFr, card.badgeEn, locale) && (
-                <span className="text-xs font-semibold uppercase tracking-wide text-[#007DA5]">
+                <span className="text-xs font-semibold uppercase tracking-wide text-brand">
                   {pick(card.badgeFr, card.badgeEn, locale)}
                 </span>
               )}
-              <h3 className="mt-1 font-semibold leading-snug text-[#102B3B] group-hover:text-[#007DA5]">
+              <h3 className="mt-1 font-semibold leading-snug text-heading group-hover:text-brand">
                 {pick(card.titleFr, card.titleEn, locale)}
               </h3>
               {pick(card.descriptionFr, card.descriptionEn, locale) && (
-                <p className="mt-2 line-clamp-2 text-sm text-slate-500">
+                <p className="mt-2 line-clamp-2 text-sm text-ink-muted">
                   {pick(card.descriptionFr, card.descriptionEn, locale)}
                 </p>
               )}
@@ -490,38 +490,38 @@ function Demo({
         ];
 
   return (
-    <section className="overflow-hidden bg-white py-10 md:py-12">
+    <section className="overflow-hidden bg-surface py-10 md:py-12">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="space-y-5 lg:col-span-5">
             {pick(section.badgeFr, section.badgeEn, locale) && (
-              <div className="text-xs font-extrabold uppercase tracking-wider text-[#007DA5]">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-brand">
                 {pick(section.badgeFr, section.badgeEn, locale)}
               </div>
             )}
 
-            <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-[#102B3B] sm:text-4xl">
+            <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-heading sm:text-4xl">
               {pick(section.titleFr, section.titleEn, locale) ||
                 (t('home.tryEquipmentOwnClinic'))}
             </h2>
-            <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="text-sm leading-relaxed text-ink-soft sm:text-base">
               {pick(section.subtitleFr, section.subtitleEn, locale) ||
                 (t('home.freeDemonstrationClinicLaSoukra'))}
             </p>
 
             {bullets.length > 0 && (
-              <ul className="space-y-2.5 pt-1 text-sm text-slate-700">
+              <ul className="space-y-2.5 pt-1 text-sm text-ink">
                 {bullets.map((b: string, i: number) => (
                   <li key={i} className="flex items-center gap-2.5">
-                    <span className="text-base font-bold leading-none text-slate-900">•</span>
+                    <span className="text-base font-bold leading-none text-ink-strong">•</span>
                     <span>{b}</span>
                   </li>
                 ))}
               </ul>
             )}
 
-            <div className="space-y-2.5 pt-4 text-sm text-slate-700">
-              <div className="font-semibold text-slate-900">
+            <div className="space-y-2.5 pt-4 text-sm text-ink">
+              <div className="font-semibold text-ink-strong">
                 {pick(section.directTitleFr, section.directTitleEn, locale) ||
                   (t('home.reachUsDirectly'))}
               </div>
@@ -531,7 +531,7 @@ function Demo({
                     href={`https://wa.me/${whatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1.5 font-bold text-[#007DA5] hover:underline"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 font-bold text-brand hover:underline"
                   >
                     <MessageCircle className="h-4 w-4 text-[#25D366]" />
                     <span>{whatsappDisplay}</span>
@@ -540,18 +540,18 @@ function Demo({
                 {phoneDisplay && (
                   <a
                     href={`tel:${phoneHref}`}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 font-bold text-[#007DA5] hover:underline"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 font-bold text-brand hover:underline"
                   >
-                    <Phone className="h-4 w-4 text-[#007DA5]" />
+                    <Phone className="h-4 w-4 text-brand" />
                     <span>{phoneDisplay}</span>
                   </a>
                 )}
                 {emailAddress && (
                   <a
                     href={`mailto:${emailAddress}`}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 break-all font-bold text-[#007DA5] hover:underline"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 break-all font-bold text-brand hover:underline"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-[#007DA5]" />
+                    <Mail className="h-4 w-4 shrink-0 text-brand" />
                     <span>{emailAddress}</span>
                   </a>
                 )}

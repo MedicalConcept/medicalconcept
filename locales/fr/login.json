@@ -13,5 +13,11 @@
   "showPassword": "Afficher",
   "hidePassword": "Masquer",
   "showPasswordOf": "Afficher le champ",
-  "hidePasswordOf": "Masquer le champ"
+  "hidePasswordOf": "Masquer le champ",
+  "theme": {
+    "group": "Thème",
+    "light": "Thème clair",
+    "device": "Comme mon appareil",
+    "dark": "Thème sombre"
+  }
 }

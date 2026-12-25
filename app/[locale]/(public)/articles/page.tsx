@@ -67,7 +67,7 @@ export default async function ArticlesPage({ params, searchParams }: { params: P
     <>
       <PageHero
         badge={
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#007DA5]">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand">
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
             {pick(page?.heroBadgeFr, page?.heroBadgeEn, loc) || t('articles.fullLibrary')} · {items.length} publications
           </div>
@@ -80,7 +80,7 @@ export default async function ArticlesPage({ params, searchParams }: { params: P
           { label: t('articles.allArticles') },
         ]}
         aside={
-          <Link href="/blog" className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#007DA5] hover:underline">
+          <Link href="/blog" className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-brand hover:underline">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             {t('articles.backBlog')}
           </Link>

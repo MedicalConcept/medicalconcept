@@ -100,7 +100,7 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
   };
 
   return (
-    <footer className="relative border-t-4 border-[#007DA5] bg-[#182632] text-slate-300">
+    <footer className="relative border-t-4 border-brand bg-[#182632] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-10 md:px-8">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           {/* Col 1: brand */}
@@ -198,7 +198,7 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-700/50 pt-5 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-700/50 pt-5 text-xs text-ink-faint sm:flex-row">
           <p>
             © {year} Medical Concept.{' '}
             {pickL(f.copyrightFr, f.copyrightEn) || (t('footer.allRightsReserved'))}

@@ -35,17 +35,17 @@ export function PageHero({ badge, title, subtitle, crumbs, children, media, even
       <div className="space-y-3">
         {badge &&
           (typeof badge === 'string' ? (
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#007DA5]">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand">
               {badge}
             </div>
           ) : (
             badge
           ))}
-        <h1 className={`${wideTitle ? '' : 'max-w-4xl '}text-balance text-3xl font-extrabold leading-[1.18] tracking-tight text-[#102B3B] sm:text-4xl md:text-[40px]`}>
+        <h1 className={`${wideTitle ? '' : 'max-w-4xl '}text-balance text-3xl font-extrabold leading-[1.18] tracking-tight text-heading sm:text-4xl md:text-[40px]`}>
           {title}
         </h1>
         {subtitle && (
-          <p className="max-w-3xl pt-1 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+          <p className="max-w-3xl pt-1 text-[15px] leading-relaxed text-ink-soft sm:text-base">
             {subtitle}
           </p>
         )}
@@ -56,25 +56,25 @@ export function PageHero({ badge, title, subtitle, crumbs, children, media, even
   );
 
   return (
-    <section className="overflow-x-clip border-b border-slate-200/60 bg-[#f0f6fa] pb-12 pt-8 sm:pb-14">
+    <section className="overflow-x-clip border-b border-line/60 bg-tint pb-12 pt-8 sm:pb-14">
       <div className="mx-auto max-w-7xl space-y-4 px-4 sm:space-y-6 md:px-8">
         {crumbs && crumbs.length > 0 && (
-          <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-600" aria-label="Breadcrumb">
+          <nav className="flex flex-wrap items-center gap-2 text-xs text-ink-soft" aria-label="Breadcrumb">
             {crumbs.map((crumb, i) => {
               const isLast = i === crumbs.length - 1;
               return (
                 <span key={i} className="flex items-center gap-2">
-                  {i > 0 && <span className="text-slate-400">›</span>}
+                  {i > 0 && <span className="text-ink-faint">›</span>}
                   {crumb.href && !isLast ? (
-                    <Link href={crumb.href} className="text-[#007DA5] hover:underline">
+                    <Link href={crumb.href} className="text-brand hover:underline">
                       {crumb.label}
                     </Link>
                   ) : (
                     <span
                       className={
                         isLast
-                          ? 'inline-block max-w-[210px] truncate font-medium text-slate-700 sm:max-w-md'
-                          : 'text-slate-600'
+                          ? 'inline-block max-w-[210px] truncate font-medium text-ink sm:max-w-md'
+                          : 'text-ink-soft'
                       }
                     >
                       {crumb.label}

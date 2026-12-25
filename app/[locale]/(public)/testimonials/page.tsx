@@ -106,7 +106,7 @@ export default async function TestimonialsPage({
     : '';
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       {/* Hero */}
       <PageHero
         badge={heroBadge}
@@ -119,33 +119,33 @@ export default async function TestimonialsPage({
       />
 
       {/* Client logos */}
-      <section aria-label={t('testimonials.clients')} className="border-b border-slate-200/60 bg-[#F8FAFC] py-4">
+      <section aria-label={t('testimonials.clients')} className="border-b border-line/60 bg-soft py-4">
         <LogoMarquee logos={homepage?.partnersSection?.logos} locale={loc} />
       </section>
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-14 space-y-14 overflow-x-clip">
         {bodyHtml && (
           <div
-            className="prose prose-slate max-w-none bg-[#F8FAFC] rounded-2xl border border-slate-200/80 p-6"
+            className="prose prose-slate max-w-none bg-soft rounded-2xl border border-line/80 p-6"
             dangerouslySetInnerHTML={{ __html: bodyHtml }}
           />
         )}
 
         {/* Featured testimonial */}
         {featured && (
-          <figure className="relative bg-[#F8FAFC] border border-slate-200/80 rounded-3xl px-6 py-10 sm:px-12 sm:py-14 overflow-hidden">
-            <Quote className="absolute -top-4 -left-2 w-24 h-24 text-[#007DA5]/10 rotate-180" aria-hidden />
+          <figure className="relative bg-soft border border-line/80 rounded-3xl px-6 py-10 sm:px-12 sm:py-14 overflow-hidden">
+            <Quote className="absolute -top-4 -left-2 w-24 h-24 text-brand/10 rotate-180" aria-hidden />
             <blockquote className="relative max-w-3xl">
-              <p className="text-xl sm:text-2xl font-medium text-[#102B3B] leading-snug tracking-tight">
+              <p className="text-xl sm:text-2xl font-medium text-heading leading-snug tracking-tight">
                 {quoted(featured.quote)}
               </p>
             </blockquote>
             <figcaption className="relative mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-              <span className="font-bold text-[#102B3B]">{featured.name}</span>
-              <span className="text-slate-500">
+              <span className="font-bold text-heading">{featured.name}</span>
+              <span className="text-ink-muted">
                 {featured.byline}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-100 text-[#007DA5] text-[11px] font-bold uppercase tracking-wide">
+              <span className="px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-100 text-brand text-[11px] font-bold uppercase tracking-wide">
                 {featured.category}
               </span>
             </figcaption>
@@ -155,26 +155,26 @@ export default async function TestimonialsPage({
         {/* Testimonial grid — quote-first cards */}
         {rest.length > 0 && (
           <div>
-            <h2 className="text-2xl font-extrabold text-[#102B3B] mb-6">
+            <h2 className="text-2xl font-extrabold text-heading mb-6">
               {t('common.theyTrustUs')}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {rest.map((item, idx) => (
                 <figure
                   key={item.name}
-                  className="bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col shadow-xs hover:shadow-md hover:border-[#007DA5]/40 transition-all duration-300"
+                  className="bg-surface rounded-2xl border border-line/90 p-6 flex flex-col shadow-xs hover:shadow-md hover:border-brand/40 transition-all duration-300"
                 >
-                  <Quote className="w-7 h-7 text-[#007DA5]/30 mb-3" aria-hidden />
+                  <Quote className="w-7 h-7 text-brand/30 mb-3" aria-hidden />
                   <blockquote className="flex-1">
-                    <p className="text-[15px] text-slate-700 leading-relaxed">
+                    <p className="text-[15px] text-ink leading-relaxed">
                       {quoted(item.quote)}
                     </p>
                   </blockquote>
-                  <figcaption className="mt-5 border-t border-slate-100 pt-4">
+                  <figcaption className="mt-5 border-t border-line-soft pt-4">
                     <div className="flex items-start gap-3">
                       {item.avatarUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={item.avatarUrl} alt="" className="h-10 w-10 shrink-0 rounded-full border border-slate-200 object-cover" />
+                        <img src={item.avatarUrl} alt="" className="h-10 w-10 shrink-0 rounded-full border border-line object-cover" />
                       ) : (
                         <span
                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white shadow-sm ${AVATAR_COLORS[idx % AVATAR_COLORS.length]}`}
@@ -184,15 +184,15 @@ export default async function TestimonialsPage({
                         </span>
                       )}
                       <span className="min-w-0">
-                        <span className="block text-sm font-bold leading-snug text-[#102B3B]">{item.name}</span>
-                        <span className="mt-0.5 block text-xs font-semibold text-[#007DA5]">{item.category}</span>
-                        <span className="mt-0.5 block text-xs text-slate-600">{item.byline}</span>
+                        <span className="block text-sm font-bold leading-snug text-heading">{item.name}</span>
+                        <span className="mt-0.5 block text-xs font-semibold text-brand">{item.category}</span>
+                        <span className="mt-0.5 block text-xs text-ink-soft">{item.byline}</span>
                       </span>
                     </div>
                     {item.brands.length > 0 && (
                       <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t('testimonials.brandsUsed')}>
                         {item.brands.map((b) => (
-                          <li key={b} className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600">{b}</li>
+                          <li key={b} className="rounded-full border border-line bg-soft px-2.5 py-0.5 text-xs font-medium text-ink-soft">{b}</li>
                         ))}
                       </ul>
                     )}
@@ -206,12 +206,12 @@ export default async function TestimonialsPage({
         {/* Guarantees */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {guarantees.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-5">
+            <div key={title} className="rounded-xl border border-line/80 bg-soft p-5">
               <div className="mb-1 flex items-center gap-2">
-                <Icon className="h-5 w-5 shrink-0 text-[#007DA5]" aria-hidden />
-                <p className="text-base font-bold text-[#102B3B]">{title}</p>
+                <Icon className="h-5 w-5 shrink-0 text-brand" aria-hidden />
+                <p className="text-base font-bold text-heading">{title}</p>
               </div>
-              <p className="text-[13px] font-medium text-slate-600">{text}</p>
+              <p className="text-[13px] font-medium text-ink-soft">{text}</p>
             </div>
           ))}
         </div>

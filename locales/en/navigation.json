@@ -25,5 +25,9 @@
   "logoHome": "Medical Concept — Home",
   "closeMenu": "Close menu",
   "toggleSolutions": "Toggle solutions submenu",
-  "toggleBrands": "Toggle brands submenu"
+  "toggleBrands": "Toggle brands submenu",
+  "theme": "Theme",
+  "themeLight": "Light theme",
+  "themeDevice": "Same as my device",
+  "themeDark": "Dark theme"
 }

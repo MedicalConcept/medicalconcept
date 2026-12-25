@@ -6,7 +6,7 @@ interface CountryFlagProps {
 /** SVG flag for the countries Medical Concept brands come from. */
 export function CountryFlag({
   country,
-  className = 'w-5 h-5 rounded-full overflow-hidden border border-slate-200/90 shadow-2xs inline-flex items-center justify-center shrink-0 bg-slate-50',
+  className = 'w-5 h-5 rounded-full overflow-hidden border border-line/90 shadow-2xs inline-flex items-center justify-center shrink-0 bg-soft',
 }: CountryFlagProps) {
   const renderSingleFlag = (cName: string, key?: string | number) => {
     switch (cName.trim()) {

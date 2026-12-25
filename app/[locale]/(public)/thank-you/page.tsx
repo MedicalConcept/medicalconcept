@@ -29,7 +29,7 @@ interface Props {
 export default function ThankYouPage(props: Props) {
   // The message depends on ?type=sav, which is only known at request time.
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f4f8fa]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-soft" />}>
       <ThankYouContent {...props} />
     </Suspense>
   );
@@ -83,25 +83,25 @@ async function ThankYouContent({ params, searchParams }: Props) {
     t('thankYou.teamWillCallYouBack');
 
   return (
-    <div className="bg-white min-h-screen">
-      <section className="bg-[#f4f8fa] py-14 sm:py-20 border-b border-slate-200/60 text-center">
+    <div className="bg-surface min-h-screen">
+      <section className="bg-soft py-14 sm:py-20 border-b border-line/60 text-center">
         <div className="max-w-4xl mx-auto px-4 md:px-8 space-y-6">
           <div className="w-14 h-14 rounded-full bg-[#007DA5] text-white flex items-center justify-center mx-auto shadow-sm">
             <Check className="w-7 h-7 text-white stroke-[2.5]" />
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-[40px] font-extrabold text-[#102B3B] tracking-tight leading-tight max-w-2xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl md:text-[40px] font-extrabold text-heading tracking-tight leading-tight max-w-2xl mx-auto">
             {isSav
               ? t('thankYou.thankYouSavTechnicalSupport')
               : defaultTitle}
           </h1>
-          <p className="text-[15px] sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[15px] sm:text-base text-ink-soft max-w-2xl mx-auto leading-relaxed">
             {isSav
               ? t('thankYou.technicalTeamReviewingReportWill')
               : defaultSubtitle}
           </p>
 
-          <p className="inline-flex items-center gap-2 text-[15px] sm:text-base font-semibold text-[#102B3B]">
-            <Clock className="h-5 w-5 shrink-0 text-[#007DA5]" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2 text-[15px] sm:text-base font-semibold text-heading">
+            <Clock className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
             {t('thankYou.teamRepliesWithin', { responseTime })}
           </p>
 
@@ -127,7 +127,7 @@ async function ThankYouContent({ params, searchParams }: Props) {
 
       <section className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16 space-y-12">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B3B] tracking-tight mb-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight mb-8">
             {t('thankYou.whileYouWaitReply')}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -135,11 +135,11 @@ async function ThankYouContent({ params, searchParams }: Props) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group flex flex-col rounded-2xl border-t-4 border-t-[#007DA5] bg-[#f4f8fa] p-6 shadow-xs transition-shadow hover:shadow-md"
+                className="group flex flex-col rounded-2xl border-t-4 border-t-brand bg-soft p-6 shadow-xs transition-shadow hover:shadow-md"
               >
-                <h3 className="text-base font-bold text-[#102B3B]">{item.title}</h3>
-                <p className="mt-2 mb-4 text-sm leading-relaxed text-slate-600">{item.text}</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#007DA5] group-hover:underline">
+                <h3 className="text-base font-bold text-heading">{item.title}</h3>
+                <p className="mt-2 mb-4 text-sm leading-relaxed text-ink-soft">{item.text}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-brand group-hover:underline">
                   {item.cta}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>

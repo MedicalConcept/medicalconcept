@@ -93,9 +93,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* Main content */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-14 sm:space-y-18 overflow-x-clip">
         {bodyHtml && (
-          <section className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs">
+          <section className="bg-surface rounded-2xl border border-line/80 p-6 sm:p-8 shadow-xs">
             <div
-              className="prose prose-slate max-w-none text-slate-700 leading-relaxed"
+              className="prose prose-slate max-w-none text-ink leading-relaxed"
               dangerouslySetInnerHTML={{ __html: bodyHtml }}
             />
           </section>
@@ -104,12 +104,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         {/* Engagement */}
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B3B] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
               {t('about.commitment')}
             </h2>
             <Link
               href="/why-us"
-              className="text-sm font-semibold text-[#007DA5] hover:text-[#005f7e] inline-flex items-center gap-1 min-h-[36px] transition-colors"
+              className="text-sm font-semibold text-brand hover:text-brand-strong inline-flex items-center gap-1 min-h-[36px] transition-colors"
             >
               <span>{t('about.whyChooseUs')}</span>
               <span>→</span>
@@ -117,37 +117,37 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-xl border-t-4 border-t-[#007DA5] border-x border-b border-slate-200/80 p-6 shadow-xs">
-              <h3 className="text-base sm:text-lg font-bold text-[#102B3B] mb-2">
+            <div className="bg-surface rounded-xl border-t-4 border-t-brand border-x border-b border-line/80 p-6 shadow-xs">
+              <h3 className="text-base sm:text-lg font-bold text-heading mb-2">
                 {t('about.exclusivity')}
               </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-ink-soft leading-relaxed">
                 {t('about.exclusiveDistributorsBrandsTunisiaOne', { officialBrands })}
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border-t-4 border-t-[#007DA5] border-x border-b border-slate-200/80 p-6 shadow-xs">
-              <h3 className="text-base sm:text-lg font-bold text-[#102B3B] mb-2">
+            <div className="bg-surface rounded-xl border-t-4 border-t-brand border-x border-b border-line/80 p-6 shadow-xs">
+              <h3 className="text-base sm:text-lg font-bold text-heading mb-2">
                 {t('about.proximity')}
               </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-ink-soft leading-relaxed">
                 {t('about.siteDemosFacilityIncludedClinical')}
               </p>
             </div>
 
-            <div className="bg-white rounded-xl border-t-4 border-t-[#007DA5] border-x border-b border-slate-200/80 p-6 shadow-xs flex flex-col justify-between">
+            <div className="bg-surface rounded-xl border-t-4 border-t-brand border-x border-b border-line/80 p-6 shadow-xs flex flex-col justify-between">
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-[#102B3B] mb-2">
+                <h3 className="text-base sm:text-lg font-bold text-heading mb-2">
                   {t('about.fieldPresence')}
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-ink-soft leading-relaxed">
                   {t('about.congressesTradeShowsClinical')}
                 </p>
               </div>
               <div className="pt-2 mt-auto">
                 <Link
                   href="/events"
-                  className="text-sm font-semibold text-[#007DA5] underline hover:text-[#005f7e] inline-flex items-center min-h-[36px] transition-colors"
+                  className="text-sm font-semibold text-brand underline hover:text-brand-strong inline-flex items-center min-h-[36px] transition-colors"
                 >
                   {t('about.upcomingEvents')}
                 </Link>
@@ -160,10 +160,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <section className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B3B] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-heading tracking-tight">
                 {t('about.team')}
               </h2>
-              <p className="text-[15px] sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-[15px] sm:text-base text-ink-soft leading-relaxed">
                 {t('about.responsiveHumanScaleTeamBased')}
               </p>
             </div>
@@ -198,15 +198,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </section>
 
         {/* Hours */}
-        <section className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs">
+        <section className="bg-surface rounded-2xl border border-line/80 p-6 sm:p-8 shadow-xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#007DA5]">
+              <div className="flex items-center gap-2 text-xs font-bold text-brand">
                 <Clock className="w-4 h-4 shrink-0" />
                 <span>{t('about.openingHoursShowroom')}</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[#102B3B] tracking-tight">{hoursTitle}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-heading tracking-tight">{hoursTitle}</h3>
+              <p className="text-sm text-ink-soft leading-relaxed max-w-2xl">
                 {t('about.salesAdvisoryTechnicalEngineeringTeams')}
               </p>
             </div>

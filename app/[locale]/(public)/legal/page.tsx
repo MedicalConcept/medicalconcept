@@ -55,10 +55,10 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
     >
       {/* Section 1: Éditeur du site */}
       <div className="space-y-2.5">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('legal.sitePublisher')}
         </h2>
-        <div className="text-sm sm:text-[15px] text-slate-700 leading-relaxed space-y-1.5">
+        <div className="text-sm sm:text-[15px] text-ink leading-relaxed space-y-1.5">
           <p>
             {t('legal.limitedLiabilityCompanySarlShare', { legalName: settings?.legalName || 'Medical Concept' })}
           </p>
@@ -66,30 +66,30 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
             {t('legal.uniqueTaxBusinessIdRne')}
           </p>
           <p className="flex items-start gap-2 pt-0.5">
-            <MapPin className="w-4 h-4 text-[#007DA5] shrink-0 mt-1" />
+            <MapPin className="w-4 h-4 text-brand shrink-0 mt-1" />
             <span>
               <strong>{t('legal.registeredOffice')}</strong>{' '}
               {t('legal.rueTaiebMhiri2050')}
             </span>
           </p>
           <p className="flex items-start gap-2">
-            <MapPin className="w-4 h-4 text-[#007DA5] shrink-0 mt-1" />
+            <MapPin className="w-4 h-4 text-brand shrink-0 mt-1" />
             <span>
               <strong>{t('legal.showroomOffices')}</strong>{' '}
               {showroomAddress}
             </span>
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
-            <a href={`tel:${phone.replace(/\s+/g, '')}`} className="inline-flex items-center gap-1.5 min-h-[36px] text-[#007DA5] font-medium hover:underline">
-              <Phone className="w-4 h-4 text-[#007DA5] shrink-0" />
+            <a href={`tel:${phone.replace(/\s+/g, '')}`} className="inline-flex items-center gap-1.5 min-h-[36px] text-brand font-medium hover:underline">
+              <Phone className="w-4 h-4 text-brand shrink-0" />
               <span>{t('legal.phone', { phoneDisplay })}</span>
             </a>
-            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 min-h-[36px] text-[#007DA5] font-medium hover:underline">
+            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 min-h-[36px] text-brand font-medium hover:underline">
               <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
               <span>WhatsApp : {whatsappDisplay}</span>
             </a>
-            <a href={`mailto:${email}`} className="inline-flex items-center gap-1.5 min-h-[36px] text-[#007DA5] font-medium hover:underline break-all">
-              <Mail className="w-4 h-4 text-[#007DA5] shrink-0" />
+            <a href={`mailto:${email}`} className="inline-flex items-center gap-1.5 min-h-[36px] text-brand font-medium hover:underline break-all">
+              <Mail className="w-4 h-4 text-brand shrink-0" />
               <span>{t('legal.email', { email })}</span>
             </a>
           </div>
@@ -98,20 +98,20 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
 
       {/* Section 2: Directeur de la publication */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('legal.publicationDirector')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('legal.maherBenSlamaManagingDirector')}
         </p>
       </div>
 
       {/* Section 3: Hébergeur */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('legal.hostingProvider')}
         </h2>
-        <div className="text-sm sm:text-[15px] text-slate-700 leading-relaxed space-y-1">
+        <div className="text-sm sm:text-[15px] text-ink leading-relaxed space-y-1">
           <p>
             {t('legal.ovhSasSimplifiedJointStock')}
           </p>
@@ -125,7 +125,7 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
               href="https://www.ovhcloud.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#007DA5] hover:underline font-medium"
+              className="text-brand hover:underline font-medium"
             >
               www.ovhcloud.com
             </a>
@@ -135,62 +135,62 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
 
       {/* Section 4: Activité */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('legal.businessActivity')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('legal.medicalConceptDistributesEquipmentProfessionals')}
         </p>
       </div>
 
       {/* Section 5: Propriété intellectuelle */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('legal.intellectualProperty')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('legal.allTextsPhotosVideosThis')}
         </p>
       </div>
 
       {/* Section 6: Témoignages */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('common.testimonials')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('legal.allTestimonialsPortraitsPublishedThis')}
         </p>
       </div>
 
       {/* Section 7: Responsabilité */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('legal.liability')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('legal.despiteCareTakenMaintainingThis')}
         </p>
       </div>
 
       {/* Section 8: Droit applicable */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('legal.governingLaw')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('legal.thisWebsiteGovernedTunisianLaw')}
         </p>
       </div>
 
       {/* Section 9: Données personnelles */}
       <div className="space-y-2">
-        <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
+        <h2 className="text-lg sm:text-xl font-bold text-heading">
           {t('legal.personalData')}
         </h2>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <p className="text-sm sm:text-[15px] text-ink leading-relaxed">
           {t('legal.see')}
-          <Link href="/privacy" className="text-[#007DA5] hover:underline font-medium">
+          <Link href="/privacy" className="text-brand hover:underline font-medium">
             {t('legal.privacyPolicy')}
           </Link>
           .

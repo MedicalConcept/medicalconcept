@@ -27,8 +27,8 @@ interface SavSupportFormProps {
 const OTHER = 'Autre équipement';
 
 const inputClass =
-  'w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#007DA5]/20 focus:border-[#007DA5]';
-const labelClass = 'block text-[13px] font-semibold text-[#102B3B] mb-1.5';
+  'w-full min-h-[44px] px-3.5 py-2.5 bg-surface border border-line-strong rounded-lg text-base sm:text-sm text-ink-strong focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand';
+const labelClass = 'block text-[13px] font-semibold text-heading mb-1.5';
 
 export function SavSupportForm({
   isEn,
@@ -104,21 +104,21 @@ export function SavSupportForm({
     setIsSubmitting(false);
   };
 
-  const required = <span className="text-[#007DA5]" aria-hidden="true">*</span>;
+  const required = <span className="text-brand" aria-hidden="true">*</span>;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs md:p-8">
-      <div className="mb-6 flex items-start gap-3 border-b border-slate-100 pb-5">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e9f4f8] text-[#007DA5]">
+    <div className="rounded-2xl border border-line bg-surface p-6 shadow-xs md:p-8">
+      <div className="mb-6 flex items-start gap-3 border-b border-line-soft pb-5">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-brand">
           <Wrench className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="space-y-1">
-          <h3 className="text-lg font-extrabold tracking-tight text-[#102B3B] sm:text-xl">
+          <h3 className="text-lg font-extrabold tracking-tight text-heading sm:text-xl">
             {t('forms.technicalSupportRequest')}
           </h3>
-          <p className="text-sm leading-relaxed text-slate-600">
+          <p className="text-sm leading-relaxed text-ink-soft">
             {t('forms.demonstrationQuotePleaseUse')}{' '}
-            <Link href="/contact" className="font-medium text-[#007DA5] hover:underline">
+            <Link href="/contact" className="font-medium text-brand hover:underline">
               {t('forms.contactPage')}
             </Link>
             .
@@ -184,7 +184,7 @@ export function SavSupportForm({
               id="sav-serial" name="serialNumber" type="text" required autoComplete="off"
               maxLength={SAV_RULES.serialMax} aria-describedby="sav-serial-help" className={inputClass}
             />
-            <p id="sav-serial-help" className="mt-1 text-xs text-slate-500">
+            <p id="sav-serial-help" className="mt-1 text-xs text-ink-muted">
               {t('forms.labelBackUndersideDevice')}
             </p>
           </div>
@@ -203,10 +203,10 @@ export function SavSupportForm({
             {SAV_URGENCIES.map((value) => (
               <label
                 key={value}
-                className={`flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3 transition-colors hover:border-slate-300 ${
+                className={`flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3 transition-colors hover:border-line-strong ${
                   value === 'Critique'
                     ? 'has-checked:border-rose-600 has-checked:bg-rose-50'
-                    : 'has-checked:border-[#007DA5] has-checked:bg-[#e9f4f8]'
+                    : 'has-checked:border-brand has-checked:bg-accent'
                 }`}
               >
                 <input
@@ -214,10 +214,10 @@ export function SavSupportForm({
                   className={`mt-0.5 h-4 w-4 shrink-0 ${value === 'Critique' ? 'accent-rose-600' : 'accent-[#007DA5]'}`}
                 />
                 <span>
-                  <span className="block text-sm font-bold leading-snug text-[#102B3B]">
+                  <span className="block text-sm font-bold leading-snug text-heading">
                     {t(`forms.urgency.${SAV_URGENCY_KEYS[value]}`)}
                   </span>
-                  <span className="block text-xs leading-snug text-slate-600">
+                  <span className="block text-xs leading-snug text-ink-soft">
                     {t(`forms.urgencyHint.${SAV_URGENCY_KEYS[value]}`)}
                   </span>
                 </span>
@@ -239,14 +239,14 @@ export function SavSupportForm({
         <div>
           <span className={labelClass}>{t('forms.photoShortVideoPdf')}</span>
           <label
-            className={`flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 transition-colors focus-within:border-[#007DA5] focus-within:ring-2 focus-within:ring-[#007DA5]/20 hover:border-[#007DA5]/60 hover:bg-[#f0f6fa] ${file ? 'hidden' : ''}`}
+            className={`flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-line-strong bg-soft p-4 transition-colors focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 hover:border-brand/60 hover:bg-tint ${file ? 'hidden' : ''}`}
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#007DA5]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-brand">
               <Upload className="h-4 w-4" aria-hidden="true" />
             </span>
             <span>
-              <span className="block text-sm font-semibold text-[#102B3B]">{t('forms.addFile')}</span>
-              <span className="block text-xs text-slate-600">
+              <span className="block text-sm font-semibold text-heading">{t('forms.addFile')}</span>
+              <span className="block text-xs text-ink-soft">
                 {t('forms.jpgPngHeicMp4Mov', { attachmentMaxMb: SAV_RULES.attachmentMaxMb })}
               </span>
             </span>
@@ -256,12 +256,12 @@ export function SavSupportForm({
             />
           </label>
           {file && (
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#f4f8fa] p-3">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-soft p-3">
               <div className="flex min-w-0 items-center gap-3">
-                <Paperclip className="h-5 w-5 shrink-0 text-[#007DA5]" aria-hidden="true" />
+                <Paperclip className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-bold text-[#102B3B]">{file.name}</div>
-                  <div className="text-xs tabular-nums text-slate-600">
+                  <div className="truncate text-sm font-bold text-heading">{file.name}</div>
+                  <div className="text-xs tabular-nums text-ink-soft">
                     {(file.size / 1024 / 1024).toLocaleString(isEn ? 'en' : 'fr', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}{' '}
                     {t('forms.mb')}
                   </div>
@@ -285,13 +285,13 @@ export function SavSupportForm({
               type="checkbox" id="sav-consent" name="consent" value="true" required
               className="mt-0.5 h-4 w-4 shrink-0 accent-[#007DA5]"
             />
-            <label htmlFor="sav-consent" className="cursor-pointer text-[13px] font-medium leading-relaxed text-slate-700">
+            <label htmlFor="sav-consent" className="cursor-pointer text-[13px] font-medium leading-relaxed text-ink">
               {t('forms.iAgreeThatMedicalConcept2')}
             </label>
           </div>
-          <p className="pl-6.5 text-xs leading-relaxed text-slate-600">
+          <p className="pl-6.5 text-xs leading-relaxed text-ink-soft">
             {t('forms.doNotSendUsPatient2')}{' '}
-            <Link href="/privacy" className="font-medium text-[#007DA5] hover:underline">
+            <Link href="/privacy" className="font-medium text-brand hover:underline">
               {t('forms.privacyPolicy')}
             </Link>
           </p>
@@ -311,7 +311,7 @@ export function SavSupportForm({
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 {whatsappDisplay}
               </a>
-              <a href={`mailto:${savEmail}`} className="text-[#007DA5] hover:underline">{savEmail}</a>
+              <a href={`mailto:${savEmail}`} className="text-brand hover:underline">{savEmail}</a>
             </div>
           </div>
         )}

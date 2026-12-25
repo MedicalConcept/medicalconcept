@@ -20,8 +20,8 @@ const strArr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typ
 
 function SideCard({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
-      <h2 className="mb-3 text-base font-bold text-[#102B3B]">{title}</h2>
+    <section className="rounded-2xl border border-line/90 bg-surface p-6 shadow-xs">
+      <h2 className="mb-3 text-base font-bold text-heading">{title}</h2>
       {children}
     </section>
   );
@@ -84,18 +84,18 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
   );
   const shareLinks = [
     { label: 'WhatsApp', href: `https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} - `)}${shareUrl}`, className: 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100' },
-    { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`, className: 'bg-blue-50 text-blue-700 hover:bg-blue-100' },
+    { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`, className: 'bg-blue-50 text-blue-700 dark:text-blue-300 hover:bg-blue-100' },
     { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`, className: 'bg-sky-50 text-sky-800 hover:bg-sky-100' },
   ];
 
-  const text = 'text-base leading-relaxed text-slate-700';
+  const text = 'text-base leading-relaxed text-ink';
 
   return (
     <>
       <article>
         <PageHero
           badge={
-            <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#007DA5]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand">
               {categories.map((c, i) => (
                 <span key={c.key} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden="true" className="text-slate-300">/</span>}
@@ -116,7 +116,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
             { label: title },
           ]}
         >
-          {meta && <p className="text-[13px] font-semibold text-slate-600">{meta}</p>}
+          {meta && <p className="text-[13px] font-semibold text-ink-soft">{meta}</p>}
         </PageHero>
 
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-12">
@@ -132,7 +132,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
                   sizes="(max-width: 1024px) 100vw, 800px"
                   alt={imageAlt}
                   fetchPriority="high"
-                  className="aspect-video w-full rounded-2xl border border-slate-200 bg-[#e9f4f8] object-contain"
+                  className="aspect-video w-full rounded-2xl border border-line bg-accent object-contain"
                 />
               )
             )}
@@ -145,13 +145,13 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
             {sections.map((sec) => (
               <section key={sec.id} id={sec.id} className="scroll-mt-28 space-y-3">
                 {sec.title && (
-                  <h2 className="text-xl font-extrabold tracking-tight text-[#102B3B] sm:text-2xl">{sec.title}</h2>
+                  <h2 className="text-xl font-extrabold tracking-tight text-heading sm:text-2xl">{sec.title}</h2>
                 )}
                 {sec.paragraphs.map((para, i) => (
                   <p key={i} className={text}>{para}</p>
                 ))}
                 {sec.bullets.length > 0 && (
-                  <ul className={`list-disc space-y-2 pl-6 marker:text-[#007DA5] ${text}`}>
+                  <ul className={`list-disc space-y-2 pl-6 marker:text-brand ${text}`}>
                     {sec.bullets.map((bullet, i) => (
                       <li key={i}>{bullet}</li>
                     ))}
@@ -167,7 +167,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
                 href={a.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 font-bold text-[#007DA5] hover:underline"
+                className="inline-flex min-h-[44px] items-center gap-2 font-bold text-brand hover:underline"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 {t('article.downloadDocumentPdf')}
@@ -175,15 +175,15 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
             )}
 
             {calloutTitle && (
-              <aside className="space-y-2.5 rounded-2xl border border-slate-200/80 bg-[#f0f6fa] p-6 sm:p-7">
-                <h2 className="text-lg font-bold text-[#102B3B]">{calloutTitle}</h2>
-                <p className="text-sm leading-relaxed text-slate-600">
+              <aside className="space-y-2.5 rounded-2xl border border-line/80 bg-tint p-6 sm:p-7">
+                <h2 className="text-lg font-bold text-heading">{calloutTitle}</h2>
+                <p className="text-sm leading-relaxed text-ink-soft">
                   {pick(callout?.descriptionFr, callout?.descriptionEn, locale)}
                 </p>
                 {callout?.linkUrl && (
                   <CmsLink
                     href={localizePath(callout.linkUrl, locale)}
-                    className="inline-flex min-h-[36px] items-center text-sm font-bold text-[#007DA5] hover:underline"
+                    className="inline-flex min-h-[36px] items-center text-sm font-bold text-brand hover:underline"
                   >
                     {calloutLink} →
                   </CmsLink>
@@ -204,7 +204,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
                 {secondaryCta && (
                   <CmsLink
                     href={localizePath(cta?.secondaryUrl || '/marques', locale)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-300 bg-slate-50 px-6 py-3 text-sm font-bold text-[#102B3B] transition-colors hover:bg-slate-100"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-line-strong bg-soft px-6 py-3 text-sm font-bold text-heading transition-colors hover:bg-muted"
                   >
                     {secondaryCta}
                   </CmsLink>
@@ -216,7 +216,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
           <aside className="space-y-6 lg:col-span-4">
             {sections.some((s) => s.title) && (
               <SideCard title={pick(a.sidebarTitleFr, a.sidebarTitleEn, locale) || t('article.thisArticle')}>
-                <nav aria-label={t('article.contents')} className="text-sm font-medium text-[#007DA5]">
+                <nav aria-label={t('article.contents')} className="text-sm font-medium text-brand">
                   {sections.filter((s) => s.title).map((s) => (
                     <a key={s.id} href={`#${s.id}`} className="block py-2 leading-snug hover:underline">{s.title}</a>
                   ))}
@@ -236,7 +236,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
                     className={`rounded-full border px-3.5 py-2 text-[13px] transition-colors ${
                       activeKeys.has(c.key)
                         ? 'border-[#007DA5] bg-[#007DA5] font-bold text-white'
-                        : 'border-slate-200 font-medium text-[#007DA5] hover:border-[#007DA5]'
+                        : 'border-line font-medium text-brand hover:border-brand'
                     }`}
                   >
                     {c.label}
@@ -252,7 +252,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
                     <Link
                       key={tag}
                       href={{ pathname: '/articles', query: { q: tag } }}
-                      className="rounded-full bg-[#e9f4f8] px-3.5 py-2 text-[13px] font-medium text-[#006589] transition-colors hover:bg-[#d5ebf3]"
+                      className="rounded-full bg-accent px-3.5 py-2 text-[13px] font-medium text-brand-strong transition-colors hover:bg-accent-strong"
                     >
                       {tag}
                     </Link>
@@ -261,15 +261,15 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
               </SideCard>
             )}
 
-            <section className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
+            <section className="rounded-2xl border border-line/90 bg-surface p-6 shadow-xs">
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#007DA5]/10 font-extrabold text-[#007DA5]">MC</span>
+                <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand/10 font-extrabold text-brand">MC</span>
                 <div>
-                  <p className="text-sm font-bold text-[#102B3B]">Medical Concept</p>
-                  <p className="text-xs text-slate-600">{t('article.editorialTeamClinicalSpecialists')}</p>
+                  <p className="text-sm font-bold text-heading">Medical Concept</p>
+                  <p className="text-xs text-ink-soft">{t('article.editorialTeamClinicalSpecialists')}</p>
                 </div>
               </div>
-              <p className="mt-4 text-[13px] leading-relaxed text-slate-600">
+              <p className="mt-4 text-[13px] leading-relaxed text-ink-soft">
                 {t('article.readClinicalAnalysesFieldReports')}
               </p>
             </section>
@@ -295,7 +295,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
 
       {related.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 pb-12 md:px-8 md:pb-16">
-          <h2 className="border-t border-slate-200 pt-8 text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl">
+          <h2 className="border-t border-line pt-8 text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
             {t('article.relatedReading')}
           </h2>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
@@ -305,9 +305,9 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
                 <Link
                   key={r.id}
                   href={entityHref('article', r.slugFr, r.slugEn, locale)}
-                  className="group rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-shadow hover:shadow-md"
+                  className="group rounded-2xl border border-line/90 bg-surface p-5 shadow-xs transition-shadow hover:shadow-md"
                 >
-                  <div className="mb-4 aspect-[16/10] overflow-hidden rounded-xl bg-[#e9f4f8]">
+                  <div className="mb-4 aspect-[16/10] overflow-hidden rounded-xl bg-accent">
                     {cover && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -320,10 +320,10 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
                       />
                     )}
                   </div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#007DA5]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand">
                     {pick(r.badgeFr, r.badgeEn, locale)}
                   </p>
-                  <h3 className="mt-1.5 font-bold leading-snug text-[#102B3B] transition-colors group-hover:text-[#007DA5]">
+                  <h3 className="mt-1.5 font-bold leading-snug text-heading transition-colors group-hover:text-brand">
                     {pick(r.titleFr, r.titleEn, locale)}
                   </h3>
                 </Link>

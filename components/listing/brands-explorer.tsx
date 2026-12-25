@@ -34,8 +34,8 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 border-b border-slate-200/80 pb-2 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex w-full flex-wrap items-center gap-1.5 rounded-xl bg-slate-100 p-1.5 sm:w-fit">
+      <div className="flex flex-col gap-4 border-b border-line/80 pb-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full flex-wrap items-center gap-1.5 rounded-xl bg-muted p-1.5 sm:w-fit">
           {FILTERS.map((id) => {
             const count = id === 'all' ? brands.length : brands.filter((b) => b.category === id).length;
             const activeTab = filter === id;
@@ -45,7 +45,7 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
                 type="button"
                 onClick={() => setFilter(id)}
                 className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-[13px] font-semibold transition-colors sm:text-sm ${
-                  activeTab ? 'bg-white text-[#102B3B] shadow-sm' : 'text-slate-600 hover:text-[#102B3B]'
+                  activeTab ? 'bg-surface text-heading shadow-sm' : 'text-ink-soft hover:text-heading'
                 }`}
               >
                 {t(`brands.filters.${id}`)}
@@ -55,7 +55,7 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
           })}
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[13px] font-medium tabular-nums text-slate-600">
+          <span className="text-[13px] font-medium tabular-nums text-ink-soft">
             {t('brands.shown', { count: shown.length })}
           </span>
           <GridViewToggle value={cols} onChange={setCols} />
@@ -66,13 +66,13 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
         {shown.map((b) => (
           <article
             key={b.id}
-            className={`group flex overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition duration-200 hover:border-[#007DA5]/40 hover:shadow-md ${
+            className={`group flex overflow-hidden rounded-2xl border border-line/90 bg-surface shadow-sm transition duration-200 hover:border-[#007DA5]/40 hover:shadow-md ${
               cols === 1 ? 'flex-col md:flex-row' : 'flex-col'
             }`}
           >
             <Link
               href={b.href as never}
-              className={`relative block aspect-[16/9] overflow-hidden bg-slate-100 ${
+              className={`relative block aspect-[16/9] overflow-hidden bg-muted ${
                 cols === 1 ? 'md:aspect-auto md:w-2/5 md:self-stretch' : ''
               }`}
             >
@@ -107,34 +107,34 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={b.logo} alt={`Logo ${b.name}`} className="max-h-7 w-auto object-contain" />
                 ) : (
-                  <span className="text-xs font-extrabold text-[#102B3B]">{b.name}</span>
+                  <span className="text-xs font-extrabold text-heading">{b.name}</span>
                 )}
               </div>
             </Link>
 
             <div className="flex flex-1 flex-col justify-between space-y-5 p-6">
               <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                  <span className="font-semibold text-[#007DA5]">{b.categoryLabel}</span>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                  <span className="font-semibold text-brand">{b.categoryLabel}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1.5 font-medium text-slate-600">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-ink-soft">
                     <CountryFlag
                       country={b.country}
-                      className="inline-flex h-4 w-4 shrink-0 overflow-hidden rounded-full border border-slate-200"
+                      className="inline-flex h-4 w-4 shrink-0 overflow-hidden rounded-full border border-line"
                     />
                     <span>{b.country}</span>
                   </span>
                 </div>
 
-                <h2 className="text-2xl font-extrabold text-[#102B3B] transition-colors group-hover:text-[#007DA5]">
+                <h2 className="text-2xl font-extrabold text-heading transition-colors group-hover:text-brand">
                   <Link href={b.href as never}>{b.name}</Link>
                 </h2>
 
-                <p className="text-sm leading-relaxed text-slate-600">{b.summary}</p>
+                <p className="text-sm leading-relaxed text-ink-soft">{b.summary}</p>
 
                 {b.keyProducts && (
-                  <div className="border-t border-slate-100 pt-2 text-[13px] text-slate-600">
-                    <span className="font-semibold text-slate-800">
+                  <div className="border-t border-line-soft pt-2 text-[13px] text-ink-soft">
+                    <span className="font-semibold text-ink-strong">
                       {t('brands.flagshipDevices')}
                     </span>
                     <span>{b.keyProducts}</span>
@@ -142,12 +142,12 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
                 )}
               </div>
 
-              <div className="flex flex-col justify-between gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-600">
+              <div className="flex flex-col justify-between gap-3 border-t border-line-soft pt-3 sm:flex-row sm:items-center">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-ink-soft">
                   {b.professions.map((prof, idx) => (
                     <span key={prof.label} className="inline-flex items-center gap-x-2">
                       {idx > 0 && <span aria-hidden="true">·</span>}
-                      <CmsLink href={prof.href} className="py-0.5 transition-colors hover:text-[#007DA5] hover:underline">
+                      <CmsLink href={prof.href} className="py-0.5 transition-colors hover:text-brand hover:underline">
                         {prof.label}
                       </CmsLink>
                     </span>
@@ -156,7 +156,7 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
 
                 <Link
                   href={b.href as never}
-                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-bold text-[#007DA5] transition-colors hover:text-[#005f7e]"
+                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-bold text-brand transition-colors hover:text-brand-strong"
                 >
                   <span>{t('brands.exploreRange')}</span>
                   <span aria-hidden="true">→</span>

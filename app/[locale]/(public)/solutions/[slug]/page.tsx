@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default function ProfessionSlugPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f0f6fa]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-tint" />}>
       <ProfessionSlugContent params={params} />
     </Suspense>
   );

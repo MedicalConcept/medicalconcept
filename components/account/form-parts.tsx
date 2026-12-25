@@ -5,8 +5,8 @@ import t from '@/locales/fr/login.json';
 
 // Same look as the public forms.
 export const inputClass =
-  'w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#007DA5]/20 focus:border-[#007DA5]';
-export const labelClass = 'block text-[13px] font-semibold text-[#102B3B] mb-1.5';
+  'w-full min-h-[44px] px-3.5 py-2.5 bg-surface border border-line-strong rounded-lg text-base sm:text-sm text-ink-strong focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand';
+export const labelClass = 'block text-[13px] font-semibold text-heading mb-1.5';
 
 export function PasswordField({ name, label, autoComplete, help }: {
   name: string;
@@ -26,12 +26,12 @@ export function PasswordField({ name, label, autoComplete, help }: {
         <button
           type="button" onClick={() => setVisible(!visible)}
           aria-label={`${visible ? t.hidePasswordOf : t.showPasswordOf} ${label}`}
-          className="absolute inset-y-0 right-0 px-3.5 text-xs font-semibold text-[#007DA5] hover:underline"
+          className="absolute inset-y-0 right-0 px-3.5 text-xs font-semibold text-brand hover:underline"
         >
           {visible ? t.hidePassword : t.showPassword}
         </button>
       </div>
-      {help && <p id={`${name}-help`} className="mt-1 text-xs text-slate-500">{help}</p>}
+      {help && <p id={`${name}-help`} className="mt-1 text-xs text-ink-muted">{help}</p>}
     </div>
   );
 }

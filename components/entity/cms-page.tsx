@@ -97,18 +97,18 @@ function Block({ block, locale }: { block: Json; locale: AppLocale }) {
 
   if (block.type === 'stats' && metrics.length > 0) {
     return (
-      <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+      <section className="space-y-6 rounded-2xl border border-line bg-surface p-6 shadow-sm md:p-8">
         {(title || subtitle) && (
           <div className="mx-auto max-w-2xl space-y-1 text-center">
-            {title && <h3 className="text-xl font-extrabold text-[#102B3B] md:text-2xl">{title}</h3>}
-            {subtitle && <p className="text-sm text-slate-600">{subtitle}</p>}
+            {title && <h3 className="text-xl font-extrabold text-heading md:text-2xl">{title}</h3>}
+            {subtitle && <p className="text-sm text-ink-soft">{subtitle}</p>}
           </div>
         )}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {metrics.map((m: Json, i: number) => (
-            <div key={i} className="rounded-xl border border-slate-100 bg-slate-50 p-4 text-center">
-              <div className="text-2xl font-extrabold text-[#007DA5] md:text-3xl">{m.value}</div>
-              <div className="mt-1 text-xs font-medium text-slate-600">{pick(m.labelFr, m.labelEn, locale)}</div>
+            <div key={i} className="rounded-xl border border-line-soft bg-soft p-4 text-center">
+              <div className="text-2xl font-extrabold text-brand md:text-3xl">{m.value}</div>
+              <div className="mt-1 text-xs font-medium text-ink-soft">{pick(m.labelFr, m.labelEn, locale)}</div>
             </div>
           ))}
         </div>
@@ -118,17 +118,17 @@ function Block({ block, locale }: { block: Json; locale: AppLocale }) {
 
   if (block.type === 'gallery' && gallery.length > 0) {
     return (
-      <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+      <section className="space-y-5 rounded-2xl border border-line bg-surface p-6 shadow-sm md:p-8">
         {(title || subtitle) && (
           <div className="space-y-1">
-            {title && <h3 className="text-xl font-extrabold text-[#102B3B]">{title}</h3>}
-            {subtitle && <p className="text-sm text-slate-600">{subtitle}</p>}
+            {title && <h3 className="text-xl font-extrabold text-heading">{title}</h3>}
+            {subtitle && <p className="text-sm text-ink-soft">{subtitle}</p>}
           </div>
         )}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {gallery.map((url, i) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={url} alt={title || `Gallery ${i + 1}`} className="aspect-[4/3] w-full rounded-xl border border-slate-200 object-cover" />
+            <img key={i} src={url} alt={title || `Gallery ${i + 1}`} className="aspect-[4/3] w-full rounded-xl border border-line object-cover" />
           ))}
         </div>
       </section>
@@ -137,20 +137,20 @@ function Block({ block, locale }: { block: Json; locale: AppLocale }) {
 
   // Default rich block: text | pillar | guarantee | card | faq
   return (
-    <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+    <section className="space-y-5 rounded-2xl border border-line bg-surface p-6 shadow-sm md:p-8">
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className={img ? 'space-y-3 lg:col-span-7' : 'space-y-3 lg:col-span-12'}>
           <div className="flex items-center gap-3">
             {block.number && (
-              <span className="inline-flex rounded-lg bg-[#007DA5]/10 px-2.5 py-1 text-xs font-extrabold text-[#007DA5]">
+              <span className="inline-flex rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-extrabold text-brand">
                 {block.number}
               </span>
             )}
-            {title && <h3 className="text-lg font-extrabold text-[#102B3B] md:text-xl">{title}</h3>}
+            {title && <h3 className="text-lg font-extrabold text-heading md:text-xl">{title}</h3>}
           </div>
-          {shortDesc && <p className="text-sm font-medium text-slate-500">{shortDesc}</p>}
-          {subtitle && <p className="text-sm text-slate-600">{subtitle}</p>}
-          {content && <Rich html={content} className="text-sm leading-relaxed text-slate-600" />}
+          {shortDesc && <p className="text-sm font-medium text-ink-muted">{shortDesc}</p>}
+          {subtitle && <p className="text-sm text-ink-soft">{subtitle}</p>}
+          {content && <Rich html={content} className="text-sm leading-relaxed text-ink-soft" />}
           {(linkLabel || secLinkLabel) && (
             <div className="flex flex-wrap gap-3 pt-1">
               {linkBtn(block.linkUrl, linkLabel, true)}
@@ -211,7 +211,7 @@ export function CmsPage({ page, locale }: { page: any; locale: AppLocale }) {
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 md:px-8 md:py-14">
         {/* Body HTML */}
         {pick(p.bodyHtmlFr, p.bodyHtmlEn, locale) && (
-          <Rich html={pick(p.bodyHtmlFr, p.bodyHtmlEn, locale)} className="prose max-w-none text-slate-600" />
+          <Rich html={pick(p.bodyHtmlFr, p.bodyHtmlEn, locale)} className="prose max-w-none text-ink-soft" />
         )}
 
         {/* Blocks */}

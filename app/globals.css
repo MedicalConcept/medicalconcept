@@ -1,20 +1,109 @@
 @import "tailwindcss";
 
-:root {
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Colours that change with the theme. Use these names in pages (bg-surface, text-ink,
+ * border-line, text-brand...) and dark mode follows by itself.
+ * Fixed colours (bg-white, bg-[#007DA5]) are only for what must look the same in both:
+ * blue buttons, dark bands, and the white behind logos and product photos.
+ * data-theme="light" on any element forces light inside it (for example a CMS preview).
+ */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
   --background: #ffffff;
-  --foreground: #102b3b;
+  --surface: #ffffff;
+  --soft: #f8fafc;
+  --tint: #f0f6fa;
+  --accent: #e9f4f8;
+  --accent-strong: #d5ebf3;
+  --muted: var(--color-slate-100);
+  --muted-strong: var(--color-slate-200);
+  --heading: #102b3b;
+  --ink-strong: var(--color-slate-800);
+  --ink: var(--color-slate-700);
+  --ink-soft: var(--color-slate-600);
+  --ink-muted: var(--color-slate-500);
+  --ink-faint: var(--color-slate-400);
+  --line-soft: var(--color-slate-100);
+  --line: var(--color-slate-200);
+  --line-strong: var(--color-slate-300);
+  --brand: #007da5;
+  --brand-strong: #006589;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #0d1820;
+  --surface: #14232d;
+  --soft: #111e27;
+  --tint: #15262f;
+  --accent: #1a3340;
+  --accent-strong: #234454;
+  --muted: #1e313d;
+  --muted-strong: #2a414f;
+  --heading: #eef5f9;
+  --ink-strong: #e2ebf1;
+  --ink: #cbd8e1;
+  --ink-soft: #b0c1cd;
+  --ink-muted: #97abb9;
+  --ink-faint: #8499a8;
+  --line-soft: #1f323e;
+  --line: #2a404d;
+  --line-strong: #47606f;
+  --brand: #4fc3e8;
+  --brand-strong: #86d8f2;
+
+  /* Pale status backgrounds and their texts. */
+  --color-sky-50: #15303d;
+  --color-sky-100: #1d4152;
+  --color-sky-800: #a5dcf5;
+  --color-sky-900: #bfe6f8;
+  --color-blue-50: #172b45;
+  --color-blue-100: #1e3a5c;
+  --color-emerald-50: #11312a;
+  --color-emerald-100: #174238;
+  --color-emerald-200: #1f5748;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-rose-50: #3a1a22;
+  --color-rose-200: #6b2b3a;
+  --color-rose-700: #fda4af;
+  --color-rose-800: #fecdd3;
+  --color-amber-50: #33270f;
+  --color-amber-300: #7a5b17;
+  --color-amber-900: #fde68a;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-tint: var(--tint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-heading: var(--heading);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-line-soft: var(--line-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-manrope), var(--font-plus-jakarta), sans-serif;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--heading);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;

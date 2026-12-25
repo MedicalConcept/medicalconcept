@@ -25,7 +25,7 @@ export function ScrollTopButton({ label }: { label: string }) {
       onClick={scrollToTop}
       aria-label={label}
       title={label}
-      className={`fixed bottom-[88px] right-6 z-30 flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-[#102B3B] shadow-lg transition-all duration-200 hover:border-[#007DA5]/40 hover:text-[#007DA5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007DA5] ${
+      className={`fixed bottom-[88px] right-6 z-30 flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface text-heading shadow-lg transition-all duration-200 hover:border-[#007DA5]/40 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007DA5] ${
         visible ? 'opacity-100' : 'invisible translate-y-4 opacity-0'
       }`}
     >

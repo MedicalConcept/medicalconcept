@@ -26,8 +26,8 @@ interface ContactFormProps {
 }
 
 const inputClass =
-  'w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#007DA5]/20 focus:border-[#007DA5]';
-const labelClass = 'block text-[13px] font-semibold text-[#102B3B] mb-1.5';
+  'w-full min-h-[44px] px-3.5 py-2.5 bg-surface border border-line-strong rounded-lg text-base sm:text-sm text-ink-strong focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand';
+const labelClass = 'block text-[13px] font-semibold text-heading mb-1.5';
 
 export function ContactForm({
   isEn,
@@ -121,7 +121,7 @@ export function ContactForm({
   ];
 
   return (
-    <div className={`bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs ${className}`}>
+    <div className={`bg-surface rounded-2xl border border-line p-6 md:p-8 shadow-xs ${className}`}>
       {errorMessage && (
         <div className="mb-5 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex flex-col gap-2">
           <div className="font-semibold">{errorMessage}</div>
@@ -137,7 +137,7 @@ export function ContactForm({
             </a>
             <a
               href={`tel:${phoneHref}`}
-              className="inline-flex items-center gap-1.5 text-[#007DA5] font-bold text-[11px] hover:underline"
+              className="inline-flex items-center gap-1.5 text-brand font-bold text-[11px] hover:underline"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>{phoneDisplay}</span>
@@ -306,16 +306,16 @@ export function ContactForm({
               id="consent"
               checked={formData.consent}
               onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#007DA5] focus:ring-[#007DA5]"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-line-strong text-brand focus:ring-brand"
               required
             />
-            <label htmlFor="consent" className="text-xs sm:text-[13px] text-slate-700 font-medium leading-relaxed cursor-pointer">
+            <label htmlFor="consent" className="text-xs sm:text-[13px] text-ink font-medium leading-relaxed cursor-pointer">
               {t('forms.iAgreeThatMedicalConcept')}
             </label>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed pl-6.5">
+          <p className="text-xs text-ink-soft leading-relaxed pl-6.5">
             {t('forms.doNotSendUsPatient')}{' '}
-            <Link href="/privacy" className="text-[#007DA5] hover:underline font-medium">
+            <Link href="/privacy" className="text-brand hover:underline font-medium">
               {t('forms.viewPrivacyPolicy')}
             </Link>
             .

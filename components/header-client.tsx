@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { Suspense, useEffect, useState } from 'react';
 import { useParams, useSelectedLayoutSegments } from 'next/navigation';
+import { BrandLogo } from '@/components/common/brand-logo';
+import { ThemeSwitch } from '@/components/common/theme-switch';
 import {
   Activity,
   Apple,
@@ -222,14 +224,21 @@ function HeaderView({
 
   const navClass = (active: boolean) =>
     `inline-flex items-center gap-1 py-2 transition-colors whitespace-nowrap shrink-0 ${
-      active ? 'text-[#007DA5] font-semibold' : 'hover:text-[#007DA5]'
+      active ? 'text-brand font-semibold' : 'hover:text-brand'
     }`;
+
+  const themeLabels = {
+    group: t('navigation.theme'),
+    light: t('navigation.themeLight'),
+    device: t('navigation.themeDevice'),
+    dark: t('navigation.themeDark'),
+  };
 
   const LangSwitch = ({ dark = false }: { dark?: boolean }) =>
     showLang ? (
       <div
         className={`inline-flex items-center rounded-md p-0.5 border ${
-          dark ? 'bg-white/10 border-white/15' : 'bg-slate-100 border-slate-200'
+          dark ? 'bg-white/10 border-white/15' : 'bg-muted border-line'
         }`}
         role="group"
         aria-label={t('navigation.languageSelector')}
@@ -246,7 +255,7 @@ function HeaderView({
                 ? 'bg-[#007DA5] text-white shadow-2xs'
                 : dark
                   ? 'text-slate-300 hover:text-white'
-                  : 'text-slate-600 hover:text-[#102B3B]'
+                  : 'text-ink-soft hover:text-heading'
             }`}
           >
             {l.toUpperCase()}
@@ -279,7 +288,7 @@ function HeaderView({
                 <span>{phoneDisplay}</span>
               </a>
             )}
-            <span className="hidden text-slate-600 md:inline">|</span>
+            <span className="hidden text-slate-500 md:inline" aria-hidden="true">|</span>
             <CmsLink
               href={localizePath(showroomUrl, locale)}
               className="hidden items-center gap-1 whitespace-nowrap transition-colors hover:text-white md:inline-flex"
@@ -289,32 +298,32 @@ function HeaderView({
             </CmsLink>
             {showLang && (
               <>
-                <span className="text-slate-600">|</span>
+                <span className="text-slate-500" aria-hidden="true">|</span>
                 <LangSwitch dark />
               </>
             )}
+            <ThemeSwitch labels={themeLabels} onDark className="max-md:hidden" />
           </div>
         </div>
       </div>
 
       {/* Main sticky nav */}
       <header
-        className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur-md transition-all duration-200 ${
-          isScrolled ? 'border-slate-200 py-2 shadow-md sm:py-3' : 'border-slate-100 py-2.5 sm:py-3.5'
+        className={`sticky top-0 z-50 border-b bg-surface/95 backdrop-blur-md transition-all duration-200 ${
+          isScrolled ? 'border-line py-2 shadow-md sm:py-3' : 'border-line-soft py-2.5 sm:py-3.5'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 sm:gap-5 sm:px-4 md:px-8 lg:gap-8">
           <Link href="/" className="group flex shrink-0 items-center whitespace-nowrap py-0.5" aria-label={t('navigation.logoHome')}>
             {logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={logoUrl} alt="Medical Concept" className="h-11 w-auto object-contain transition-transform group-hover:scale-105 sm:h-14 lg:h-16" />
+              <BrandLogo src={logoUrl} className="h-11 w-auto object-contain transition-transform group-hover:scale-105 sm:h-14 lg:h-16" />
             ) : (
-              <span className="text-xl font-bold text-[#007DA5]">Medical Concept</span>
+              <span className="text-xl font-bold text-brand">Medical Concept</span>
             )}
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-700 lg:flex">
+          <nav className="hidden items-center gap-6 text-sm font-medium text-ink lg:flex">
             {sortedMain
               .filter((l) => l.visibleDesktop !== false)
               .map((link) => {
@@ -327,14 +336,14 @@ function HeaderView({
                     <div key={link.id} className="group relative">
                       <CmsLink href={href} className={navClass(active)}>
                         <span>{label}</span>
-                        <ChevronDown className="h-4 w-4 text-slate-400 transition-transform group-hover:rotate-180 group-hover:text-[#007DA5]" />
+                        <ChevronDown className="h-4 w-4 text-ink-faint transition-transform group-hover:rotate-180 group-hover:text-brand" />
                       </CmsLink>
-                      <div className="invisible absolute left-0 top-full z-50 w-96 rounded-2xl border border-slate-100 bg-white/95 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover:visible group-hover:opacity-100">
-                        <div className="mb-2 flex items-center justify-between border-b border-slate-100 px-3 py-2">
-                          <CmsLink href={href} className="text-[11px] font-extrabold uppercase tracking-wider text-[#007DA5] hover:underline">
+                      <div className="invisible absolute left-0 top-full z-50 w-96 rounded-2xl border border-line-soft bg-surface/95 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover:visible group-hover:opacity-100">
+                        <div className="mb-2 flex items-center justify-between border-b border-line-soft px-3 py-2">
+                          <CmsLink href={href} className="text-[11px] font-extrabold uppercase tracking-wider text-brand hover:underline">
                             {label}
                           </CmsLink>
-                          <span className="rounded-full bg-[#007DA5]/10 px-2 py-0.5 text-[10px] font-extrabold text-[#007DA5]">
+                          <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-extrabold text-brand">
                             {professions.length} {t('navigation.specialties')}
                           </span>
                         </div>
@@ -348,29 +357,29 @@ function HeaderView({
                                 className="group/item flex items-center justify-between rounded-xl border border-transparent p-2.5 transition-all duration-150 hover:border-sky-100 hover:bg-sky-50/80"
                               >
                                 <div className="flex min-w-0 items-center gap-3">
-                                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#007DA5]/10 text-[#007DA5] shadow-xs transition-colors group-hover/item:bg-[#007DA5] group-hover/item:text-white">
+                                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand shadow-xs transition-colors group-hover/item:bg-[#007DA5] group-hover/item:text-white">
                                     <Icon className="h-4 w-4" />
                                   </div>
                                   <div className="min-w-0">
-                                    <div className="truncate text-xs font-bold text-slate-800 transition-colors group-hover/item:text-[#007DA5]">
+                                    <div className="truncate text-xs font-bold text-ink-strong transition-colors group-hover/item:text-brand">
                                       {prof.name}
                                     </div>
                                     {prof.subtitle && (
-                                      <div className="truncate text-[11px] text-slate-500 transition-colors group-hover/item:text-slate-600">
+                                      <div className="truncate text-[11px] text-ink-muted transition-colors group-hover/item:text-ink-soft">
                                         {prof.subtitle}
                                       </div>
                                     )}
                                   </div>
                                 </div>
-                                <ArrowRight className="ml-2 h-3.5 w-3.5 shrink-0 text-slate-300 transition-all group-hover/item:translate-x-1 group-hover/item:text-[#007DA5]" />
+                                <ArrowRight className="ml-2 h-3.5 w-3.5 shrink-0 text-slate-300 transition-all group-hover/item:translate-x-1 group-hover/item:text-brand" />
                               </Link>
                             );
                           })}
                         </div>
-                        <div className="mt-2 border-t border-slate-100 px-2 pt-2">
+                        <div className="mt-2 border-t border-line-soft px-2 pt-2">
                           <Link
                             href="/solutions"
-                            className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs font-bold text-[#007DA5] transition-colors hover:bg-sky-50"
+                            className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs font-bold text-brand transition-colors hover:bg-sky-50"
                           >
                             <span>{t('navigation.viewAllSolutionsProfession')}</span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -386,14 +395,14 @@ function HeaderView({
                     <div key={link.id} className="group relative">
                       <CmsLink href={href} className={navClass(active)}>
                         <span>{label}</span>
-                        <ChevronDown className="h-4 w-4 text-slate-400 transition-transform group-hover:rotate-180 group-hover:text-[#007DA5]" />
+                        <ChevronDown className="h-4 w-4 text-ink-faint transition-transform group-hover:rotate-180 group-hover:text-brand" />
                       </CmsLink>
-                      <div className="invisible absolute left-0 top-full z-50 w-[520px] max-w-[90vw] rounded-2xl border border-slate-100 bg-white/95 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover:visible group-hover:opacity-100">
-                        <div className="mb-2 flex items-center justify-between border-b border-slate-100 px-3 py-2">
-                          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#007DA5]">
+                      <div className="invisible absolute left-0 top-full z-50 w-[520px] max-w-[90vw] rounded-2xl border border-line-soft bg-surface/95 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover:visible group-hover:opacity-100">
+                        <div className="mb-2 flex items-center justify-between border-b border-line-soft px-3 py-2">
+                          <span className="text-[11px] font-extrabold uppercase tracking-wider text-brand">
                             {t('navigation.exclusivePartners')}
                           </span>
-                          <span className="rounded-full bg-[#007DA5]/10 px-2 py-0.5 text-[10px] font-extrabold text-[#007DA5]">
+                          <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-extrabold text-brand">
                             {brands.length} {t('navigation.globalBrands')}
                           </span>
                         </div>
@@ -415,32 +424,32 @@ function HeaderView({
                                     />
                                   </div>
                                 ) : (
-                                  <div className="flex h-10 w-[140px] shrink-0 items-center justify-center rounded-lg bg-[#007DA5]/10 text-xs font-extrabold text-[#007DA5]">
+                                  <div className="flex h-10 w-[140px] shrink-0 items-center justify-center rounded-lg bg-brand/10 text-xs font-extrabold text-brand">
                                     {brand.name}
                                   </div>
                                 )}
                                 <div className="min-w-0 flex-1">
                                   <div className="flex items-center gap-2">
-                                    <span className="truncate text-xs font-bold text-slate-800 transition-colors group-hover/item:text-[#007DA5]">
+                                    <span className="truncate text-xs font-bold text-ink-strong transition-colors group-hover/item:text-brand">
                                       {brand.name}
                                     </span>
                                     {brand.country && <CountryFlag country={brand.country} />}
                                   </div>
                                   {brand.tagline && (
-                                    <div className="truncate text-[11px] text-slate-500 transition-colors group-hover/item:text-slate-600">
+                                    <div className="truncate text-[11px] text-ink-muted transition-colors group-hover/item:text-ink-soft">
                                       {brand.tagline}
                                     </div>
                                   )}
                                 </div>
                               </div>
-                              <ArrowRight className="ml-1 h-3.5 w-3.5 shrink-0 text-slate-300 transition-all group-hover/item:translate-x-1 group-hover/item:text-[#007DA5]" />
+                              <ArrowRight className="ml-1 h-3.5 w-3.5 shrink-0 text-slate-300 transition-all group-hover/item:translate-x-1 group-hover/item:text-brand" />
                             </Link>
                           ))}
                         </div>
-                        <div className="mt-2 border-t border-slate-100 px-2 pt-2">
+                        <div className="mt-2 border-t border-line-soft px-2 pt-2">
                           <Link
                             href="/brands"
-                            className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs font-bold text-[#007DA5] transition-colors hover:bg-sky-50"
+                            className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs font-bold text-brand transition-colors hover:bg-sky-50"
                           >
                             <span>{t('navigation.viewAllBrands')}</span>
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -459,13 +468,13 @@ function HeaderView({
                     <div key={link.id} className="group relative">
                       <CmsLink href={href} className={navClass(active)}>
                         <span>{label}</span>
-                        <ChevronDown className="h-4 w-4 text-slate-400 transition-transform group-hover:rotate-180 group-hover:text-[#007DA5]" />
+                        <ChevronDown className="h-4 w-4 text-ink-faint transition-transform group-hover:rotate-180 group-hover:text-brand" />
                       </CmsLink>
-                      <div className="invisible absolute left-0 top-full z-50 w-72 space-y-1 rounded-2xl border border-slate-100 bg-white/95 p-2.5 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover:visible group-hover:opacity-100">
+                      <div className="invisible absolute left-0 top-full z-50 w-72 space-y-1 rounded-2xl border border-line-soft bg-surface/95 p-2.5 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover:visible group-hover:opacity-100">
                         {subs.map((sub) => {
                           const subLabel = pick(sub.labelFr, sub.labelEn, isEn);
                           const isExt = /^https?:\/\//i.test(sub.url ?? '');
-                          const cls = 'flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-sky-50 hover:text-[#007DA5]';
+                          const cls = 'flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-ink transition-colors hover:bg-sky-50 hover:text-brand';
                           return isExt || sub.openInNewTab ? (
                             <a key={sub.id} href={sub.url} target="_blank" rel="noopener noreferrer" className={cls}>
                               <span>{subLabel}</span>
@@ -486,7 +495,7 @@ function HeaderView({
                 const isExt = /^https?:\/\//i.test(link.url ?? '');
                 const openNew = Boolean(link.openInNewTab);
                 return isExt || openNew ? (
-                  <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap transition-colors hover:text-[#007DA5] shrink-0">
+                  <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap transition-colors hover:text-brand shrink-0">
                     {label}
                   </a>
                 ) : (
@@ -494,7 +503,7 @@ function HeaderView({
                     key={link.id}
                     href={href}
                     className={`whitespace-nowrap shrink-0 transition-colors ${
-                      active ? 'text-[#007DA5] font-semibold' : 'text-slate-700 hover:text-[#007DA5]'
+                      active ? 'text-brand font-semibold' : 'text-ink hover:text-brand'
                     }`}
                   >
                     {label}
@@ -507,7 +516,7 @@ function HeaderView({
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <CmsLink
               href={localizePath(demoUrl, locale)}
-              className="hidden items-center justify-center whitespace-nowrap rounded-lg border border-[#007DA5] px-3 py-2 text-xs font-bold text-[#007DA5] transition-colors hover:bg-sky-50 sm:inline-flex sm:px-4 sm:text-sm"
+              className="hidden items-center justify-center whitespace-nowrap rounded-lg border border-brand px-3 py-2 text-xs font-bold text-brand transition-colors hover:bg-sky-50 sm:inline-flex sm:px-4 sm:text-sm"
             >
               {demoLabel}
             </CmsLink>
@@ -521,11 +530,11 @@ function HeaderView({
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-sky-50/70 hover:text-[#007DA5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007DA5] lg:hidden"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-ink transition-colors hover:bg-sky-50/70 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:hidden"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="h-6 w-6 text-[#007DA5]" /> : <Menu className="h-6 w-6 text-slate-700" />}
+              {mobileOpen ? <X className="h-6 w-6 text-brand" /> : <Menu className="h-6 w-6 text-ink" />}
             </button>
           </div>
         </div>
@@ -535,22 +544,22 @@ function HeaderView({
       {mobileOpen && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-5 touch-none overscroll-none sm:p-8 lg:hidden" role="dialog" aria-modal="true">
           <div className="fixed inset-0 touch-none bg-slate-900/45 backdrop-blur-[2px]" onClick={() => setMobileOpen(false)} aria-hidden="true" />
-          <aside className="relative z-10 flex max-h-[88vh] w-[92vw] max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 sm:px-5">
+          <aside className="relative z-10 flex max-h-[88vh] w-[92vw] max-w-md flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line-soft px-4 py-3 sm:px-5">
               <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center" aria-label={t('navigation.logoHome')}>
                 {logoUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={logoUrl} alt="Medical Concept" className="h-10 w-auto object-contain" />
+                  <BrandLogo src={logoUrl} className="h-10 w-auto object-contain" />
                 ) : (
-                  <span className="font-bold text-[#007DA5]">Medical Concept</span>
+                  <span className="font-bold text-brand">Medical Concept</span>
                 )}
               </Link>
               <div className="flex items-center gap-2">
                 {showLang && <LangSwitch />}
+                <ThemeSwitch labels={themeLabels} />
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-sky-50 hover:text-[#007DA5]"
+                  className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-sky-50 hover:text-brand"
                   aria-label={t('navigation.closeMenu')}
                 >
                   <X className="h-5 w-5" />
@@ -564,20 +573,20 @@ function HeaderView({
                   href="/"
                   onClick={() => setMobileOpen(false)}
                   className={`flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-[15px] font-bold transition-colors ${
-                    isHomeActive ? 'bg-sky-50 text-[#007DA5]' : 'text-[#102B3B] hover:bg-slate-50'
+                    isHomeActive ? 'bg-sky-50 text-brand' : 'text-heading hover:bg-soft'
                   }`}
                 >
                   {t('common.home')}
                 </Link>
 
                 {/* Metiers accordion */}
-                <div className="overflow-hidden rounded-xl border border-slate-200/70 bg-slate-50/50">
+                <div className="overflow-hidden rounded-xl border border-line/70 bg-soft/50">
                   <div className="flex items-center justify-between">
                     <Link
                       href="/solutions"
                       onClick={() => setMobileOpen(false)}
                       className={`flex min-h-[44px] flex-1 items-center px-3.5 py-2.5 text-[15px] font-bold transition-colors ${
-                        isSolutionsActive ? 'text-[#007DA5]' : 'text-[#102B3B] hover:text-[#007DA5]'
+                        isSolutionsActive ? 'text-brand' : 'text-heading hover:text-brand'
                       }`}
                     >
                       {t('common.solutionsProfession')}
@@ -586,14 +595,14 @@ function HeaderView({
                       type="button"
                       onClick={() => setExpanded((p) => (p === 'metiers' ? null : 'metiers'))}
                       aria-expanded={expanded === 'metiers'}
-                      className="flex min-h-[44px] min-w-[48px] items-center justify-center border-l border-slate-200/70 text-slate-600 transition-colors hover:text-[#007DA5]"
+                      className="flex min-h-[44px] min-w-[48px] items-center justify-center border-l border-line/70 text-ink-soft transition-colors hover:text-brand"
                       aria-label={t('navigation.toggleSolutions')}
                     >
-                      <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${expanded === 'metiers' ? 'rotate-180 text-[#007DA5]' : ''}`} />
+                      <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${expanded === 'metiers' ? 'rotate-180 text-brand' : ''}`} />
                     </button>
                   </div>
                   {expanded === 'metiers' && (
-                    <div className="space-y-1 border-t border-slate-100 bg-white px-2 pb-2.5 pt-1">
+                    <div className="space-y-1 border-t border-line-soft bg-surface px-2 pb-2.5 pt-1">
                       {professions.map((prof) => {
                         const Icon = PROFESSION_ICONS[prof.id] ?? Stethoscope;
                         return (
@@ -601,19 +610,19 @@ function HeaderView({
                             key={prof.id}
                             href={prof.href}
                             onClick={() => setMobileOpen(false)}
-                            className="flex min-h-[44px] items-center gap-3 rounded-xl px-2.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-sky-50 hover:text-[#007DA5]"
+                            className="flex min-h-[44px] items-center gap-3 rounded-xl px-2.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-sky-50 hover:text-brand"
                           >
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#007DA5]/10 text-[#007DA5]">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
                               <Icon className="h-4 w-4" />
                             </div>
-                            <span className="font-semibold text-slate-800">{prof.name}</span>
+                            <span className="font-semibold text-ink-strong">{prof.name}</span>
                           </Link>
                         );
                       })}
                       <Link
                         href="/solutions"
                         onClick={() => setMobileOpen(false)}
-                        className="mt-1 flex min-h-[44px] items-center justify-between rounded-lg bg-sky-50/70 px-3 py-2 text-[13px] font-bold text-[#007DA5] transition-colors hover:bg-sky-50"
+                        className="mt-1 flex min-h-[44px] items-center justify-between rounded-lg bg-sky-50/70 px-3 py-2 text-[13px] font-bold text-brand transition-colors hover:bg-sky-50"
                       >
                         <span>{t('navigation.viewAllSolutions')}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -623,13 +632,13 @@ function HeaderView({
                 </div>
 
                 {/* Marques accordion */}
-                <div className="overflow-hidden rounded-xl border border-slate-200/70 bg-slate-50/50">
+                <div className="overflow-hidden rounded-xl border border-line/70 bg-soft/50">
                   <div className="flex items-center justify-between">
                     <Link
                       href="/brands"
                       onClick={() => setMobileOpen(false)}
                       className={`flex min-h-[44px] flex-1 items-center px-3.5 py-2.5 text-[15px] font-bold transition-colors ${
-                        isBrandsActive ? 'text-[#007DA5]' : 'text-[#102B3B] hover:text-[#007DA5]'
+                        isBrandsActive ? 'text-brand' : 'text-heading hover:text-brand'
                       }}`}
                     >
                       {t('common.brands')}
@@ -638,20 +647,20 @@ function HeaderView({
                       type="button"
                       onClick={() => setExpanded((p) => (p === 'marques' ? null : 'marques'))}
                       aria-expanded={expanded === 'marques'}
-                      className="flex min-h-[44px] min-w-[48px] items-center justify-center border-l border-slate-200/70 text-slate-600 transition-colors hover:text-[#007DA5]"
+                      className="flex min-h-[44px] min-w-[48px] items-center justify-center border-l border-line/70 text-ink-soft transition-colors hover:text-brand"
                       aria-label={t('navigation.toggleBrands')}
                     >
-                      <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${expanded === 'marques' ? 'rotate-180 text-[#007DA5]' : ''}`} />
+                      <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${expanded === 'marques' ? 'rotate-180 text-brand' : ''}`} />
                     </button>
                   </div>
                   {expanded === 'marques' && (
-                    <div className="space-y-1.5 border-t border-slate-100 bg-white px-2 pb-2.5 pt-1">
+                    <div className="space-y-1.5 border-t border-line-soft bg-surface px-2 pb-2.5 pt-1">
                       {brands.map((brand) => (
                         <Link
                           key={brand.id}
                           href={brand.href}
                           onClick={() => setMobileOpen(false)}
-                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-sky-50 hover:text-[#007DA5]"
+                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-sky-50 hover:text-brand"
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
                             {brand.logoUrl ? (
@@ -660,7 +669,7 @@ function HeaderView({
                                 <img src={brand.logoUrl} alt={brand.name} className="h-auto max-h-6 w-auto max-w-full object-contain" />
                               </div>
                             ) : (
-                              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#007DA5]/10 text-[10px] font-extrabold text-[#007DA5]">
+                              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-brand/10 text-[10px] font-extrabold text-brand">
                                 {brand.name.substring(0, 2).toUpperCase()}
                               </div>
                             )}
@@ -672,7 +681,7 @@ function HeaderView({
                       <Link
                         href="/brands"
                         onClick={() => setMobileOpen(false)}
-                        className="mt-1 flex min-h-[44px] items-center justify-between rounded-lg bg-sky-50/70 px-3 py-2 text-[13px] font-bold text-[#007DA5] transition-colors hover:bg-sky-50"
+                        className="mt-1 flex min-h-[44px] items-center justify-between rounded-lg bg-sky-50/70 px-3 py-2 text-[13px] font-bold text-brand transition-colors hover:bg-sky-50"
                       >
                         <span>{t('navigation.viewAllBrands')}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -694,7 +703,7 @@ function HeaderView({
                           href={localizePath(link.url ?? '#', locale)}
                           onClick={() => setMobileOpen(false)}
                           className={`flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-[15px] font-semibold transition-colors ${
-                            active ? 'bg-sky-50 text-[#007DA5]' : 'text-slate-800 hover:bg-slate-50'
+                            active ? 'bg-sky-50 text-brand' : 'text-ink-strong hover:bg-soft'
                           }`}
                         >
                           {label}
@@ -706,7 +715,7 @@ function HeaderView({
                       href={localizePath('/sav-garantie', locale)}
                       onClick={() => setMobileOpen(false)}
                       className={`flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-[15px] font-semibold transition-colors ${
-                        isWarrantyActive ? 'bg-sky-50 text-[#007DA5]' : 'text-slate-800 hover:bg-slate-50'
+                        isWarrantyActive ? 'bg-sky-50 text-brand' : 'text-ink-strong hover:bg-soft'
                       }`}
                     >
                       {t('navigation.afterSalesWarranty')}
@@ -717,7 +726,7 @@ function HeaderView({
                       key={extra.id}
                       href={localizePath(extra.url ?? '#', locale)}
                       onClick={() => setMobileOpen(false)}
-                      className="flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-[15px] font-semibold text-slate-800 transition-colors hover:bg-slate-50"
+                      className="flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-[15px] font-semibold text-ink-strong transition-colors hover:bg-soft"
                     >
                       {pick(extra.labelFr, extra.labelEn, isEn)}
                     </CmsLink>
@@ -725,11 +734,11 @@ function HeaderView({
                 </div>
 
                 {/* Mobile CTAs */}
-                <div className="flex flex-col gap-2.5 border-t border-slate-100 pt-3">
+                <div className="flex flex-col gap-2.5 border-t border-line-soft pt-3">
                   <CmsLink
                     href={localizePath(demoUrl, locale)}
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[46px] w-full items-center justify-center rounded-xl border border-[#007DA5] px-4 py-2.5 text-sm font-bold text-[#007DA5] transition-colors hover:bg-sky-50"
+                    className="flex min-h-[46px] w-full items-center justify-center rounded-xl border border-brand px-4 py-2.5 text-sm font-bold text-brand transition-colors hover:bg-sky-50"
                   >
                     {demoLabel}
                   </CmsLink>
@@ -743,9 +752,9 @@ function HeaderView({
                   <div className="grid grid-cols-2 gap-2 pt-1">
                     <a
                       href={phoneHref}
-                      className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-[#102B3B] transition-colors hover:bg-slate-200"
+                      className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-muted px-3 py-2 text-xs font-bold text-heading transition-colors hover:bg-muted-strong"
                     >
-                      <Phone className="h-3.5 w-3.5 text-[#007DA5]" />
+                      <Phone className="h-3.5 w-3.5 text-brand" />
                       <span>{t('navigation.call')}</span>
                     </a>
                     <a

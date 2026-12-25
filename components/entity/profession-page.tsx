@@ -15,7 +15,7 @@ type Json = Record<string, any>;
 const arr = (v: unknown): Json[] => (Array.isArray(v) ? v : []);
 const strArr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 
-const H2 = 'text-balance text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl';
+const H2 = 'text-balance text-2xl font-extrabold tracking-tight text-heading sm:text-3xl';
 
 interface SolutionCard {
   image?: string | null;
@@ -95,9 +95,9 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
     [t('common.trainingIncluded'), t('profession.fasterReturnInvestment')],
     [t('profession.financing'), t('profession.flexibleOptionsAvailable')],
   ].map(([title, text]) => (
-    <div key={title} className="rounded-xl border border-slate-200/80 bg-white p-4">
-      <div className="text-sm font-bold text-[#102B3B]">{title}</div>
-      <div className="mt-0.5 text-[13px] text-slate-600">{text}</div>
+    <div key={title} className="rounded-xl border border-line/80 bg-surface p-4">
+      <div className="text-sm font-bold text-heading">{title}</div>
+      <div className="mt-0.5 text-[13px] text-ink-soft">{text}</div>
     </div>
   ));
 
@@ -114,7 +114,7 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
         ]}
         media={
           heroImage && (
-            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-lg" style={{ aspectRatio: heroRatio }}>
+            <div className="overflow-hidden rounded-2xl border border-line/80 bg-muted shadow-lg" style={{ aspectRatio: heroRatio }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={heroImage}
@@ -145,10 +145,10 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
             <h2 className={H2}>{t('profession.whatYouExpectFromEquipment')}</h2>
             <div className={`grid gap-6 ${expectations.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
               {expectations.map((e) => (
-                <div key={e.title} className="rounded-xl border border-t-4 border-slate-200/80 border-t-[#007DA5] bg-white p-6">
-                  {e.metric && <p className="mb-2 text-lg font-extrabold text-[#007DA5]">{e.metric}</p>}
-                  <h3 className="text-base font-bold text-[#102B3B] sm:text-lg">{e.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{e.description}</p>
+                <div key={e.title} className="rounded-xl border border-t-4 border-line/80 border-t-brand bg-surface p-6">
+                  {e.metric && <p className="mb-2 text-lg font-extrabold text-brand">{e.metric}</p>}
+                  <h3 className="text-base font-bold text-heading sm:text-lg">{e.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{e.description}</p>
                 </div>
               ))}
             </div>
@@ -164,7 +164,7 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
               {solutions.map((s) => (
                 <div
                   key={s.title}
-                  className="group relative flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-shadow focus-within:ring-2 focus-within:ring-[#007DA5] hover:shadow-md"
+                  className="group relative flex flex-col rounded-xl border border-line bg-surface p-5 transition-shadow focus-within:ring-2 focus-within:ring-brand hover:shadow-md"
                 >
                   {s.image && (
                     <div className="mb-4 aspect-[4/3] overflow-hidden rounded-lg">
@@ -179,13 +179,13 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
                       />
                     </div>
                   )}
-                  {s.badge && <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-[#007DA5]">{s.badge}</p>}
-                  <h3 className="text-lg font-bold text-[#102B3B]">{s.title}</h3>
-                  {s.description && <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.description}</p>}
+                  {s.badge && <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-brand">{s.badge}</p>}
+                  <h3 className="text-lg font-bold text-heading">{s.title}</h3>
+                  {s.description && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.description}</p>}
                   {/* The link covers the whole card. */}
                   <CmsLink
                     href={s.href}
-                    className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-[#007DA5] after:absolute after:inset-0 after:rounded-xl focus:outline-none"
+                    className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-brand after:absolute after:inset-0 after:rounded-xl focus:outline-none"
                   >
                     {s.linkLabel}
                     <span className="sr-only"> : {s.title}</span>
@@ -202,8 +202,8 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
             <h2 className={H2}>{t('common.theyTrustUs')}</h2>
             <div className={`grid gap-6 ${testimonials.length > 1 ? 'lg:grid-cols-2' : ''}`}>
               {testimonials.map((item) => (
-                <figure key={item.name} className="relative flex flex-col gap-5 rounded-2xl border border-slate-200/90 bg-white p-6 sm:flex-row sm:gap-8 sm:p-8">
-                  <Quote className="absolute right-6 top-6 h-8 w-8 rotate-180 fill-slate-100 text-slate-200" aria-hidden="true" />
+                <figure key={item.name} className="relative flex flex-col gap-5 rounded-2xl border border-line/90 bg-surface p-6 sm:flex-row sm:gap-8 sm:p-8">
+                  <Quote className="absolute right-6 top-6 h-8 w-8 rotate-180 fill-muted text-line" aria-hidden="true" />
                   <div
                     aria-hidden="true"
                     className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#007DA5] to-[#102B3B] text-xl font-extrabold tracking-wider text-white"
@@ -216,23 +216,23 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
                         <Star key={i} className="h-4 w-4 fill-[#FF5A36] text-[#FF5A36]" aria-hidden="true" />
                       ))}
                     </div>
-                    <blockquote className={`font-bold leading-snug text-[#102B3B] ${testimonials.length > 1 ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'}`}>
+                    <blockquote className={`font-bold leading-snug text-heading ${testimonials.length > 1 ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'}`}>
                       {pick(item.quoteFr, item.quoteEn, locale)}
                     </blockquote>
                     <figcaption className="mt-auto">
-                      <p className="font-extrabold text-[#102B3B]">{item.name}</p>
-                      <p className="text-sm font-semibold text-[#007DA5]">{pick(item.roleFr, item.roleEn, locale)}</p>
-                      <p className="text-[13px] text-slate-600">{pick(item.specialtyFr, item.specialtyEn, locale)}</p>
+                      <p className="font-extrabold text-heading">{item.name}</p>
+                      <p className="text-sm font-semibold text-brand">{pick(item.roleFr, item.roleEn, locale)}</p>
+                      <p className="text-[13px] text-ink-soft">{pick(item.specialtyFr, item.specialtyEn, locale)}</p>
                     </figcaption>
                   </div>
                 </figure>
               ))}
             </div>
-            <div className="grid gap-4 rounded-2xl border border-slate-200/70 bg-[#F4F8FA] p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4">{guarantees}</div>
+            <div className="grid gap-4 rounded-2xl border border-line/70 bg-soft p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4">{guarantees}</div>
           </section>
         ) : (
-          <section className="grid items-center gap-8 rounded-2xl border border-slate-200/70 bg-[#F4F8FA] p-6 sm:p-8 md:p-10 lg:grid-cols-2">
-            <p className="text-balance text-lg font-bold leading-relaxed text-[#102B3B] sm:text-xl">
+          <section className="grid items-center gap-8 rounded-2xl border border-line/70 bg-soft p-6 sm:p-8 md:p-10 lg:grid-cols-2">
+            <p className="text-balance text-lg font-bold leading-relaxed text-heading sm:text-xl">
               {pick(p.accompanimentTextFr, p.accompanimentTextEn, locale) ||
                 t('profession.installationSiteTrainingAfterSales', { responseTime })}
             </p>
@@ -243,14 +243,14 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
         {faqs.length > 0 && (
           <section className="space-y-6">
             <h2 className={H2}>{t('profession.frequentlyAskedQuestions')}</h2>
-            <div className="divide-y divide-slate-200 border-y border-slate-200">
+            <div className="divide-y divide-line border-y border-line">
               {faqs.map((f) => (
                 <details key={f.questionFr} className="group">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold text-[#102B3B] transition-colors hover:text-[#007DA5] [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold text-heading transition-colors hover:text-brand [&::-webkit-details-marker]:hidden">
                     {pick(f.questionFr, f.questionEn, locale)}
-                    <ChevronRight className="h-5 w-5 shrink-0 text-[#007DA5] transition-transform group-open:rotate-90" aria-hidden="true" />
+                    <ChevronRight className="h-5 w-5 shrink-0 text-brand transition-transform group-open:rotate-90" aria-hidden="true" />
                   </summary>
-                  <p className="max-w-4xl pb-5 text-sm leading-relaxed text-slate-600 sm:text-base">{pick(f.answerFr, f.answerEn, locale)}</p>
+                  <p className="max-w-4xl pb-5 text-sm leading-relaxed text-ink-soft sm:text-base">{pick(f.answerFr, f.answerEn, locale)}</p>
                 </details>
               ))}
             </div>

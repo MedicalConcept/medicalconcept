@@ -41,11 +41,11 @@ export function ArticleGallery({ photos }: { photos: ArticlePhoto[] }) {
 
   return (
     <div id="galerie-photos" className="scroll-mt-28 space-y-4">
-      <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#102B3B] sm:text-2xl">
-        <Images className="h-5 w-5 shrink-0 text-[#007DA5]" aria-hidden="true" />
+      <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-heading sm:text-2xl">
+        <Images className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
         {t('article.photoGallery')}
       </h2>
-      <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200 bg-[#e9f4f8]">
+      <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-accent">
         <button
           type="button"
           onClick={() => dialog.current?.showModal()}
@@ -68,7 +68,7 @@ export function ArticleGallery({ photos }: { photos: ArticlePhoto[] }) {
             aria-label={`Photo ${i + 1}`}
             aria-current={i === index}
             className={`h-16 w-20 shrink-0 overflow-hidden rounded-xl border-2 sm:h-20 sm:w-24 ${
-              i === index ? 'border-[#007DA5]' : 'border-slate-200 hover:border-slate-400'
+              i === index ? 'border-brand' : 'border-line hover:border-line-strong'
             }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

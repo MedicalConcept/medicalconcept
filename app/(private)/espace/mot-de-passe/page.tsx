@@ -9,7 +9,7 @@ import t from '@/locales/fr/account.json';
 export const metadata: Metadata = { title: t.password.heading };
 export const instant = false;
 
-const linkClass = 'text-sm font-semibold text-[#007DA5] hover:underline';
+const linkClass = 'text-sm font-semibold text-brand hover:underline';
 
 export default async function PasswordPage() {
   const user = await requireSession();

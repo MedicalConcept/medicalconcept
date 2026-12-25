@@ -51,7 +51,7 @@ export function GridViewToggle({
   onChange: (cols: GridColumns) => void;
 }) {
   return (
-    <div className="flex overflow-hidden rounded-lg border border-slate-200 bg-white">
+    <div className="flex overflow-hidden rounded-lg border border-line bg-surface">
       {OPTIONS.map(({ cols, Icon, label }) => (
         <button
           key={cols}
@@ -63,7 +63,7 @@ export function GridViewToggle({
           className={`flex h-8 w-9 items-center justify-center transition-colors ${
             value === cols
               ? 'bg-[#007DA5] text-white'
-              : 'text-slate-500 hover:bg-slate-50 hover:text-[#007DA5]'
+              : 'text-ink-muted hover:bg-soft hover:text-brand'
           }`}
         >
           <Icon className="h-4 w-4" />

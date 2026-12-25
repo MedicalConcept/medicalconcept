@@ -64,12 +64,12 @@ function ContactSkeleton() {
     <section className="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-12">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <div className="lg:col-span-5 space-y-4">
-          <div className="h-8 w-40 rounded-lg bg-slate-100 animate-pulse" />
-          <div className="h-64 rounded-2xl bg-slate-100 animate-pulse" />
-          <div className="h-48 rounded-xl bg-slate-100 animate-pulse" />
+          <div className="h-8 w-40 rounded-lg bg-muted animate-pulse" />
+          <div className="h-64 rounded-2xl bg-muted animate-pulse" />
+          <div className="h-48 rounded-xl bg-muted animate-pulse" />
         </div>
         <div className="lg:col-span-7">
-          <div className="h-[560px] rounded-2xl bg-slate-100 animate-pulse" />
+          <div className="h-[560px] rounded-2xl bg-muted animate-pulse" />
         </div>
       </div>
     </section>
@@ -99,7 +99,7 @@ export default async function ContactPage({
   const heroBadge = pick(cmsPage?.heroBadgeFr, cmsPage?.heroBadgeEn, loc);
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-surface min-h-screen">
       {/* Hero — static, prerendered */}
       <PageHero
         badge={heroBadge}
@@ -223,7 +223,7 @@ async function ContactDynamic({
     <section className="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-12 overflow-hidden space-y-12">
       {bodyHtml && (
         <div
-          className="prose prose-slate max-w-none bg-[#f8fbfd] rounded-2xl border border-slate-200/80 p-6"
+          className="prose prose-slate max-w-none bg-soft rounded-2xl border border-line/80 p-6"
           dangerouslySetInnerHTML={{ __html: bodyHtml }}
         />
       )}
@@ -232,8 +232,8 @@ async function ContactDynamic({
         {/* Left column */}
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-4">
-            <h2 className="text-xl font-bold text-[#102B3B]">{t('contact.reachUs')}</h2>
-            <div className="space-y-3 text-sm leading-relaxed text-slate-700">
+            <h2 className="text-xl font-bold text-heading">{t('contact.reachUs')}</h2>
+            <div className="space-y-3 text-sm leading-relaxed text-ink">
               <div className="flex items-center gap-3 min-h-[40px]">
                 <span className="w-9 h-9 rounded-lg bg-emerald-50 text-[#25D366] flex items-center justify-center shrink-0 border border-emerald-100 shadow-xs">
                   <MessageCircle className="w-4 h-4" />
@@ -242,49 +242,49 @@ async function ContactDynamic({
                   href={`https://wa.me/${whatsappDigits}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#007DA5] font-semibold hover:underline"
+                  className="text-brand font-semibold hover:underline"
                 >
                   {whatsappDisplay}
                 </a>
               </div>
               <div className="flex items-center gap-3 min-h-[40px]">
-                <span className="w-9 h-9 rounded-lg bg-sky-50 text-[#007DA5] flex items-center justify-center shrink-0 border border-sky-100 shadow-xs">
+                <span className="w-9 h-9 rounded-lg bg-sky-50 text-brand flex items-center justify-center shrink-0 border border-sky-100 shadow-xs">
                   <Phone className="w-4 h-4" />
                 </span>
-                <a href={`tel:${phoneHref}`} className="text-[#007DA5] font-semibold hover:underline">
+                <a href={`tel:${phoneHref}`} className="text-brand font-semibold hover:underline">
                   {phoneDisplay}
                 </a>
               </div>
               <div className="flex items-center gap-3 min-h-[40px]">
-                <span className="w-9 h-9 rounded-lg bg-sky-50 text-[#007DA5] flex items-center justify-center shrink-0 border border-sky-100 shadow-xs">
+                <span className="w-9 h-9 rounded-lg bg-sky-50 text-brand flex items-center justify-center shrink-0 border border-sky-100 shadow-xs">
                   <Mail className="w-4 h-4" />
                 </span>
-                <a href={`mailto:${email}`} className="text-[#007DA5] font-semibold hover:underline break-all">
+                <a href={`mailto:${email}`} className="text-brand font-semibold hover:underline break-all">
                   {email}
                 </a>
               </div>
               <div className="flex items-start gap-3 pt-0.5">
-                <span className="w-9 h-9 rounded-lg bg-sky-50 text-[#007DA5] flex items-center justify-center shrink-0 border border-sky-100 shadow-xs mt-0.5">
+                <span className="w-9 h-9 rounded-lg bg-sky-50 text-brand flex items-center justify-center shrink-0 border border-sky-100 shadow-xs mt-0.5">
                   <MapPin className="w-4 h-4" />
                 </span>
-                <div className="text-slate-700 font-medium text-sm">
-                  <span className="font-semibold text-slate-900 block">{t('contact.address')}</span>
+                <div className="text-ink font-medium text-sm">
+                  <span className="font-semibold text-ink-strong block">{t('contact.address')}</span>
                   {addressText}
                 </div>
               </div>
               {hoursText && (
                 <div className="flex items-start gap-3 pt-0.5">
-                  <span className="w-9 h-9 rounded-lg bg-sky-50 text-[#007DA5] flex items-center justify-center shrink-0 border border-sky-100 shadow-xs mt-0.5">
+                  <span className="w-9 h-9 rounded-lg bg-sky-50 text-brand flex items-center justify-center shrink-0 border border-sky-100 shadow-xs mt-0.5">
                     <Clock className="w-4 h-4" />
                   </span>
-                  <div className="text-slate-700 font-medium text-sm">
-                    <span className="font-semibold text-slate-900 block">{t('contact.hours')}</span>
+                  <div className="text-ink font-medium text-sm">
+                    <span className="font-semibold text-ink-strong block">{t('contact.hours')}</span>
                     {hoursText}
                   </div>
                 </div>
               )}
 
-              <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-2.5">
+              <div className="pt-3 border-t border-line-soft flex flex-wrap gap-2.5">
                 <a
                   href={tiktokUrl}
                   target="_blank"
@@ -298,7 +298,7 @@ async function ContactDynamic({
                   href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg bg-pink-50 border border-pink-100 text-[#E4405F] text-sm font-semibold hover:bg-pink-100 transition-colors shadow-2xs"
+                  className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg bg-pink-50 border border-pink-100 text-[#E4405F] text-sm font-semibold hover:bg-pink-100 dark:border-pink-400/30 dark:bg-pink-400/10 dark:text-pink-300 dark:hover:bg-pink-400/20 transition-colors shadow-2xs"
                 >
                   <SocialIcon id="instagram" />
                   <span>Instagram</span>
@@ -307,7 +307,7 @@ async function ContactDynamic({
                   href={facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg bg-blue-50 border border-blue-100 text-[#1877F2] text-sm font-semibold hover:bg-blue-100 transition-colors shadow-2xs"
+                  className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg bg-blue-50 border border-blue-100 text-[#1877F2] text-sm font-semibold hover:bg-blue-100 dark:text-[#7DB3FF] transition-colors shadow-2xs"
                 >
                   <SocialIcon id="facebook" />
                   <span>Facebook</span>
@@ -318,7 +318,7 @@ async function ContactDynamic({
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg bg-sky-50 border border-sky-100 text-[#007DA5] text-sm font-semibold hover:bg-sky-100 transition-colors shadow-2xs"
+                    className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg bg-sky-50 border border-sky-100 text-brand text-sm font-semibold hover:bg-sky-100 transition-colors shadow-2xs"
                   >
                     <Globe className="w-4 h-4" />
                     <span>{soc.label}</span>
@@ -329,7 +329,7 @@ async function ContactDynamic({
           </div>
 
           {/* Google Maps */}
-          <div className="w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+          <div className="w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-line shadow-sm">
             <iframe
               src={mapEmbedUrl}
               width="100%"
@@ -343,14 +343,14 @@ async function ContactDynamic({
           </div>
 
           {/* SAV box */}
-          <div className="bg-[#f0f6f8] rounded-xl p-5 border border-slate-200/60 space-y-3">
-            <h3 className="text-sm font-bold text-[#102B3B]">
+          <div className="bg-tint rounded-xl p-5 border border-line/60 space-y-3">
+            <h3 className="text-sm font-bold text-heading">
               {t('contact.needAfterSalesInterventionTechnical')}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">
               {t('contact.allEquipmentComes2Year')}
             </p>
-            <NextLink href={savFormHref} className="inline-flex items-center gap-1.5 text-sm font-bold text-[#007DA5] hover:underline">
+            <NextLink href={savFormHref} className="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline">
               <span>{t('contact.openSavSupportForm')}</span>
               <span aria-hidden="true">→</span>
             </NextLink>

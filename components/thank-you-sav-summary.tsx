@@ -27,10 +27,10 @@ export function SavSummary() {
 
   return (
     <div className="space-y-3">
-      <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm text-slate-600 shadow-2xs">
+      <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 rounded-xl border border-line bg-surface px-5 py-3 text-sm text-ink-soft shadow-2xs">
         {items.map((item) => (
           <span key={item.label}>
-            {item.label} <strong className="tabular-nums text-[#102B3B]">{item.value}</strong>
+            {item.label} <strong className="tabular-nums text-heading">{item.value}</strong>
           </span>
         ))}
       </div>

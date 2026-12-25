@@ -11,8 +11,8 @@ export default function NotFound() {
   const t = useTranslations();
   return (
     <div className="mx-auto max-w-7xl space-y-4 px-4 py-20 md:px-8">
-      <h1 className="text-3xl font-extrabold text-[#102B3B]">{t('notFound.pageNotFound')}</h1>
-      <Link href="/" className="font-semibold text-[#007DA5] hover:underline">
+      <h1 className="text-3xl font-extrabold text-heading">{t('notFound.pageNotFound')}</h1>
+      <Link href="/" className="font-semibold text-brand hover:underline">
         {t('notFound.backHome')}
       </Link>
     </div>

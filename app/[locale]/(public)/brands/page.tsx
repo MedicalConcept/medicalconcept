@@ -118,26 +118,26 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
         <BrandsExplorer brands={cards} locale={loc} />
 
         {/* Service guarantee strip */}
-        <div className="mt-8 flex flex-col justify-between gap-6 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-6 sm:p-8 lg:flex-row lg:flex-wrap lg:items-center">
+        <div className="mt-8 flex flex-col justify-between gap-6 rounded-2xl border border-line/80 bg-soft p-6 sm:p-8 lg:flex-row lg:flex-wrap lg:items-center">
           <div className="flex min-w-0 max-w-2xl flex-1 items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#007DA5]/10 text-[#007DA5]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <path d="m9 12 2 2 4-4" />
               </svg>
             </div>
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-[#102B3B] sm:text-lg">
+              <h3 className="text-base font-bold text-heading sm:text-lg">
                 {t('brands.oneDedicatedPartnerAllBrands', { count: cards.length })}
               </h3>
-              <p className="text-sm leading-relaxed text-slate-600">
+              <p className="text-sm leading-relaxed text-ink-soft">
                 {t('brands.genuineManufacturerParts2Year')}
               </p>
             </div>
           </div>
           <Link
             href="/warranty"
-            className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#007DA5] bg-white px-5 py-2.5 text-sm font-semibold text-[#007DA5] transition-colors hover:bg-sky-50 lg:w-auto"
+            className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-brand bg-surface px-5 py-2.5 text-sm font-semibold text-brand transition-colors hover:bg-sky-50 lg:w-auto"
           >
             {t('brands.afterSalesWarranty')}
           </Link>

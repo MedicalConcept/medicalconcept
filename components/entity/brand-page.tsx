@@ -17,7 +17,7 @@ import type { AppLocale } from '@/i18n/routing';
 type Json = Record<string, string | undefined>;
 const arr = <T = Json,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 
-const H2 = 'text-balance text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl';
+const H2 = 'text-balance text-2xl font-extrabold tracking-tight text-heading sm:text-3xl';
 
 function OutsideLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -85,11 +85,11 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
 
   // Rows flagged `detailsOnly` appear in the details window, not on the card.
   const specs = (p: Product, all = false) => (
-    <dl className="divide-y divide-slate-100 border-t border-slate-100 text-sm">
+    <dl className="divide-y divide-line-soft border-t border-line-soft text-sm">
       {arr<Json & { detailsOnly?: boolean }>(p.specs).filter((s) => all || !s.detailsOnly).map((s) => (
         <div key={s.labelFr} className="grid grid-cols-12 gap-3 py-2.5">
-          <dt className="col-span-5 text-slate-600 sm:col-span-4">{pick(s.labelFr, s.labelEn, locale)}</dt>
-          <dd className="col-span-7 font-medium text-[#102B3B] sm:col-span-8">{pick(s.valueFr, s.valueEn, locale)}</dd>
+          <dt className="col-span-5 text-ink-soft sm:col-span-4">{pick(s.labelFr, s.labelEn, locale)}</dt>
+          <dd className="col-span-7 font-medium text-heading sm:col-span-8">{pick(s.valueFr, s.valueEn, locale)}</dd>
         </div>
       ))}
     </dl>
@@ -102,7 +102,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
     const description = pick(p.descriptionFr, p.descriptionEn, locale);
     const name = pick(p.nameFr, p.nameEn, locale);
     if (!subtitle && !description && !features.length && !indications.length && !arr(p.specs).length) return null;
-    const heading = 'mb-2.5 text-xs font-bold uppercase tracking-wider text-[#102B3B]';
+    const heading = 'mb-2.5 text-xs font-bold uppercase tracking-wider text-heading';
     return (
       <ProductDetails
         name={name}
@@ -124,10 +124,10 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
           </>
         }
       >
-        <div className="space-y-6 p-6 text-sm text-slate-700">
+        <div className="space-y-6 p-6 text-sm text-ink">
           <div className="relative h-56 overflow-hidden rounded-xl border border-slate-100 bg-white sm:h-72">{photo(p)}</div>
           <div className="space-y-1.5">
-            {subtitle && <p className="font-semibold text-[#102B3B]">{subtitle}</p>}
+            {subtitle && <p className="font-semibold text-heading">{subtitle}</p>}
             {description && <p className="leading-relaxed">{description}</p>}
           </div>
           {features.length > 0 && (
@@ -136,7 +136,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
               <ul className="space-y-2">
                 {features.map((f) => (
                   <li key={f} className="flex gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#007DA5]" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                     {f}
                   </li>
                 ))}
@@ -159,7 +159,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
               </ul>
             </div>
           )}
-          <p className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
+          <p className="flex items-center gap-2 rounded-xl border border-line bg-soft p-4 text-xs">
             <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
             {t('brand.twoYearWarrantyAfterSales')}
           </p>
@@ -210,9 +210,9 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
         {features.length > 0 && (
           <section aria-label={t('brand.highlights')} className={`grid gap-6 ${features.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
             {features.map((f) => (
-              <div key={f.titleFr} className="rounded-xl border border-t-4 border-slate-200/80 border-t-[#007DA5] bg-white p-6">
-                <h2 className="text-base font-bold text-[#102B3B] sm:text-lg">{pick(f.titleFr, f.titleEn, locale)}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{pick(f.descriptionFr, f.descriptionEn, locale)}</p>
+              <div key={f.titleFr} className="rounded-xl border border-t-4 border-line/80 border-t-brand bg-surface p-6">
+                <h2 className="text-base font-bold text-heading sm:text-lg">{pick(f.titleFr, f.titleEn, locale)}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{pick(f.descriptionFr, f.descriptionEn, locale)}</p>
               </div>
             ))}
           </section>
@@ -227,20 +227,20 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
                 return (
                   <div
                     key={p.id}
-                    className={`group overflow-hidden rounded-2xl border border-slate-200/90 bg-white transition-shadow hover:shadow-md ${
+                    className={`group overflow-hidden rounded-2xl border border-line/90 bg-surface transition-shadow hover:shadow-md ${
                       wide ? 'grid md:grid-cols-12' : 'flex flex-col'
                     }`}
                   >
                     <div
-                      className={`relative h-64 overflow-hidden border-b border-slate-100 sm:h-72 ${
+                      className={`relative h-64 overflow-hidden border-b border-line-soft sm:h-72 ${
                         wide ? 'md:col-span-5 md:h-auto md:min-h-[340px] md:border-b-0 md:border-r' : ''
                       } ${p.imageFit === 'cover' ? 'bg-slate-100' : 'bg-white'}`}
                     >
                       {photo(p)}
                     </div>
                     <div className={`flex flex-1 flex-col p-6 ${wide ? 'sm:p-8 md:col-span-7' : 'sm:p-7'}`}>
-                      <h3 className="text-xl font-extrabold tracking-tight text-[#102B3B] sm:text-2xl">{name}</h3>
-                      <p className="mb-5 mt-1.5 text-sm leading-relaxed text-slate-600">{pick(p.subtitleFr, p.subtitleEn, locale)}</p>
+                      <h3 className="text-xl font-extrabold tracking-tight text-heading sm:text-2xl">{name}</h3>
+                      <p className="mb-5 mt-1.5 text-sm leading-relaxed text-ink-soft">{pick(p.subtitleFr, p.subtitleEn, locale)}</p>
                       {specs(p)}
                       <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
                         <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={BUTTON_PRIMARY}>
@@ -261,7 +261,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
         {comparison && rows.length > 0 && (
           <section className="space-y-6">
             <h2 className={H2}>{pick(comparison.titleFr, comparison.titleEn, locale)}</h2>
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+            <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
               <table className="w-full text-left text-[13px] sm:text-sm">
                 <thead className="bg-[#102B3B] text-xs uppercase tracking-wider text-white">
                   <tr>
@@ -270,12 +270,12 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
                     <th scope="col" className="px-3 py-3.5 sm:px-6">{pick(comparison.col3Fr, comparison.col3En, locale)}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-line-soft">
                   {rows.map((r) => (
-                    <tr key={r.criteriaFr} className="even:bg-slate-50/60">
-                      <th scope="row" className="px-3 py-3.5 font-semibold text-slate-800 sm:px-6">{pick(r.criteriaFr, r.criteriaEn, locale)}</th>
-                      <td className="px-3 py-3.5 font-medium text-[#102B3B] sm:px-6">{pick(r.brandValueFr, r.brandValueEn, locale)}</td>
-                      <td className="px-3 py-3.5 text-slate-600 sm:px-6">{pick(r.otherValueFr, r.otherValueEn, locale)}</td>
+                    <tr key={r.criteriaFr} className="even:bg-soft/60">
+                      <th scope="row" className="px-3 py-3.5 font-semibold text-ink-strong sm:px-6">{pick(r.criteriaFr, r.criteriaEn, locale)}</th>
+                      <td className="px-3 py-3.5 font-medium text-heading sm:px-6">{pick(r.brandValueFr, r.brandValueEn, locale)}</td>
+                      <td className="px-3 py-3.5 text-ink-soft sm:px-6">{pick(r.otherValueFr, r.otherValueEn, locale)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -292,7 +292,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
                 <li key={a.labelFr}>
                   <CmsLink
                     href={localizePath(a.path || '/solutions-par-metier', locale)}
-                    className="inline-flex min-h-[40px] items-center rounded-3xl border border-[#007DA5] bg-white px-5 py-2 text-sm font-medium text-[#007DA5] transition-colors hover:bg-sky-50"
+                    className="inline-flex min-h-[40px] items-center rounded-3xl border border-brand bg-surface px-5 py-2 text-sm font-medium text-brand transition-colors hover:bg-sky-50"
                   >
                     {pick(a.labelFr, a.labelEn, locale)}
                   </CmsLink>
@@ -303,10 +303,10 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
         )}
 
         {sheets?.url && (
-          <section className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200/80 bg-[#f4f8fa] p-6 sm:flex-row sm:items-center sm:p-8">
+          <section className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-line/80 bg-soft p-6 sm:flex-row sm:items-center sm:p-8">
             <div className="space-y-1">
-              <h2 className="text-base font-bold text-[#102B3B] sm:text-lg">{pick(sheets.titleFr, sheets.titleEn, locale)}</h2>
-              <p className="text-sm text-slate-600">{pick(sheets.subtitleFr, sheets.subtitleEn, locale)}</p>
+              <h2 className="text-base font-bold text-heading sm:text-lg">{pick(sheets.titleFr, sheets.titleEn, locale)}</h2>
+              <p className="text-sm text-ink-soft">{pick(sheets.subtitleFr, sheets.subtitleEn, locale)}</p>
             </div>
             <div className="shrink-0">
               <OutsideLink href={sheets.url}>{pick(sheets.buttonLabelFr, sheets.buttonLabelEn, locale) || siteLabel}</OutsideLink>

@@ -39,7 +39,7 @@ export function LegalDocument({
       : '';
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       <PageHero
         badge={pick(page?.heroBadgeFr, page?.heroBadgeEn, locale)}
         title={pick(page?.titleFr, page?.titleEn, locale) || defaultTitle}
@@ -48,10 +48,10 @@ export function LegalDocument({
       />
 
       <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-12">
-        <div className="max-w-4xl space-y-8 text-slate-700">
+        <div className="max-w-4xl space-y-8 text-ink">
           {bodyHtml && (
             <div
-              className="prose prose-slate max-w-none rounded-2xl border border-slate-200 bg-[#f8fbfd] p-6"
+              className="prose prose-slate max-w-none rounded-2xl border border-line bg-soft p-6"
               dangerouslySetInnerHTML={{ __html: bodyHtml }}
             />
           )}
