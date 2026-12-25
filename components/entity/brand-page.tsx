@@ -83,9 +83,10 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
     );
   };
 
-  const specs = (p: Product) => (
+  // Rows flagged `detailsOnly` appear in the details window, not on the card.
+  const specs = (p: Product, all = false) => (
     <dl className="divide-y divide-slate-100 border-t border-slate-100 text-sm">
-      {arr(p.specs).map((s) => (
+      {arr<Json & { detailsOnly?: boolean }>(p.specs).filter((s) => all || !s.detailsOnly).map((s) => (
         <div key={s.labelFr} className="grid grid-cols-12 gap-3 py-2.5">
           <dt className="col-span-5 text-slate-600 sm:col-span-4">{pick(s.labelFr, s.labelEn, locale)}</dt>
           <dd className="col-span-7 font-medium text-[#102B3B] sm:col-span-8">{pick(s.valueFr, s.valueEn, locale)}</dd>
@@ -97,20 +98,34 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
   const details = (p: Product) => {
     const features = list(p.keyFeaturesFr, p.keyFeaturesEn);
     const indications = list(p.clinicalIndicationsFr, p.clinicalIndicationsEn);
-    const description = pick(p.descriptionFr, p.descriptionEn, locale) || pick(p.subtitleFr, p.subtitleEn, locale);
+    const subtitle = pick(p.subtitleFr, p.subtitleEn, locale);
+    const description = pick(p.descriptionFr, p.descriptionEn, locale);
     const name = pick(p.nameFr, p.nameEn, locale);
-    if (!description && !features.length && !indications.length && !arr(p.specs).length) return null;
+    if (!subtitle && !description && !features.length && !indications.length && !arr(p.specs).length) return null;
     const heading = 'mb-2.5 text-xs font-bold uppercase tracking-wider text-[#102B3B]';
     return (
       <ProductDetails
         name={name}
+        sheetLabel={tt('Fiche technique', 'Technical sheet')}
         category={pick(p.categoryFr, p.categoryEn, locale)}
         buttonLabel={tt('Plus de détails', 'More details')}
         closeLabel={tt('Fermer', 'Close')}
+        actions={
+          <>
+            <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={PRIMARY}>
+              {tt('Nous contacter', 'Contact us')}
+              <span className="sr-only"> : {name}</span>
+            </CmsLink>
+            {b.externalSiteUrl && <OutsideLink href={b.externalSiteUrl}>{siteLabel}</OutsideLink>}
+          </>
+        }
       >
         <div className="space-y-6 p-6 text-sm text-slate-700">
           <div className="relative h-56 overflow-hidden rounded-xl border border-slate-100 bg-white sm:h-72">{photo(p)}</div>
-          {description && <p className="leading-relaxed">{description}</p>}
+          <div className="space-y-1.5">
+            {subtitle && <p className="font-semibold text-[#102B3B]">{subtitle}</p>}
+            {description && <p className="leading-relaxed">{description}</p>}
+          </div>
           {features.length > 0 && (
             <div>
               <h4 className={heading}>{tt('Points forts', 'Key features')}</h4>
@@ -127,7 +142,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
           {arr(p.specs).length > 0 && (
             <div>
               <h4 className={heading}>{tt('Caractéristiques techniques', 'Technical specifications')}</h4>
-              {specs(p)}
+              {specs(p, true)}
             </div>
           )}
           {indications.length > 0 && (
@@ -144,13 +159,6 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
             <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
             {tt('Garantie 2 ans · SAV en Tunisie · Formation sur site', '2-year warranty · After-sales support in Tunisia · On-site training')}
           </p>
-          <div className="flex flex-wrap gap-3">
-            <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={PRIMARY}>
-              {tt('Nous contacter', 'Contact us')}
-              <span className="sr-only"> : {name}</span>
-            </CmsLink>
-            {b.externalSiteUrl && <OutsideLink href={b.externalSiteUrl}>{siteLabel}</OutsideLink>}
-          </div>
         </div>
       </ProductDetails>
     );

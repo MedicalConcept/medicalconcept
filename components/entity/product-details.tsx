@@ -5,14 +5,17 @@ import { X } from 'lucide-react';
 
 interface ProductDetailsProps {
   name: string;
+  sheetLabel: string;
   category?: string;
   buttonLabel: string;
   closeLabel: string;
+  /** Buttons kept visible at the bottom of the window. */
+  actions: ReactNode;
   children: ReactNode;
 }
 
 /** "More details" button opening the product sheet in a native dialog. */
-export function ProductDetails({ name, category, buttonLabel, closeLabel, children }: ProductDetailsProps) {
+export function ProductDetails({ name, sheetLabel, category, buttonLabel, closeLabel, actions, children }: ProductDetailsProps) {
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -30,11 +33,14 @@ export function ProductDetails({ name, category, buttonLabel, closeLabel, childr
         aria-label={name}
         // A click on the dialog element itself is a click on the backdrop.
         onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
-        className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto overscroll-contain rounded-2xl bg-white p-0 text-left shadow-2xl backdrop:bg-slate-950/70"
+        className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl flex-col overflow-hidden rounded-2xl bg-white p-0 text-left shadow-2xl backdrop:bg-slate-950/70 open:flex"
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-100 bg-white px-6 py-4">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-100 bg-white px-6 py-4">
           <div>
-            {category && <p className="text-xs font-bold uppercase tracking-wider text-[#007DA5]">{category}</p>}
+            <p className="text-xs text-slate-500">
+              <span className="font-bold uppercase tracking-wider text-[#007DA5]">{sheetLabel}</span>
+              {category && <> · {category}</>}
+            </p>
             <h3 className="text-xl font-bold text-[#102B3B]">{name}</h3>
           </div>
           <button
@@ -46,7 +52,9 @@ export function ProductDetails({ name, category, buttonLabel, closeLabel, childr
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
-        {children}
+        {/* Only this part scrolls, so the scrollbar stays between the header and the buttons. */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        <div className="flex shrink-0 flex-wrap gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:justify-end">{actions}</div>
       </dialog>
     </>
   );

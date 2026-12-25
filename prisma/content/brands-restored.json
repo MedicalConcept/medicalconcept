@@ -645,8 +645,8 @@
         {
           "labelFr": "Durée du test",
           "labelEn": "Test duration",
-          "valueFr": "environ 50 secondes",
-          "valueEn": "approx. 50 seconds"
+          "valueFr": "environ 30 secondes",
+          "valueEn": "approx. 30 seconds"
         },
         {
           "labelFr": "Plage",
@@ -657,12 +657,58 @@
         {
           "labelFr": "Dimensions / poids",
           "labelEn": "Dimensions / weight",
-          "valueFr": "614 × 964 × 1139 mm, 45,1 kg",
-          "valueEn": "614 × 964 × 1139 mm, 45.1 kg"
+          "valueFr": "614 × 964 × 1239 mm, 41,1 kg",
+          "valueEn": "614 × 964 × 1239 mm, 41.1 kg"
+        },
+        {
+          "labelFr": "Écran",
+          "labelEn": "Display",
+          "valueFr": "couleur tactile 10,1 pouces",
+          "valueEn": "10.1-inch color touchscreen",
+          "detailsOnly": true
+        },
+        {
+          "labelFr": "Connectivité",
+          "labelEn": "Connectivity",
+          "valueFr": "Wi-Fi, Bluetooth, USB, LAN",
+          "valueEn": "Wi-Fi, Bluetooth, USB, LAN",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
-      "order": 1
+      "order": 1,
+      "categoryFr": "Recherche & Hôpital",
+      "categoryEn": "Research & Hospital",
+      "descriptionFr": "L’InBody 970S utilise jusqu’à 3 MHz pour mieux distinguer l’eau intracellulaire de l’eau extracellulaire, et fournit plus de 130 paramètres en 30 secondes environ.",
+      "descriptionEn": "The InBody 970S measures up to 3 MHz to better separate intracellular from extracellular water, and delivers more than 130 parameters in about 30 seconds.",
+      "keyFeaturesFr": [
+        "6 fréquences, de 5 kHz à 3 MHz",
+        "Angle de phase global et segmentaire",
+        "Équilibre hydrique (ratio ECW) global et segmentaire",
+        "6 types de feuilles de résultats, dont recherche, eau corporelle et enfant",
+        "Comparaison des résultats par tranche d’âge",
+        "Guidage vocal"
+      ],
+      "keyFeaturesEn": [
+        "6 frequencies, from 5 kHz to 3 MHz",
+        "Whole-body and segmental phase angle",
+        "Whole-body and segmental water balance (ECW ratio)",
+        "6 result sheet types, including research, body water and children",
+        "Results compared by age group",
+        "Voice guidance"
+      ],
+      "clinicalIndicationsFr": [
+        "Recherche clinique",
+        "Suivi de l’équilibre hydrique",
+        "Nutrition clinique",
+        "Suivi de la performance sportive"
+      ],
+      "clinicalIndicationsEn": [
+        "Clinical research",
+        "Body water balance monitoring",
+        "Clinical nutrition",
+        "Sports performance monitoring"
+      ]
     },
     "inbody-770s": {
       "brandId": "inbody",
@@ -682,8 +728,8 @@
         {
           "labelFr": "Mesure",
           "labelEn": "Measurement",
-          "valueFr": "15 impédances, 5 fréquences, 5 segments",
-          "valueEn": "15 impedances, 5 frequencies, 5 segments"
+          "valueFr": "25 impédances, 5 fréquences, 5 segments",
+          "valueEn": "25 impedances, 5 frequencies, 5 segments"
         },
         {
           "labelFr": "Fréquences",
@@ -700,18 +746,53 @@
         {
           "labelFr": "Plage",
           "labelEn": "Weight range",
-          "valueFr": "1 à 270 kg, dès 3 ans",
-          "valueEn": "1 to 270 kg, ages 3+"
+          "valueFr": "2 à 270 kg, dès 3 ans",
+          "valueEn": "2 to 270 kg, ages 3+"
         },
         {
           "labelFr": "Dimensions / poids",
           "labelEn": "Dimensions / weight",
-          "valueFr": "520 × 854 × 1175 mm, 38 kg",
-          "valueEn": "520 × 854 × 1175 mm, 38 kg"
+          "valueFr": "526 × 854 × 1175 mm, 35,7 kg",
+          "valueEn": "526 × 854 × 1175 mm, 35.7 kg"
+        },
+        {
+          "labelFr": "Connectivité",
+          "labelEn": "Connectivity",
+          "valueFr": "Wi-Fi, Bluetooth, USB, RJ45 Ethernet",
+          "valueEn": "Wi-Fi, Bluetooth, USB, RJ45 Ethernet",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
-      "order": 2
+      "order": 2,
+      "categoryFr": "Recherche & Hôpital",
+      "categoryEn": "Research & Hospital",
+      "descriptionFr": "L’InBody 770S délivre une analyse en profondeur sur 5 fréquences (5, 50, 250, 500, 1000 kHz) et une évaluation pointue de l’angle de phase, corps entier et par segment.",
+      "descriptionEn": "The InBody 770S delivers deep analysis across 5 frequencies (5, 50, 250, 500, 1000 kHz) with whole-body and segmental phase angle assessment.",
+      "keyFeaturesFr": [
+        "Analyse multifréquence sur 5 fréquences (5 kHz à 1000 kHz)",
+        "Angle de phase global et segmentaire à 50 kHz",
+        "Rapport ECW/TBW segmentaire haute précision",
+        "Feuille de résultats recherche et composition corporelle complète"
+      ],
+      "keyFeaturesEn": [
+        "Simultaneous multi-frequency analysis across 5 frequencies (5 kHz to 1000 kHz)",
+        "Whole-body and segmental phase angle at 50 kHz",
+        "High-precision segmental ECW/TBW ratio",
+        "Comprehensive research and body composition result sheets"
+      ],
+      "clinicalIndicationsFr": [
+        "Suivi dialyse & insuffisance rénale",
+        "Sarcopénie & dénutrition clinique",
+        "Médecine du sport olympique & réathlétisation",
+        "Oncologie & réhabilitation métabolique"
+      ],
+      "clinicalIndicationsEn": [
+        "Dialysis & renal failure monitoring",
+        "Sarcopenia & clinical malnutrition",
+        "Olympic sports medicine & return-to-play",
+        "Oncology & metabolic rehabilitation"
+      ]
     },
     "inbody-580": {
       "brandId": "inbody",
@@ -755,12 +836,40 @@
         {
           "labelFr": "Dimensions / poids",
           "labelEn": "Dimensions / weight",
-          "valueFr": "662 × 862 × 1124 mm, 24,4 kg",
-          "valueEn": "662 × 862 × 1124 mm, 24.4 kg"
+          "valueFr": "502 × 892 × 1124 mm, 24,4 kg",
+          "valueEn": "502 × 892 × 1124 mm, 24.4 kg"
         }
       ],
       "showInCustomLayout": true,
-      "order": 3
+      "order": 3,
+      "categoryFr": "Cabinet Spécialisé",
+      "categoryEn": "Specialized Practice",
+      "descriptionFr": "Idéal pour les cabinets de kinésithérapie, nutrition et médecine du sport. Fournit l’analyse de l’eau intracellulaire et extracellulaire et l’angle de phase avec une interface tactile intuitive.",
+      "descriptionEn": "Ideal for physiotherapy, nutrition, and sports medicine clinics. Delivers intracellular and extracellular water plus phase angle through an intuitive touchscreen interface.",
+      "keyFeaturesFr": [
+        "4 fréquences de test (5, 50, 250, 500 kHz)",
+        "Évaluation de l’eau totale, intracellulaire et extracellulaire",
+        "Analyse de la masse grasse et musculaire segmentaire",
+        "Impression A4, ou thermique avec l’imprimante en option"
+      ],
+      "keyFeaturesEn": [
+        "4 test frequencies (5, 50, 250, 500 kHz)",
+        "Total, intracellular, and extracellular body water analysis",
+        "Segmental lean mass and fat mass analysis",
+        "A4 printout, or thermal printout with the optional printer"
+      ],
+      "clinicalIndicationsFr": [
+        "Cabinets de kinésithérapie et rééducation fonctionnelle",
+        "Consultations diététiques et nutrition clinique",
+        "Cliniques de chirurgie bariatrique",
+        "Centres médico-sportifs"
+      ],
+      "clinicalIndicationsEn": [
+        "Physiotherapy and functional rehabilitation practices",
+        "Dietary and clinical nutrition consultations",
+        "Bariatric surgery clinics",
+        "Sports medicine centers"
+      ]
     },
     "inbody-380": {
       "brandId": "inbody",
@@ -804,12 +913,65 @@
         {
           "labelFr": "Dimensions / poids",
           "labelEn": "Dimensions / weight",
-          "valueFr": "426 × 872 × 1070 mm, 16 kg",
-          "valueEn": "426 × 872 × 1070 mm, 16 kg"
+          "valueFr": "416 × 872 × 1070 mm, 16 kg",
+          "valueEn": "416 × 872 × 1070 mm, 16 kg"
+        },
+        {
+          "labelFr": "Écran",
+          "labelEn": "Display",
+          "valueFr": "7 pouces",
+          "valueEn": "7-inch",
+          "detailsOnly": true
+        },
+        {
+          "labelFr": "Plage",
+          "labelEn": "Weight range",
+          "valueFr": "2 à 300 kg",
+          "valueEn": "2 to 300 kg",
+          "detailsOnly": true
+        },
+        {
+          "labelFr": "Connectivité",
+          "labelEn": "Connectivity",
+          "valueFr": "Wi-Fi, Bluetooth",
+          "valueEn": "Wi-Fi, Bluetooth",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
-      "order": 4
+      "order": 4,
+      "categoryFr": "Compact & Pliable",
+      "categoryEn": "Compact & Foldable",
+      "descriptionFr": "L’InBody 380 réunit l’analyse segmentaire, l’eau corporelle et l’angle de phase du corps entier dans un appareil compact et pliable.",
+      "descriptionEn": "The InBody 380 combines segmental analysis, body water and whole-body phase angle in a compact, foldable device.",
+      "keyFeaturesFr": [
+        "Structure pliable, facile à ranger",
+        "Angle de phase du corps entier",
+        "Équilibre hydrique (ratio ECW)",
+        "Identification des patients par QR code",
+        "Feuille de résultats dédiée aux enfants",
+        "Impression thermique avec l’imprimante en option"
+      ],
+      "keyFeaturesEn": [
+        "Foldable structure, easy to store",
+        "Whole-body phase angle",
+        "Water balance (ECW ratio)",
+        "User identification by QR code",
+        "Dedicated result sheet for children",
+        "Thermal printout with the optional printer"
+      ],
+      "clinicalIndicationsFr": [
+        "Cabinets médicaux et de nutrition",
+        "Salles de sport",
+        "Suivi de la composition corporelle",
+        "Suivi de la croissance de l’enfant"
+      ],
+      "clinicalIndicationsEn": [
+        "Medical and nutrition practices",
+        "Gyms",
+        "Body composition tracking",
+        "Child growth tracking"
+      ]
     },
     "inbody-270s": {
       "brandId": "inbody",
@@ -841,8 +1003,8 @@
         {
           "labelFr": "Durée du test",
           "labelEn": "Test duration",
-          "valueFr": "environ 15 secondes",
-          "valueEn": "approx. 15 seconds"
+          "valueFr": "environ 30 secondes",
+          "valueEn": "approx. 30 seconds"
         },
         {
           "labelFr": "Plage",
@@ -855,10 +1017,45 @@
           "labelEn": "Dimensions / weight",
           "valueFr": "356 × 796 × 995 mm, 13,4 kg",
           "valueEn": "356 × 796 × 995 mm, 13.4 kg"
+        },
+        {
+          "labelFr": "Design",
+          "labelEn": "Design",
+          "valueFr": "Châssis pliable ultra-résistant",
+          "valueEn": "Heavy-duty foldable frame",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
-      "order": 5
+      "order": 5,
+      "categoryFr": "Mobile & Polyvalent",
+      "categoryEn": "Mobile & Versatile",
+      "descriptionFr": "L’InBody 270S se plie facilement pour le transport (sac en option). Idéal pour les bilans délocalisés, les clubs sportifs en déplacement et les espaces restreints.",
+      "descriptionEn": "InBody 270S folds easily for transport (carrying bag optional), ideal for field screenings, traveling sports clubs, and compact consultation rooms.",
+      "keyFeaturesFr": [
+        "Design pliable, sac de transport en option",
+        "3 fréquences de mesure (20, 50, 100 kHz)",
+        "Analyse musculaire et grasse segmentaire",
+        "Guidage vocal multilingue"
+      ],
+      "keyFeaturesEn": [
+        "Foldable design, optional carrying bag",
+        "3 measurement frequencies (20, 50, 100 kHz)",
+        "Segmental muscle and body fat analysis",
+        "Multilingual voice guidance"
+      ],
+      "clinicalIndicationsFr": [
+        "Consultations mobiles et bilans en entreprise",
+        "Salles de sport premium et personal training",
+        "Suivi terrain de clubs sportifs",
+        "Cabinets diététiques"
+      ],
+      "clinicalIndicationsEn": [
+        "Mobile consultations and corporate wellness screenings",
+        "Premium gyms and personal training studios",
+        "Field monitoring for sports clubs",
+        "Nutritionist practices"
+      ]
     },
     "inbody-tensiometre": {
       "brandId": "inbody",
@@ -927,44 +1124,84 @@
         {
           "labelFr": "Mesure",
           "labelEn": "Measurement",
-          "valueFr": "Force de préhension digitale (Handgrip strength)",
-          "valueEn": "Digital handgrip strength"
+          "valueFr": "Force de préhension, par capteur de force",
+          "valueEn": "Handgrip strength, with a load cell sensor"
         },
         {
           "labelFr": "Plage",
           "labelEn": "Range",
-          "valueFr": "Jusqu'à 100 kg avec haute précision numérique",
-          "valueEn": "Up to 100 kg with digital precision"
+          "valueFr": "1 à 100 kg, précision ±0,5 kg",
+          "valueEn": "1 to 100 kg, ±0.5 kg accuracy"
         },
         {
           "labelFr": "Affichage",
           "labelEn": "Display",
-          "valueFr": "Écran numérique instantané avec mémoire de résultat",
-          "valueEn": "Instant digital display with result memory"
+          "valueFr": "Écran LCD 3 pouces",
+          "valueEn": "3-inch LCD"
         },
         {
           "labelFr": "Connectivité",
           "labelEn": "Connectivity",
-          "valueFr": "Synchronisation directe aux bilans InBody",
-          "valueEn": "Direct sync with InBody assessment reports"
+          "valueFr": "Bluetooth, vers les analyseurs InBody",
+          "valueEn": "Bluetooth, to InBody analyzers"
         },
         {
           "labelFr": "Indication",
           "labelEn": "Indications",
           "valueFr": "Dépistage sarcopénie, bilan de forme & rééducation",
           "valueEn": "Sarcopenia screening, fitness assessment & rehab"
+        },
+        {
+          "labelFr": "Alimentation",
+          "labelEn": "Power",
+          "valueFr": "2 piles AA",
+          "valueEn": "2 AA batteries",
+          "detailsOnly": true
+        },
+        {
+          "labelFr": "Dimensions / poids",
+          "labelEn": "Dimensions / weight",
+          "valueFr": "140 × 230 × 50 mm, environ 650 g",
+          "valueEn": "140 × 230 × 50 mm, approx. 650 g",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
-      "order": 7
+      "order": 7,
+      "categoryFr": "Force musculaire",
+      "categoryEn": "Muscle strength",
+      "descriptionFr": "L’InGrip mesure la force de préhension, un indicateur simple de la force musculaire. Associé à un analyseur InBody, il complète le bilan de la masse musculaire.",
+      "descriptionEn": "The InGrip measures handgrip strength, a simple indicator of muscle strength. Paired with an InBody analyzer, it complements the muscle mass assessment.",
+      "keyFeaturesFr": [
+        "Capteur de force précis et durable",
+        "Résultats transmis sans fil à l’InBody",
+        "Poignée réglable",
+        "Léger et sans câble"
+      ],
+      "keyFeaturesEn": [
+        "Accurate, durable load cell sensor",
+        "Results sent wirelessly to the InBody",
+        "Adjustable grip",
+        "Lightweight and cable-free"
+      ],
+      "clinicalIndicationsFr": [
+        "Dépistage de la sarcopénie",
+        "Bilan de forme",
+        "Rééducation"
+      ],
+      "clinicalIndicationsEn": [
+        "Sarcopenia screening",
+        "Fitness assessment",
+        "Rehabilitation"
+      ]
     },
     "inbody-stadiometre": {
       "brandId": "inbody",
       "categoryId": "diagnostics",
       "nameFr": "Stadiomètre InBody",
       "nameEn": "InBody Digital Stadiometer",
-      "subtitleFr": "Stadiomètre numérique de précision pour une mesure automatique et exacte de la taille.",
-      "subtitleEn": "Precision digital ultrasonic stadiometer for fast, automated height measurement.",
+      "subtitleFr": "Stadiomètre numérique sur pied, pour une mesure précise de la taille.",
+      "subtitleEn": "Free-standing digital stadiometer for accurate height measurement.",
       "image": "/api/media/file/optimized/product-inbody-stadiometre.webp",
       "altImage": null,
       "imageAltFr": "Stadiomètre InBody",
@@ -976,8 +1213,8 @@
         {
           "labelFr": "Technologie",
           "labelEn": "Technology",
-          "valueFr": "Mesure automatique sans contact haute précision",
-          "valueEn": "High-precision automated contactless measurement"
+          "valueFr": "Mesure numérique par barre de tête",
+          "valueEn": "Digital measurement with head bar"
         },
         {
           "labelFr": "Plage de mesure",
@@ -986,26 +1223,61 @@
           "valueEn": "35 cm to 210 cm (±1 mm accuracy)"
         },
         {
-          "labelFr": "Inclinomètre",
-          "labelEn": "Inclinometer",
-          "valueFr": "Ajustement automatique du niveau d'aplomb",
-          "valueEn": "Automatic plumb-level calibration"
+          "labelFr": "Alimentation",
+          "labelEn": "Power",
+          "valueFr": "4 piles AA, sans câble",
+          "valueEn": "4 AA batteries, cable-free"
         },
         {
           "labelFr": "Connectivité",
           "labelEn": "Connectivity",
-          "valueFr": "Transfert instantané vers l'analyseur InBody",
-          "valueEn": "Instant wireless transfer to InBody analyzer"
+          "valueFr": "Bluetooth, vers l’analyseur InBody",
+          "valueEn": "Bluetooth, to the InBody analyzer"
         },
         {
           "labelFr": "Conception",
           "labelEn": "Design",
-          "valueFr": "Structure autoportante, portable et ergonomique",
-          "valueEn": "Freestanding, portable, ergonomic frame"
+          "valueFr": "Structure autoportante en aluminium",
+          "valueEn": "Free-standing aluminum frame"
+        },
+        {
+          "labelFr": "Dimensions / poids",
+          "labelEn": "Dimensions / weight",
+          "valueFr": "390 × 500 × 2190 mm, 8,5 kg",
+          "valueEn": "390 × 500 × 2190 mm, 8.5 kg",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
-      "order": 8
+      "order": 8,
+      "categoryFr": "Mesure de la taille",
+      "categoryEn": "Height measurement",
+      "descriptionFr": "Le patient se place sur la plateforme, vous abaissez la barre de tête et la taille s’affiche. Elle peut être transmise à l’InBody par Bluetooth.",
+      "descriptionEn": "The patient stands on the footplate, you lower the head bar and the height is displayed. It can be sent to the InBody over Bluetooth.",
+      "keyFeaturesFr": [
+        "Barre de tête et écran réunis en un seul élément",
+        "Écran LCD rétroéclairé de 2,5 pouces",
+        "Verrouillage de la mesure",
+        "Fonctionne sur piles, sans câble",
+        "Montage rapide"
+      ],
+      "keyFeaturesEn": [
+        "Head bar and display in a single unit",
+        "2.5-inch backlit LCD",
+        "Measurement lock",
+        "Battery operated, no cables",
+        "Quick assembly"
+      ],
+      "clinicalIndicationsFr": [
+        "Cabinets et cliniques",
+        "Bilans de nutrition",
+        "Suivi de la croissance"
+      ],
+      "clinicalIndicationsEn": [
+        "Practices and clinics",
+        "Nutrition assessments",
+        "Growth tracking"
+      ]
     },
     "humantecar-hcr1002": {
       "brandId": "humantecar",
@@ -1025,8 +1297,8 @@
         {
           "labelFr": "Fréquence",
           "labelEn": "Frequency",
-          "valueFr": "447 à 660 kHz (moyenne fréquence)",
-          "valueEn": "447 to 660 kHz (medium frequency)"
+          "valueFr": "447 / 448 kHz",
+          "valueEn": "447 / 448 kHz"
         },
         {
           "labelFr": "Modes",
@@ -1051,6 +1323,13 @@
           "labelEn": "HydraFascia electrodes",
           "valueFr": "Lymphanova et Structuranova",
           "valueEn": "Lymphanova and Structuranova"
+        },
+        {
+          "labelFr": "Dimensions / poids",
+          "labelEn": "Dimensions / weight",
+          "valueFr": "53 × 27 × 19 cm, 7,5 kg",
+          "valueEn": "53 × 27 × 19 cm, 7.5 kg",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
@@ -1109,7 +1388,37 @@
         }
       ],
       "showInCustomLayout": true,
-      "order": 10
+      "order": 10,
+      "categoryFr": "Esthétique professionnelle",
+      "categoryEn": "Professional aesthetics",
+      "descriptionFr": "Le mode capacitif agit sur les tissus mous, le mode résistif sur les tissus plus fibreux. Le soin s’effectue avec l’Émulsion Électrolytique et associe la technologie au massage manuel.",
+      "descriptionEn": "The capacitive mode works on soft tissue, the resistive mode on more fibrous tissue. Treatments use the Electrolytic Emulsion and combine technology with manual massage.",
+      "keyFeaturesFr": [
+        "Deux modes : capacitif et résistif",
+        "3 niveaux d’énergie",
+        "Complémentaire du massage manuel",
+        "Thermotrim : température contrôlée par 2 capteurs"
+      ],
+      "keyFeaturesEn": [
+        "Two modes: capacitive and resistive",
+        "3 energy levels",
+        "Complements manual massage",
+        "Thermotrim: temperature controlled by 2 sensors"
+      ],
+      "clinicalIndicationsFr": [
+        "Relâchement cutané",
+        "Rides",
+        "Rétention d’eau",
+        "Jambes lourdes",
+        "Cellulite"
+      ],
+      "clinicalIndicationsEn": [
+        "Skin laxity",
+        "Wrinkles",
+        "Water retention",
+        "Heavy legs",
+        "Cellulite"
+      ]
     },
     "omeo-cosmetique": {
       "brandId": "omeoenergetica",
@@ -1158,7 +1467,33 @@
         }
       ],
       "showInCustomLayout": true,
-      "order": 11
+      "order": 11,
+      "categoryFr": "Cosmétique",
+      "categoryEn": "Skincare",
+      "descriptionFr": "Une gamme majoritairement d’origine naturelle, qui complète les soins en institut et l’entretien à domicile. Hors aromathérapie, les produits contiennent l’AME, un complexe d’actifs d’origine naturelle.",
+      "descriptionEn": "A mostly naturally derived range that complements in-clinic treatments and home care. Except for the aromatherapy line, products contain AME, a complex of naturally derived active ingredients.",
+      "keyFeaturesFr": [
+        "Complexe AME d’origine naturelle",
+        "Gammes Rebalancing et Anti-Aging Formula",
+        "Gamme aromathérapie",
+        "Produits cabine et produits pour la revente"
+      ],
+      "keyFeaturesEn": [
+        "Naturally derived AME complex",
+        "Rebalancing and Anti-Aging Formula ranges",
+        "Aromatherapy range",
+        "Treatment room and retail products"
+      ],
+      "clinicalIndicationsFr": [
+        "Rides et perte d’élasticité",
+        "Peau terne et impuretés",
+        "Peau sensible"
+      ],
+      "clinicalIndicationsEn": [
+        "Wrinkles and loss of elasticity",
+        "Dull skin and impurities",
+        "Sensitive skin"
+      ]
     },
     "zamar-z-one": {
       "brandId": "zamar",
@@ -1204,10 +1539,59 @@
           "labelEn": "Medical class",
           "valueFr": "IIa (CE)",
           "valueEn": "Class IIa (CE)"
+        },
+        {
+          "labelFr": "Écran",
+          "labelEn": "Display",
+          "valueFr": "tactile 5 pouces",
+          "valueEn": "5-inch touchscreen",
+          "detailsOnly": true
+        },
+        {
+          "labelFr": "Traitements mémorisables",
+          "labelEn": "Storable treatments",
+          "valueFr": "2",
+          "valueEn": "2",
+          "detailsOnly": true
+        },
+        {
+          "labelFr": "Dimensions",
+          "labelEn": "Dimensions",
+          "valueFr": "29 × 26 × 30 cm",
+          "valueEn": "29 × 26 × 30 cm",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
-      "order": 12
+      "order": 12,
+      "categoryFr": "Cryothérapie compressive",
+      "categoryEn": "Compressive cryotherapy",
+      "descriptionFr": "Le Z-ONE associe froid contrôlé et compression dans un appareil facile à transporter, prêt à l’emploi au cabinet comme au bord du terrain.",
+      "descriptionEn": "The Z-ONE combines controlled cold and compression in an easy-to-carry unit, ready to use in the clinic or pitch-side.",
+      "keyFeaturesFr": [
+        "Sans glace et sans eau",
+        "Contact direct des manchons avec la zone traitée",
+        "Compression active, 3 niveaux",
+        "Écran tactile simple à prendre en main"
+      ],
+      "keyFeaturesEn": [
+        "No ice, no water",
+        "Wraps in direct contact with the treated area",
+        "Active compression, 3 levels",
+        "Easy-to-use touchscreen"
+      ],
+      "clinicalIndicationsFr": [
+        "Contusions",
+        "Contractures",
+        "Tendinopathies",
+        "Récupération sportive"
+      ],
+      "clinicalIndicationsEn": [
+        "Contusions",
+        "Contractures",
+        "Tendinopathies",
+        "Sports recovery"
+      ]
     },
     "zamar-zc3": {
       "brandId": "zamar",
@@ -1256,7 +1640,35 @@
         }
       ],
       "showInCustomLayout": true,
-      "order": 13
+      "order": 13,
+      "categoryFr": "Chaud, froid & contraste",
+      "categoryEn": "Hot, cold & contrast",
+      "descriptionFr": "Le ZC3 associe froid, chaleur et compression. Il permet d’enchaîner les deux températures pour la thérapie par contraste.",
+      "descriptionEn": "The ZC3 combines cold, heat and compression. It can alternate both temperatures for contrast therapy.",
+      "keyFeaturesFr": [
+        "Froid, chaud et contraste dans un seul appareil",
+        "Sans glace et sans eau",
+        "Contact direct des manchons avec la zone traitée",
+        "Compression active, 3 niveaux"
+      ],
+      "keyFeaturesEn": [
+        "Cold, heat and contrast in a single device",
+        "No ice, no water",
+        "Wraps in direct contact with the treated area",
+        "Active compression, 3 levels"
+      ],
+      "clinicalIndicationsFr": [
+        "Contusions",
+        "Contractures",
+        "Tendinopathies",
+        "Récupération sportive"
+      ],
+      "clinicalIndicationsEn": [
+        "Contusions",
+        "Contractures",
+        "Tendinopathies",
+        "Sports recovery"
+      ]
     },
     "mad-up-pro": {
       "brandId": "mad-up",
@@ -1302,6 +1714,13 @@
           "labelEn": "Safety",
           "valueFr": "Dispositif médical certifié CE · calibration automatique",
           "valueEn": "CE certified medical device · automatic LOP calibration"
+        },
+        {
+          "labelFr": "Dimensions",
+          "labelEn": "Dimensions",
+          "valueFr": "44 × 28 × 15 cm",
+          "valueEn": "44 × 28 × 15 cm",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
@@ -1351,6 +1770,13 @@
           "labelEn": "Safe working load",
           "valueFr": "150 kg",
           "valueEn": "150 kg"
+        },
+        {
+          "labelFr": "Poids de la table",
+          "labelEn": "Table weight",
+          "valueFr": "170 kg",
+          "valueEn": "170 kg",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
