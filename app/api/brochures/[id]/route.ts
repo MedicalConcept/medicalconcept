@@ -1,17 +1,25 @@
-import { readFile } from 'node:fs/promises';
-import { hasRole } from '@/lib/auth/roles';
-import { getCurrentUser } from '@/lib/auth/session';
-import { brochureFile } from '@/lib/cms/brochures';
+import { saveBrochure } from '@/lib/cms/brochures';
+import { readStored, slugify } from '@/lib/cms/files';
+import { canOpen, PRIVATE_HEADERS } from '@/lib/cms/uploads';
+import { getPrisma } from '@/lib/db';
 
-const headers = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff' };
+type Context = { params: Promise<{ id: string }> };
 
 /** A private PDF, for administrators. Anyone else gets the same answer as for a file that doesn't exist. */
-export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
-  const user = await getCurrentUser();
-  const file = user && !user.mustChangePassword && hasRole(user.role, 'admin') ? brochureFile((await params).id) : undefined;
-  const content = file && (await readFile(/* turbopackIgnore: true */ file.path).catch(() => null));
-  if (!content) return new Response(null, { status: 404, headers });
+export async function GET(_: Request, { params }: Context) {
+  const { id } = await params;
+  const brochure = /^[\w-]+$/.test(id) && (await canOpen('admin')) ? await getPrisma().brochure.findUnique({ where: { id } }) : null;
+  const content = brochure && (await readStored('brochures', brochure.filename));
+  if (!content) return new Response(null, { status: 404, headers: PRIVATE_HEADERS });
   return new Response(new Uint8Array(content), {
-    headers: { ...headers, 'Content-Type': 'application/pdf', 'Content-Disposition': `inline; filename="${file.name}"` },
+    headers: {
+      ...PRIVATE_HEADERS, 'Content-Type': 'application/pdf', 'X-Frame-Options': 'SAMEORIGIN',
+      'Content-Disposition': `inline; filename="${slugify(brochure.label)}-${slugify(brochure.locale)}.pdf"`,
+    },
   });
+}
+
+/** Changes a brochure, with or without a new PDF. */
+export async function POST(request: Request, { params }: Context) {
+  return Response.json(await saveBrochure(request, (await params).id), { headers: PRIVATE_HEADERS });
 }

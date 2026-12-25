@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ChevronDown, Download } from 'lucide-react';
+import { ChevronDown, Download, Printer } from 'lucide-react';
 import { BackLink } from '@/components/cms/back-link';
 import { DeleteButton } from '@/components/cms/delete-button';
 import { CmsForm, Field } from '@/components/cms/form';
 import { MarkRead } from '@/components/cms/mark-read';
 import { Badge, PageHeader, Panel } from '@/components/cms/parts';
+import { PreviewPdf, PrintPdf } from '@/components/cms/pdf-actions';
 import { ReplyBox } from '@/components/cms/reply-box';
 import type { MessageStatus } from '@/generated/prisma/enums';
 import { requireUser } from '@/lib/auth/session';
@@ -31,22 +32,29 @@ function StatusButton({ id, status, label }: { id: string; status: MessageStatus
   );
 }
 
+const FILE_BUTTON = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-soft transition-colors hover:bg-soft hover:text-brand disabled:opacity-60';
+
+/** The name shows the PDF; the icons download and print it. */
 function BrochureList({ items }: { items: Brochure[] }) {
   return (
     <ul className="divide-y divide-line-soft">
-      {items.map(({ id, label, locale }) => (
-        <li key={id} className="flex items-center justify-between gap-3 py-1.5 text-sm">
-          <a href={`/api/brochures/${id}`} target="_blank" rel="noopener" className="flex min-h-[44px] min-w-0 items-center font-semibold text-brand hover:underline">
-            {label} ({t.requests.languages[locale]})
-          </a>
-          <a
-            href={`/api/brochures/${id}`} download aria-label={`${t.requests.brochure.download} ${label} (${t.requests.languages[locale]})`}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-soft transition-colors hover:bg-soft hover:text-brand"
-          >
-            <Download className="h-[18px] w-[18px]" aria-hidden="true" />
-          </a>
-        </li>
-      ))}
+      {items.map(({ id, label, locale }) => {
+        const url = `/api/brochures/${id}`;
+        const name = `${label} (${labelOf(t.requests.languages, locale)})`;
+        return (
+          <li key={id} className="flex items-center gap-1 py-1.5 text-sm">
+            <PreviewPdf url={url} name={name} className="mr-auto flex min-h-[44px] min-w-0 items-center text-left font-semibold text-brand hover:underline">
+              {name}
+            </PreviewPdf>
+            <a href={url} download title={t.brochures.download} aria-label={`${t.brochures.download} ${name}`} className={FILE_BUTTON}>
+              <Download className="h-[18px] w-[18px]" aria-hidden="true" />
+            </a>
+            <PrintPdf url={url} label={`${t.brochures.print} ${name}`} className={FILE_BUTTON}>
+              <Printer className="h-[18px] w-[18px]" aria-hidden="true" />
+            </PrintPdf>
+          </li>
+        );
+      })}
     </ul>
   );
 }

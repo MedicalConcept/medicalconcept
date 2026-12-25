@@ -12,7 +12,8 @@ const MENU: { group: GroupId; items: { id: ItemId; href?: string; role?: UserRol
     group: 'content',
     items: [
       { id: 'articles' }, { id: 'events' }, { id: 'brands' }, { id: 'products' },
-      { id: 'professions' }, { id: 'testimonials' }, { id: 'media' }, { id: 'pages' },
+      { id: 'professions' }, { id: 'testimonials' }, { id: 'media', href: '/espace/mediatheque' },
+      { id: 'brochures', href: '/espace/brochures', role: 'admin' }, { id: 'pages' },
     ],
   },
   {

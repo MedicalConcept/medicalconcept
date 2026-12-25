@@ -8,11 +8,7 @@
     "soon": "Bientôt",
     "unread": "non lues",
     "logout": "Se déconnecter",
-    "groups": {
-      "main": "",
-      "content": "Contenu",
-      "settings": "Réglages"
-    },
+    "groups": { "main": "", "content": "Contenu", "settings": "Réglages" },
     "items": {
       "dashboard": "Tableau de bord",
       "requests": "Demandes",
@@ -55,57 +51,15 @@
     "notArchived": "Toutes, sauf archivées",
     "empty": "Aucune demande pour le moment.",
     "noMatch": "Aucune demande ne correspond à ces filtres.",
-    "columns": {
-      "name": "Nom",
-      "type": "Type",
-      "device": "Produit",
-      "date": "Reçue le",
-      "status": "Statut"
-    },
-    "categories": {
-      "CONTACT": "Contact",
-      "DEMO": "Démonstration",
-      "QUOTE": "Devis",
-      "SAV": "SAV",
-      "BROCHURE": "Brochure"
-    },
-    "statuses": {
-      "unread": "Non lue",
-      "read": "Lue",
-      "archived": "Archivée"
-    },
-    "urgencies": {
-      "low": "Faible",
-      "medium": "Moyenne",
-      "high": "Élevée",
-      "critical": "Critique"
-    },
-    "languages": {
-      "fr": "français",
-      "en": "anglais"
-    },
-    "channels": {
-      "email": "E-mail",
-      "whatsapp": "WhatsApp"
-    },
+    "columns": { "name": "Nom", "type": "Type", "device": "Produit", "date": "Reçue le", "status": "Statut" },
+    "categories": { "CONTACT": "Contact", "DEMO": "Démonstration", "QUOTE": "Devis", "SAV": "SAV", "BROCHURE": "Brochure" },
+    "statuses": { "unread": "Non lue", "read": "Lue", "archived": "Archivée" },
+    "urgencies": { "low": "Faible", "medium": "Moyenne", "high": "Élevée", "critical": "Critique" },
+    "languages": { "fr": "français", "en": "anglais" },
+    "channels": { "email": "E-mail", "whatsapp": "WhatsApp" },
     "allSources": "Toutes les sources",
-    "sources": {
-      "website": "Site web",
-      "phone": "Téléphone",
-      "whatsapp": "WhatsApp",
-      "email": "E-mail",
-      "visit": "Visite",
-      "event": "Événement",
-      "other": "Autre"
-    },
-    "teamSources": {
-      "phone": "Téléphone",
-      "whatsapp": "WhatsApp",
-      "email": "E-mail",
-      "visit": "Visite",
-      "event": "Événement",
-      "other": "Autre"
-    },
+    "sources": { "website": "Site web", "phone": "Téléphone", "whatsapp": "WhatsApp", "email": "E-mail", "visit": "Visite", "event": "Événement", "other": "Autre" },
+    "teamSources": { "phone": "Téléphone", "whatsapp": "WhatsApp", "email": "E-mail", "visit": "Visite", "event": "Événement", "other": "Autre" },
     "new": "Nouvelle demande",
     "edit": "Modifier la demande",
     "editShort": "Modifier",
@@ -167,8 +121,7 @@
         "fr": "Cette brochure n’existe pas en français. Prévenez le client avant de l’envoyer.",
         "en": "Cette brochure n’existe pas en anglais. Prévenez le client avant de l’envoyer."
       },
-      "others": "Choisir une autre brochure",
-      "download": "Télécharger"
+      "others": "Choisir une autre brochure"
     },
     "reply": {
       "title": "Répondre",
@@ -181,10 +134,7 @@
       "help": "Rien ne part d’ici : vous envoyez le message vous-même.",
       "noEmail": "Le client n’a pas laissé d’e-mail.",
       "noWhatsapp": "Ce numéro ne permet pas d’ouvrir WhatsApp.",
-      "subject": {
-        "fr": "Votre demande {reference} – Medical Concept",
-        "en": "Your request {reference} – Medical Concept"
-      },
+      "subject": { "fr": "Votre demande {reference} – Medical Concept", "en": "Your request {reference} – Medical Concept" },
       "messages": {
         "fr": {
           "CONTACT": "Bonjour {name},\n\nMerci pour votre message. \n\nCordialement,\nL’équipe Medical Concept",
@@ -227,18 +177,10 @@
     },
     "total": "{count} photos",
     "totalOne": "1 photo",
-    "columns": {
-      "1": "1 colonne",
-      "2": "2 colonnes",
-      "3": "3 colonnes"
-    },
+    "columns": { "1": "1 colonne", "2": "2 colonnes", "3": "3 colonnes" },
     "show": "Afficher",
     "onSite": "Photos utilisables",
-    "views": {
-      "unused": "Jamais utilisées",
-      "undescribed": "Sans description",
-      "private": "Privées, à trier"
-    },
+    "views": { "unused": "Jamais utilisées", "undescribed": "Sans description", "private": "Privées, à trier" },
     "toSort": "{count} photos privées à trier",
     "toSortOne": "1 photo privée à trier",
     "sortHelp": "Les visiteurs ne peuvent pas voir ces photos. Rendez utilisables celles qui servent au site et supprimez les autres.",
@@ -275,15 +217,8 @@
     "noUsePrivate": "Nulle part : une photo privée ne peut pas être affichée sur le site.",
     "locked": "Pour supprimer cette photo, remplacez-la d’abord aux endroits ci-dessus.",
     "places": {
-      "article": "Article",
-      "event": "Événement",
-      "brand": "Marque",
-      "product": "Produit",
-      "profession": "Profession",
-      "testimonial": "Témoignage ou client",
-      "page": "Page",
-      "settings": "Réglages",
-      "code": "Mise en page"
+      "article": "Article", "event": "Événement", "brand": "Marque", "product": "Produit", "profession": "Profession",
+      "testimonial": "Témoignage ou client", "page": "Page", "settings": "Réglages", "code": "Mise en page"
     },
     "homePage": "Page d’accueil",
     "siteSettings": "Réglages généraux",
@@ -314,13 +249,7 @@
     "allLanguages": "Toutes les langues",
     "empty": "Aucune brochure pour le moment.",
     "noMatch": "Aucune brochure ne correspond à ces filtres.",
-    "columns": {
-      "label": "Nom",
-      "subject": "Produit",
-      "locale": "Langue",
-      "size": "Poids",
-      "updated": "Modifiée le"
-    },
+    "columns": { "label": "Nom", "subject": "Produit", "locale": "Langue", "size": "Poids", "updated": "Modifiée le" },
     "wholeBrand": "toute la gamme",
     "new": "Ajouter une brochure",
     "newIntro": "Elle sera proposée dans les demandes de brochure pour ce produit.",
@@ -355,23 +284,9 @@
     "status": "Résultat",
     "allStatuses": "Tous les résultats",
     "empty": "Aucune activité ne correspond.",
-    "columns": {
-      "date": "Date",
-      "user": "Compte",
-      "action": "Action",
-      "details": "Détails",
-      "ip": "Adresse IP",
-      "status": "Résultat"
-    },
-    "statuses": {
-      "success": "Réussi",
-      "failure": "Échec",
-      "blocked": "Bloqué"
-    },
-    "users": {
-      "server": "Serveur",
-      "unknown": "Compte inconnu"
-    },
+    "columns": { "date": "Date", "user": "Compte", "action": "Action", "details": "Détails", "ip": "Adresse IP", "status": "Résultat" },
+    "statuses": { "success": "Réussi", "failure": "Échec", "blocked": "Bloqué" },
+    "users": { "server": "Serveur", "unknown": "Compte inconnu" },
     "actions": {
       "LOGIN": "Connexion",
       "LOGOUT": "Déconnexion",
