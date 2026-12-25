@@ -12,6 +12,11 @@ const FORM_CATEGORIES = new Set(['CONTACT', 'DEMO', 'QUOTE', 'SAV']);
 const MESSAGE_STATUSES = new Set(['unread', 'read', 'archived']);
 
 export async function seedMessages(prisma: PrismaClient) {
+  // Requests live in the CMS from now on: importing again must not bring back deleted ones or undo changes.
+  if (await prisma.auditLog.count({ where: { entity: 'request' } })) {
+    console.log('  Message: already managed in the CMS, skipped');
+    return;
+  }
   const items = collectionItems<LegacyMessage>('messages.json');
 
   for (const m of items) {

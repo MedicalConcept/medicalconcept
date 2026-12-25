@@ -68,6 +68,17 @@ enum MessageStatus {
   archived
 }
 
+/// Where a request came from. Everything but `website` is added by the team.
+enum RequestSource {
+  website
+  phone
+  whatsapp
+  email
+  visit
+  event
+  other
+}
+
 enum FormCategory {
   CONTACT
   DEMO
@@ -672,6 +683,9 @@ model Message {
   brochureChannel String?
   smtpDelivered   Boolean @default(false)
   adminNotes      String?
+  source          RequestSource @default(website)
+  /// Username, for requests added by the team.
+  createdBy       String?
 
   createdAt DateTime @default(now())
 
