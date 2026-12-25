@@ -8,7 +8,7 @@ import { cleanMessage, cleanText, createRateLimiter } from '@/lib/validation/for
 
 const ContactSubmissionSchema = z.object({
   requestType: z
-    .enum(['Une démonstration', 'Un devis', 'Conseil & étude', 'Autre demande'])
+    .enum(['Une démonstration', 'Un devis', 'Conseil & étude', 'Une brochure', 'Autre demande'])
     .optional()
     .default('Autre demande'),
   // Note: zod messages are intentionally omitted — API errors are localized
@@ -31,11 +31,16 @@ const ContactSubmissionSchema = z.object({
   city: cleanText(CONTACT_RULES.cityMax).optional().default(''),
   device: cleanText(CONTACT_RULES.deviceMax).optional().default(''),
   message: cleanMessage(CONTACT_RULES.messageMax).optional().default(''),
+  // Brochure requests only.
+  brochureLocale: z.enum(['fr', 'en']).optional().default('fr'),
+  brochureChannel: z.enum(['email', 'whatsapp']).optional().default('email'),
   consent: z.literal(true),
   // UI locale — used only to localize error responses, never stored.
   locale: z.enum(['fr', 'en']).optional().default('fr'),
   // Honeypot — bots fill hidden fields; humans never see this.
   website: z.string().max(200).optional().default(''),
+}).refine((d) => d.requestType !== 'Une brochure' || d.brochureChannel !== 'email' || d.email !== '', {
+  path: ['email'],
 });
 
 interface ZodIssueLike {
@@ -67,7 +72,7 @@ function validationError(issues: ZodIssueLike[]): { key: ValidationKey; params?:
       if (code === 'too_big') return { key: 'tooLong', params: { max: max ?? CONTACT_RULES.phoneMax } };
       return { key: 'phone' };
     case 'email':
-      return code === 'invalid_format' ? { key: 'email' } : { key: 'tooLong', params: { max: CONTACT_RULES.emailMax } };
+      return code === 'invalid_format' || code === 'custom' ? { key: 'email' } : { key: 'tooLong', params: { max: CONTACT_RULES.emailMax } };
     case 'consent':
       return { key: 'consentRequired' };
     default:
@@ -110,7 +115,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { requestType, fullName, phone, email, profession, city, device, message, website } = parsed.data;
+  const { requestType, fullName, phone, email, profession, city, device, message, website, brochureLocale, brochureChannel } = parsed.data;
 
   // Honeypot tripped — pretend success so bots don't retry, store nothing.
   if (website) {
@@ -126,8 +131,11 @@ export async function POST(req: NextRequest) {
   const stamp = now.toISOString().slice(0, 10).replace(/-/g, '');
   const referenceId = `MC-${stamp}-${Math.floor(1000 + Math.random() * 9000)}`;
 
+  const isBrochure = requestType === 'Une brochure';
   const lower = requestType.toLowerCase();
-  const formCategory = lower.includes('démo') || lower.includes('demo')
+  const formCategory = isBrochure
+    ? 'BROCHURE'
+    : lower.includes('démo') || lower.includes('demo')
     ? 'DEMO'
     : lower.includes('devis') || lower.includes('quote')
       ? 'QUOTE'
@@ -147,11 +155,16 @@ export async function POST(req: NextRequest) {
       device: device || null,
       requestType,
       message,
+      brochureLocale: isBrochure ? brochureLocale : null,
+      brochureChannel: isBrochure ? brochureChannel : null,
       smtpDelivered: false,
     },
   });
 
-  const emailBody = `Nouvelle demande de contact / ${requestType}:\n\nRéf: ${referenceId}\nNom: ${fullName}\nTél: ${phone}\nEmail: ${email}\nProfession: ${profession}\nVille: ${city}\nAppareil: ${device}\n\nMessage:\n${message}`;
+  const brochureLines = isBrochure
+    ? `\nBrochure en: ${brochureLocale === 'en' ? 'anglais' : 'français'}\nÀ envoyer par: ${brochureChannel === 'whatsapp' ? 'WhatsApp' : 'e-mail'}`
+    : '';
+  const emailBody = `Nouvelle demande de contact / ${requestType}:\n\nRéf: ${referenceId}\nNom: ${fullName}\nTél: ${phone}\nEmail: ${email}\nProfession: ${profession}\nVille: ${city}\nAppareil: ${device}${brochureLines}\n\nMessage:\n${message}`;
   const { delivered, error: smtpError } = await sendNotificationEmailDetailed({
     subject: `[Medical Concept] ${requestType} - ${fullName}`,
     textBody: emailBody,

@@ -153,7 +153,7 @@ async function ContactDynamic({
   const defaultProfession = param(sp.profession, 120);
   const typeParam = param(sp.type, 20);
   const defaultRequestType =
-    typeParam === 'demo' ? 'Une démonstration' : typeParam === 'quote' ? 'Un devis' : undefined;
+    typeParam === 'demo' ? 'Une démonstration' : typeParam === 'quote' ? 'Un devis' : typeParam === 'brochure' ? 'Une brochure' : undefined;
 
   const [cmsPage, contact, professions, brands, products] = await Promise.all([
     getPageBySystemKey('contact'),

@@ -42,6 +42,8 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
   const products = allProducts.filter((p) => p.showInCustomLayout);
 
   // The contact form lists brands by name, and adds a product it doesn't list.
+  // Brochures are sent by the team on request, never downloaded from the site.
+  const brochureUrl = (name: string) => localizePath(`/contact?device=${encodeURIComponent(name)}&type=brochure`, locale);
   const demoUrl = `/contact?device=${encodeURIComponent(b.name)}&type=demo`;
   const heroRatio = /^[\d.]+ \/ [\d.]+$/.test(b.heroImageAspectClass) ? b.heroImageAspectClass : '4 / 3';
   const heroImage = b.heroImageUrl || b.coverImageUrl;
@@ -114,6 +116,10 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
           <>
             <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={PRIMARY}>
               {tt('Nous contacter', 'Contact us')}
+              <span className="sr-only"> : {name}</span>
+            </CmsLink>
+            <CmsLink href={brochureUrl(name)} className={OUTLINE}>
+              {tt('Demander la brochure', 'Request the brochure')}
               <span className="sr-only"> : {name}</span>
             </CmsLink>
             {b.externalSiteUrl && <OutsideLink href={b.externalSiteUrl}>{siteLabel}</OutsideLink>}
@@ -196,8 +202,9 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
           <CmsLink href={localizePath(demoUrl, locale)} className={PRIMARY}>
             {tt('Demander une démo', 'Request a demo')}
           </CmsLink>
-          {/* The old CMS stored bare file names for PDFs that never existed. */}
-          {/^(\/|https?:)/.test(b.brochurePdf) && <OutsideLink href={b.brochurePdf}>{tt('Catalogue PDF', 'PDF catalog')}</OutsideLink>}
+          <CmsLink href={brochureUrl(b.name)} className={OUTLINE}>
+            {tt('Demander la brochure', 'Request the brochure')}
+          </CmsLink>
         </div>
       </PageHero>
 

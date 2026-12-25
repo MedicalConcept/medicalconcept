@@ -73,6 +73,7 @@ enum FormCategory {
   DEMO
   QUOTE
   SAV
+  BROCHURE
 }
 
 enum MediaKind {
@@ -613,20 +614,23 @@ model Message {
   formCategory FormCategory
   status       MessageStatus @default(unread)
 
-  fullName       String
-  company        String?
-  phone          String?
-  email          String?
-  profession     String?
-  city           String?
-  device         String?
-  requestType    String?
-  serialNumber   String?
-  urgency        String?
-  message        String  @default("")
-  attachmentMeta Json?
-  smtpDelivered  Boolean @default(false)
-  adminNotes     String?
+  fullName        String
+  company         String?
+  phone           String?
+  email           String?
+  profession      String?
+  city            String?
+  device          String?
+  requestType     String?
+  serialNumber    String?
+  urgency         String?
+  message         String  @default("")
+  attachmentMeta  Json?
+  /// Brochure requests only: language (fr | en) and how to send it (email | whatsapp).
+  brochureLocale  String?
+  brochureChannel String?
+  smtpDelivered   Boolean @default(false)
+  adminNotes      String?
 
   createdAt DateTime @default(now())
 

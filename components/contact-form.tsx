@@ -54,6 +54,8 @@ export function ContactForm({
     profession: defaultProfession || professionOptions[0]?.value || '',
     city: '',
     device: defaultDevice || 'Je ne sais pas encore',
+    brochureLocale: isEn ? 'en' : 'fr',
+    brochureChannel: 'email',
     message: '',
     consent: false,
     // Honeypot — must stay empty; hidden from users, tempting for bots.
@@ -120,6 +122,7 @@ export function ContactForm({
     { value: 'Une démonstration', label: tt('Une démonstration', 'A demonstration') },
     { value: 'Un devis', label: tt('Un devis', 'A quote') },
     { value: 'Conseil & étude', label: tt('Conseil & étude', 'Advisory & project study') },
+    { value: 'Une brochure', label: tt('Une brochure', 'A brochure') },
     { value: 'Autre demande', label: tt('Autre demande', 'Other request') },
   ];
 
@@ -261,6 +264,35 @@ export function ContactForm({
             </select>
           </div>
         </div>
+
+        {formData.requestType === 'Une brochure' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="brochure-locale" className={labelClass}>{tt('Langue de la brochure', 'Brochure language')}</label>
+              <select
+                id="brochure-locale"
+                value={formData.brochureLocale}
+                onChange={(e) => setFormData({ ...formData, brochureLocale: e.target.value })}
+                className={inputClass}
+              >
+                <option value="fr">{tt('Français', 'French')}</option>
+                <option value="en">{tt('Anglais', 'English')}</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="brochure-channel" className={labelClass}>{tt('Recevoir la brochure par', 'Receive the brochure by')}</label>
+              <select
+                id="brochure-channel"
+                value={formData.brochureChannel}
+                onChange={(e) => setFormData({ ...formData, brochureChannel: e.target.value })}
+                className={inputClass}
+              >
+                <option value="email">{tt('E-mail', 'Email')}</option>
+                <option value="whatsapp">WhatsApp</option>
+              </select>
+            </div>
+          </div>
+        )}
 
         <div>
           <label className={labelClass}>Message</label>
