@@ -12,8 +12,11 @@ const templates = Object.entries(routing.pathnames).map(([key, value]) => [
   ...(typeof value === 'string' ? [value] : Object.values(value)),
 ]);
 
-/** Fixed pages, in either language. next-intl sends them to the right address. */
-const STATIC_PATHS = new Set(['/login', ...templates.flat().filter((path) => !path.includes('['))]);
+/**
+ * Fixed pages, in either language. next-intl sends them to the right address.
+ * /login and /dashboard are placeholders: they answer 404 until the CMS is built.
+ */
+const STATIC_PATHS = new Set([...templates.flat().filter((path) => !path.includes('['))]);
 
 const SECTIONS: { kind: EntityKind; prefixes: string[] }[] = (
   [['brand', '/brands/[slug]'], ['profession', '/solutions/[slug]'], ['article', '/articles/[slug]']] as const
@@ -98,5 +101,5 @@ function notFound(request: NextRequest, locale: AppLocale) {
 
 export const config = {
   // Skip the API, the admin area (French only), Next internals and any file with an extension
-  matcher: ['/((?!api|admin|dashboard|_next|_vercel|.*\\..*).*)'],
+  matcher: ['/((?!api|admin|_next|_vercel|.*\\..*).*)'],
 };
