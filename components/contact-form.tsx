@@ -44,7 +44,7 @@ export function ContactForm({
 }: ContactFormProps) {
   const router = useRouter();
   const tv = useTranslations('validation');
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = useTranslations();
 
   const [formData, setFormData] = useState({
     requestType: defaultRequestType || 'Une démonstration',
@@ -100,18 +100,12 @@ export function ContactForm({
       } else {
         setErrorMessage(
           data?.error ||
-            tt(
-              "Une difficulté technique est survenue lors de l'envoi. Veuillez réessayer ou nous joindre directement par WhatsApp.",
-              'A technical issue occurred while sending your request. Please try again or reach us directly on WhatsApp.'
-            )
+            t('forms.technicalIssueOccurredWhileSending')
         );
       }
     } catch {
       setErrorMessage(
-        tt(
-          'Une difficulté de connexion est survenue. Veuillez vérifier votre réseau ou nous contacter sur WhatsApp.',
-          'A connection issue occurred. Please check your internet connection or contact us on WhatsApp.'
-        )
+        t('forms.connectionIssueOccurredPleaseCheck')
       );
     } finally {
       setIsSubmitting(false);
@@ -119,11 +113,11 @@ export function ContactForm({
   };
 
   const requestTypes = [
-    { value: 'Une démonstration', label: tt('Une démonstration', 'A demonstration') },
-    { value: 'Un devis', label: tt('Un devis', 'A quote') },
-    { value: 'Conseil & étude', label: tt('Conseil & étude', 'Advisory & project study') },
-    { value: 'Une brochure', label: tt('Une brochure', 'A brochure') },
-    { value: 'Autre demande', label: tt('Autre demande', 'Other request') },
+    { value: 'Une démonstration', label: t('forms.demonstration') },
+    { value: 'Un devis', label: t('forms.quote') },
+    { value: 'Conseil & étude', label: t('forms.advisoryProjectStudy') },
+    { value: 'Une brochure', label: t('forms.brochure') },
+    { value: 'Autre demande', label: t('forms.otherRequest') },
   ];
 
   return (
@@ -165,7 +159,7 @@ export function ContactForm({
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className={labelClass}>{tt('Votre demande', 'Your request')}</label>
+            <label className={labelClass}>{t('forms.request')}</label>
             <select
               value={formData.requestType}
               onChange={(e) => setFormData({ ...formData, requestType: e.target.value })}
@@ -177,7 +171,7 @@ export function ContactForm({
             </select>
           </div>
           <div>
-            <label className={labelClass}>{tt('Nom et prénom', 'Full name')}</label>
+            <label className={labelClass}>{t('forms.fullName2')}</label>
             <input
               type="text"
               value={formData.fullName}
@@ -193,7 +187,7 @@ export function ContactForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className={labelClass}>{tt('Téléphone', 'Phone')}</label>
+            <label className={labelClass}>{t('forms.phone')}</label>
             <input
               type="tel"
               value={formData.phone}
@@ -203,12 +197,12 @@ export function ContactForm({
               autoComplete="tel"
               pattern="[+0-9().\-\s]{6,40}"
               maxLength={CONTACT_RULES.phoneMax}
-              title={tt('Format accepté : +216 20 000 000', 'Accepted format: +216 20 000 000')}
+              title={t('forms.acceptedFormat21620000')}
               required
             />
           </div>
           <div>
-            <label className={labelClass}>{tt('E-mail', 'Email')}</label>
+            <label className={labelClass}>{t('forms.email')}</label>
             <input
               type="email"
               value={formData.email}
@@ -223,7 +217,7 @@ export function ContactForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className={labelClass}>{tt('Votre métier', 'Your profession')}</label>
+            <label className={labelClass}>{t('forms.profession')}</label>
             <select
               value={formData.profession}
               onChange={(e) => setFormData({ ...formData, profession: e.target.value })}
@@ -232,11 +226,11 @@ export function ContactForm({
               {professionOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
               ))}
-              <option value="Autre">{tt('Autre', 'Other')}</option>
+              <option value="Autre">{t('forms.other')}</option>
             </select>
           </div>
           <div>
-            <label className={labelClass}>{tt('Ville', 'City')}</label>
+            <label className={labelClass}>{t('forms.city')}</label>
             <input
               type="text"
               value={formData.city}
@@ -250,17 +244,17 @@ export function ContactForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className={labelClass}>{tt('Appareil concerné', 'Equipment of interest')}</label>
+            <label className={labelClass}>{t('forms.equipmentInterest')}</label>
             <select
               value={formData.device}
               onChange={(e) => setFormData({ ...formData, device: e.target.value })}
               className={inputClass}
             >
-              <option value="Je ne sais pas encore">{tt('Je ne sais pas encore', 'Not sure yet')}</option>
+              <option value="Je ne sais pas encore">{t('forms.notSureYet')}</option>
               {deviceOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
               ))}
-              <option value="Autre appareil">{tt('Autre appareil', 'Other device')}</option>
+              <option value="Autre appareil">{t('forms.otherDevice')}</option>
             </select>
           </div>
         </div>
@@ -268,26 +262,26 @@ export function ContactForm({
         {formData.requestType === 'Une brochure' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="brochure-locale" className={labelClass}>{tt('Langue de la brochure', 'Brochure language')}</label>
+              <label htmlFor="brochure-locale" className={labelClass}>{t('forms.brochureLanguage')}</label>
               <select
                 id="brochure-locale"
                 value={formData.brochureLocale}
                 onChange={(e) => setFormData({ ...formData, brochureLocale: e.target.value })}
                 className={inputClass}
               >
-                <option value="fr">{tt('Français', 'French')}</option>
-                <option value="en">{tt('Anglais', 'English')}</option>
+                <option value="fr">{t('forms.french')}</option>
+                <option value="en">{t('forms.english')}</option>
               </select>
             </div>
             <div>
-              <label htmlFor="brochure-channel" className={labelClass}>{tt('Recevoir la brochure par', 'Receive the brochure by')}</label>
+              <label htmlFor="brochure-channel" className={labelClass}>{t('forms.receiveBrochure')}</label>
               <select
                 id="brochure-channel"
                 value={formData.brochureChannel}
                 onChange={(e) => setFormData({ ...formData, brochureChannel: e.target.value })}
                 className={inputClass}
               >
-                <option value="email">{tt('E-mail', 'Email')}</option>
+                <option value="email">{t('forms.email')}</option>
                 <option value="whatsapp">WhatsApp</option>
               </select>
             </div>
@@ -316,19 +310,13 @@ export function ContactForm({
               required
             />
             <label htmlFor="consent" className="text-xs sm:text-[13px] text-slate-700 font-medium leading-relaxed cursor-pointer">
-              {tt(
-                'J’accepte que Medical Concept utilise mes données pour répondre à ma demande.',
-                'I agree that Medical Concept may use my details to respond to my inquiry.'
-              )}
+              {t('forms.iAgreeThatMedicalConcept')}
             </label>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed pl-6.5">
-            {tt(
-              'Ne nous transmettez pas de données de santé de patients. Vos données servent uniquement à répondre à votre demande.',
-              'Do not send us patient health data. Your information is used solely to process your request.'
-            )}{' '}
+            {t('forms.doNotSendUsPatient')}{' '}
             <Link href="/privacy" className="text-[#007DA5] hover:underline font-medium">
-              {tt('Voir la politique de confidentialité', 'View privacy policy')}
+              {t('forms.viewPrivacyPolicy')}
             </Link>
             .
           </p>
@@ -340,7 +328,7 @@ export function ContactForm({
             disabled={isSubmitting}
             className="w-full min-h-[48px] py-3 px-6 bg-[#007DA5] hover:bg-[#00688a] text-white text-sm sm:text-base font-bold rounded-lg transition-colors shadow-xs disabled:opacity-60"
           >
-            {isSubmitting ? tt('Envoi en cours...', 'Sending...') : tt('Envoyer ma demande', 'Send my request')}
+            {isSubmitting ? t('forms.sending2') : t('forms.sendMyRequest')}
           </button>
         </div>
       </form>

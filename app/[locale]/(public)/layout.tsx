@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { ScrollTopButton } from '@/components/scroll-top-button';
@@ -12,12 +13,13 @@ export default async function PublicLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const t = await getT(locale);
   return (
     <>
       <SiteHeader locale={locale as AppLocale} />
       <main className="flex-1">{children}</main>
       <SiteFooter locale={locale as AppLocale} />
-      <ScrollTopButton label={locale === 'en' ? 'Back to top' : 'Haut de page'} />
+      <ScrollTopButton label={t('common.backToTop')} />
       <WhatsAppButton locale={locale as AppLocale} />
     </>
   );

@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import { CheckCircle2, ExternalLink, ShieldCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { CmsLink } from '@/components/cms-link';
@@ -33,7 +34,7 @@ function OutsideLink({ href, children }: { href: string; children: ReactNode }) 
  */
 export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: AppLocale }) {
   const isEn = locale === 'en';
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(locale);
   const list = (fr: string[], en: string[]) => (isEn && en.length ? en : fr);
   const [allProducts, contact, variants] = await Promise.all([getProductsByBrandId(b.id), getContact(), getMediaVariants()]);
   const products = allProducts.filter((p) => p.showInCustomLayout);
@@ -45,7 +46,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
   const heroRatio = /^[\d.]+ \/ [\d.]+$/.test(b.heroImageAspectClass) ? b.heroImageAspectClass : '4 / 3';
   const heroImage = b.heroImageUrl || b.coverImageUrl;
   const features = arr(b.featureCards).length ? arr(b.featureCards) : arr(b.clinicalBenefits);
-  const siteLabel = pick(b.externalSiteLabelFr, b.externalSiteLabelEn, locale) || tt('Site officiel', 'Official website');
+  const siteLabel = pick(b.externalSiteLabelFr, b.externalSiteLabelEn, locale) || t('brand.officialWebsite');
   const sheets = b.techSheetsBanner as Json | null;
   const comparison = b.comparisonSection as (Json & { rows?: Json[] }) | null;
   const rows = arr(comparison?.rows);
@@ -58,10 +59,10 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
     if (p.hasPhotoToggle && p.altImage) {
       return (
         <ProductPhoto
-          groupLabel={tt(`Applications : ${name}`, `Applications: ${name}`)}
+          groupLabel={t('brand.applications', { name })}
           views={[
-            { label: tt('Visage', 'Face'), src: p.image, srcSet: mediaSrcSet(p.image, variants), alt: `${name} (${tt('visage', 'face')})` },
-            { label: tt('Corps', 'Body'), src: p.altImage, srcSet: mediaSrcSet(p.altImage, variants), alt: `${name} (${tt('corps', 'body')})` },
+            { label: t('brand.face'), src: p.image, srcSet: mediaSrcSet(p.image, variants), alt: `${name} (${t('brand.photoFace')})` },
+            { label: t('brand.body'), src: p.altImage, srcSet: mediaSrcSet(p.altImage, variants), alt: `${name} (${t('brand.photoBody')})` },
           ]}
         />
       );
@@ -105,18 +106,18 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
     return (
       <ProductDetails
         name={name}
-        sheetLabel={tt('Fiche technique', 'Technical sheet')}
+        sheetLabel={t('brand.technicalSheet')}
         category={pick(p.categoryFr, p.categoryEn, locale)}
-        buttonLabel={tt('Plus de détails', 'More details')}
-        closeLabel={tt('Fermer', 'Close')}
+        buttonLabel={t('brand.moreDetails')}
+        closeLabel={t('brand.close')}
         actions={
           <>
             <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={BUTTON_PRIMARY}>
-              {tt('Nous contacter', 'Contact us')}
+              {t('brand.contactUs')}
               <span className="sr-only"> : {name}</span>
             </CmsLink>
             <CmsLink href={brochureUrl(name)} className={BUTTON_SECONDARY}>
-              {tt('Demander la brochure', 'Request the brochure')}
+              {t('brand.requestBrochure')}
               <span className="sr-only"> : {name}</span>
             </CmsLink>
             {b.externalSiteUrl && <OutsideLink href={b.externalSiteUrl}>{siteLabel}</OutsideLink>}
@@ -131,7 +132,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
           </div>
           {features.length > 0 && (
             <div>
-              <h4 className={heading}>{tt('Points forts', 'Key features')}</h4>
+              <h4 className={heading}>{t('brand.keyFeatures')}</h4>
               <ul className="space-y-2">
                 {features.map((f) => (
                   <li key={f} className="flex gap-2.5">
@@ -144,13 +145,13 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
           )}
           {arr(p.specs).length > 0 && (
             <div>
-              <h4 className={heading}>{tt('Caractéristiques techniques', 'Technical specifications')}</h4>
+              <h4 className={heading}>{t('brand.technicalSpecifications')}</h4>
               {specs(p, true)}
             </div>
           )}
           {indications.length > 0 && (
             <div>
-              <h4 className={heading}>{tt('Indications', 'Indications')}</h4>
+              <h4 className={heading}>{t('brand.indications')}</h4>
               <ul className="flex flex-wrap gap-2">
                 {indications.map((i) => (
                   <li key={i} className="rounded-md border border-sky-100 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-900">{i}</li>
@@ -160,7 +161,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
           )}
           <p className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
             <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
-            {tt('Garantie 2 ans · SAV en Tunisie · Formation sur site', '2-year warranty · After-sales support in Tunisia · On-site training')}
+            {t('brand.twoYearWarrantyAfterSales')}
           </p>
         </div>
       </ProductDetails>
@@ -175,8 +176,8 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
         subtitle={pick(b.heroSubtitleFr || b.fullDescFr || b.shortDescFr, b.heroSubtitleEn || b.fullDescEn || b.shortDescEn, locale)}
         evenSplit={b.heroLayout === 'split-6'}
         crumbs={[
-          { label: tt('Accueil', 'Home'), href: '/' },
-          { label: tt('Nos marques', 'Our brands'), href: '/brands' },
+          { label: t('common.home'), href: '/' },
+          { label: t('common.brands'), href: '/brands' },
           { label: b.breadcrumbName || b.name },
         ]}
         media={
@@ -197,17 +198,17 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
       >
         <div className={HERO_ACTIONS}>
           <CmsLink href={localizePath(demoUrl, locale)} className={BUTTON_PRIMARY}>
-            {tt('Demander une démo', 'Request a demo')}
+            {t('common.requestDemo')}
           </CmsLink>
           <CmsLink href={brochureUrl(b.name)} className={BUTTON_SECONDARY}>
-            {tt('Demander la brochure', 'Request the brochure')}
+            {t('brand.requestBrochure')}
           </CmsLink>
         </div>
       </PageHero>
 
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-14 sm:space-y-20 sm:py-20 md:px-8">
         {features.length > 0 && (
-          <section aria-label={tt('Points forts', 'Highlights')} className={`grid gap-6 ${features.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
+          <section aria-label={t('brand.highlights')} className={`grid gap-6 ${features.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
             {features.map((f) => (
               <div key={f.titleFr} className="rounded-xl border border-t-4 border-slate-200/80 border-t-[#007DA5] bg-white p-6">
                 <h2 className="text-base font-bold text-[#102B3B] sm:text-lg">{pick(f.titleFr, f.titleEn, locale)}</h2>
@@ -219,7 +220,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
 
         {products.length > 0 && (
           <section className="space-y-6">
-            <h2 className={H2}>{pick(b.devicesSectionTitleFr, b.devicesSectionTitleEn, locale) || tt('La gamme', 'The range')}</h2>
+            <h2 className={H2}>{pick(b.devicesSectionTitleFr, b.devicesSectionTitleEn, locale) || t('brand.range')}</h2>
             <div className={`grid gap-6 ${wide ? '' : 'md:grid-cols-2'}`}>
               {products.map((p) => {
                 const name = pick(p.nameFr, p.nameEn, locale);
@@ -243,7 +244,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
                       {specs(p)}
                       <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
                         <CmsLink href={localizePath(`/contact?device=${encodeURIComponent(name)}`, locale)} className={BUTTON_PRIMARY}>
-                          {tt('Nous contacter', 'Contact us')}
+                          {t('brand.contactUs')}
                           <span className="sr-only"> : {name}</span>
                         </CmsLink>
                         {b.externalSiteUrl && <OutsideLink href={b.externalSiteUrl}>{siteLabel}</OutsideLink>}
@@ -285,7 +286,7 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
 
         {arr(b.audiences).length > 0 && (
           <section className="space-y-4">
-            <h2 className={H2}>{tt('Pour qui ?', 'Who is it for?')}</h2>
+            <h2 className={H2}>{t('brand.whoIt')}</h2>
             <ul className="flex flex-wrap gap-3">
               {arr(b.audiences).map((a) => (
                 <li key={a.labelFr}>
@@ -316,17 +317,17 @@ export async function BrandPage({ brand: b, locale }: { brand: Brand; locale: Ap
 
       <CtaBanner
         locale={locale}
-        title={pick(cta?.titleFr, cta?.titleEn, locale) || tt(`Découvrir ${b.name}`, `Discover ${b.name}`)}
+        title={pick(cta?.titleFr, cta?.titleEn, locale) || t('brand.discover', { name: b.name })}
         text={
           pick(cta?.subtitleFr, cta?.subtitleEn, locale) ||
-          tt('Planifiez une démonstration dans notre showroom ou sur site.', 'Schedule a demo at our showroom or on site.')
+          t('brand.scheduleDemoShowroomSite')
         }
-        primary={{ href: demoUrl, label: tt('Demander une démo', 'Request a demo') }}
+        primary={{ href: demoUrl, label: t('common.requestDemo') }}
         whatsapp={contact?.whatsapp}
         whatsappDisplay={contact?.whatsappDisplay}
         whatsappText={
           pick(cta?.whatsappMessageFr, cta?.whatsappMessageEn, locale) ||
-          tt(`Bonjour Medical Concept, je souhaite des informations sur ${b.name}.`, `Hello Medical Concept, I would like information about ${b.name}.`)
+          t('brand.whatsappMessage', { name: b.name })
         }
       />
     </article>

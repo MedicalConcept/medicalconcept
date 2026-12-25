@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import { Clock } from 'lucide-react';
 import sanitizeHtml from 'sanitize-html';
@@ -31,8 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const loc = locale as AppLocale;
-  const isEn = loc === 'en';
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(loc);
 
   const [cmsPage, settings, contact, brands] = await Promise.all([
     getPageBySystemKey('about'),
@@ -49,21 +49,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   const heroTitle =
     pick(cmsPage?.titleFr, cmsPage?.titleEn, loc)?.trim() ||
-    tt(
-      `Medical Concept, le partenaire technologique des professionnels de santé depuis ${foundedYear}`,
-      `Medical Concept, the technology partner for healthcare professionals since ${foundedYear}`
-    );
+    t('about.medicalConceptTechnologyPartnerHealthcare', { foundedYear });
   const heroSubtitle =
     pick(cmsPage?.subtitleFr, cmsPage?.subtitleEn, loc)?.trim() ||
-    tt(
-      'Nous sélectionnons des marques internationales, nous les distribuons en exclusivité en Tunisie et nous accompagnons nos clients de la démonstration au service après-vente.',
-      'We curate world-leading manufacturers, distribute them exclusively in Tunisia, and support our clients from initial demonstration through after-sales care.'
-    );
+    t('about.weCurateWorldLeadingManufacturers');
   const heroBadge = pick(cmsPage?.heroBadgeFr, cmsPage?.heroBadgeEn, loc);
 
   const hoursTitle =
     pick(contact?.hoursFr, contact?.hoursEn, loc)?.trim() ||
-    tt('Du Lundi au Vendredi : 08h30 - 17h30', 'Monday to Friday: 08:30 AM – 05:30 PM');
+    t('about.mondayFriday0830Am');
 
   const rawBodyHtml = pick(cmsPage?.bodyHtmlFr, cmsPage?.bodyHtmlEn, loc)?.trim() || '';
   const hasCustomBodyHtml =
@@ -81,7 +75,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const primaryCtaUrl = cmsPage?.heroPrimaryCtaUrl || '/contact?type=demo';
   const primaryCtaLabel =
     pick(cmsPage?.heroPrimaryCtaLabelFr, cmsPage?.heroPrimaryCtaLabelEn, loc) ||
-    tt('Demander une démo', 'Request a demo');
+    t('common.requestDemo');
 
   return (
     <div className="space-y-12 sm:space-y-16 pb-0">
@@ -91,8 +85,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         title={heroTitle}
         subtitle={heroSubtitle}
         crumbs={[
-          { label: tt('Accueil', 'Home'), href: '/' },
-          { label: tt('À propos', 'About') },
+          { label: t('common.home'), href: '/' },
+          { label: t('about.about') },
         ]}
       />
 
@@ -111,13 +105,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B3B] tracking-tight">
-              {tt('Notre engagement', 'Our commitment')}
+              {t('about.commitment')}
             </h2>
             <Link
               href="/why-us"
               className="text-sm font-semibold text-[#007DA5] hover:text-[#005f7e] inline-flex items-center gap-1 min-h-[36px] transition-colors"
             >
-              <span>{tt('Pourquoi nous choisir', 'Why choose us')}</span>
+              <span>{t('about.whyChooseUs')}</span>
               <span>→</span>
             </Link>
           </div>
@@ -125,35 +119,29 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white rounded-xl border-t-4 border-t-[#007DA5] border-x border-b border-slate-200/80 p-6 shadow-xs">
               <h3 className="text-base sm:text-lg font-bold text-[#102B3B] mb-2">
-                {tt('Exclusivité', 'Exclusivity')}
+                {t('about.exclusivity')}
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                {tt(
-                  `Seuls distributeurs de nos ${officialBrands} marques en Tunisie : un interlocuteur unique pour les pièces, la formation et la garantie.`,
-                  `Exclusive distributors of our ${officialBrands} brands in Tunisia: one single point of contact for spare parts, training, and warranty.`
-                )}
+                {t('about.exclusiveDistributorsBrandsTunisiaOne', { officialBrands })}
               </p>
             </div>
 
             <div className="bg-white rounded-xl border-t-4 border-t-[#007DA5] border-x border-b border-slate-200/80 p-6 shadow-xs">
               <h3 className="text-base sm:text-lg font-bold text-[#102B3B] mb-2">
-                {tt('Proximité', 'Proximity')}
+                {t('about.proximity')}
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                {tt(
-                  'Démonstration dans votre établissement, formation incluse, SAV sous 24-48h.',
-                  'On-site demos at your facility, included clinical training, 24-48h after-sales response.'
-                )}
+                {t('about.siteDemosFacilityIncludedClinical')}
               </p>
             </div>
 
             <div className="bg-white rounded-xl border-t-4 border-t-[#007DA5] border-x border-b border-slate-200/80 p-6 shadow-xs flex flex-col justify-between">
               <div>
                 <h3 className="text-base sm:text-lg font-bold text-[#102B3B] mb-2">
-                  {tt('Présence sur le terrain', 'Field Presence')}
+                  {t('about.fieldPresence')}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  {tt('50 congrès, salons et événements depuis 2024.', '50 congresses, trade shows and clinical events since 2024.')}
+                  {t('about.congressesTradeShowsClinical')}
                 </p>
               </div>
               <div className="pt-2 mt-auto">
@@ -161,7 +149,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   href="/events"
                   className="text-sm font-semibold text-[#007DA5] underline hover:text-[#005f7e] inline-flex items-center min-h-[36px] transition-colors"
                 >
-                  {tt('Nos prochains événements', 'Upcoming events')}
+                  {t('about.upcomingEvents')}
                 </Link>
               </div>
             </div>
@@ -173,13 +161,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-4">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B3B] tracking-tight">
-                {tt('Notre équipe', 'Our team')}
+                {t('about.team')}
               </h2>
               <p className="text-[15px] sm:text-base text-slate-600 leading-relaxed">
-                {tt(
-                  "Une équipe à taille humaine, basée à La Soukra. La direction et l'équipe commerciale vous conseillent et organisent les démonstrations. Notre service technique installe les équipements, forme vos équipes et assure le SAV. Notre équipe marketing accompagne nos clients sur les réseaux sociaux.",
-                  'A responsive, human-scale team based in La Soukra. Management and sales advisors guide you and arrange on-site demos. Our technical engineering department handles installation, hands-on staff training, and after-sales service, while our marketing team supports our clients across social media.'
-                )}
+                {t('about.responsiveHumanScaleTeamBased')}
               </p>
             </div>
 
@@ -188,7 +173,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={teamImageSrc}
-                  alt={tt("L'équipe Medical Concept au showroom de La Soukra", 'The Medical Concept team at the La Soukra showroom')}
+                  alt={t('about.medicalConceptTeamLaSoukra')}
                   className="w-full h-auto object-cover"
                 />
               </div>
@@ -197,7 +182,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </section>
 
         {/* Map */}
-        <section className="w-full" aria-label={tt('Localisation du showroom Medical Concept à La Soukra', 'Medical Concept La Soukra showroom location')}>
+        <section className="w-full" aria-label={t('about.medicalConceptLaSoukraShowroom')}>
           <div className="w-full h-72 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm bg-white">
             <iframe
               src={mapEmbedUrl}
@@ -207,7 +192,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               allowFullScreen
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
-              title={tt('Medical Concept Tunisie - La Soukra', 'Medical Concept Tunisia - La Soukra')}
+              title={t('about.medicalConceptTunisiaLaSoukra')}
             />
           </div>
         </section>
@@ -218,14 +203,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold text-[#007DA5]">
                 <Clock className="w-4 h-4 shrink-0" />
-                <span>{tt('Horaires de travail & Showroom', 'Opening Hours & Showroom')}</span>
+                <span>{t('about.openingHoursShowroom')}</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-extrabold text-[#102B3B] tracking-tight">{hoursTitle}</h3>
               <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
-                {tt(
-                  'Nos équipes de vente, de conseil et notre support technique vous accueillent dans notre showroom de La Soukra et restent joignables en continu.',
-                  'Our sales, advisory, and technical engineering teams welcome you to our La Soukra showroom and remain continuously reachable.'
-                )}
+                {t('about.salesAdvisoryTechnicalEngineeringTeams')}
               </p>
             </div>
             <div className="shrink-0">
@@ -233,7 +215,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#007DA5] hover:bg-[#006687] text-white font-bold text-sm transition-colors shadow-sm"
               >
-                <span>{tt('Nous rendre visite', 'Visit our showroom')}</span>
+                <span>{t('about.visitShowroom')}</span>
                 <span>→</span>
               </Link>
             </div>
@@ -248,10 +230,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center lg:text-left">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              {tt('Venez nous rencontrer à La Soukra', 'Come meet us in La Soukra')}
+              {t('about.comeMeetUsLaSoukra')}
             </h2>
             <p className="text-white/95 text-sm sm:text-base">
-              {tt('Démonstration sur rendez-vous dans nos locaux.', 'Private demonstrations by appointment at our showroom.')}
+              {t('about.privateDemonstrationsAppointmentShowroom')}
             </p>
           </div>
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto">
@@ -263,10 +245,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </CmsLink>
             <WhatsAppLink
               number={whatsappDigits}
-              text={tt(
-                'Bonjour Medical Concept, je souhaite prendre rendez-vous pour une démonstration dans vos locaux à La Soukra.',
-                'Hello Medical Concept, I would like to book an appointment for a demo at your La Soukra showroom.'
-              )}
+              text={t('about.whatsappMessage')}
               label={`WhatsApp ${whatsappDisplay}`}
               large
             />

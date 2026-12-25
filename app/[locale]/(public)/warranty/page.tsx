@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import sanitizeHtml from 'sanitize-html';
 import { ChevronDown, Mail, MessageCircle, Phone } from 'lucide-react';
@@ -16,9 +17,10 @@ const FORM_ANCHOR = '#formulaire-sav';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const loc = locale as AppLocale;
+  const t = await getT(loc);
   const page = await getPageBySystemKey('warranty');
   return {
-    title: pick(page?.titleFr, page?.titleEn, loc) || (loc === 'en' ? 'After-sales & warranty' : 'SAV et garantie'),
+    title: pick(page?.titleFr, page?.titleEn, loc) || (t('warranty.afterSalesWarranty')),
     description: pick(page?.subtitleFr, page?.subtitleEn, loc) || undefined,
   };
 }
@@ -27,7 +29,7 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   const loc = locale as AppLocale;
   const isEn = loc === 'en';
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(loc);
 
   const [cmsPage, contact, settings, brands, products, faqs] = await Promise.all([
     getPageBySystemKey('warranty'),
@@ -44,13 +46,10 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
   const phone = String(contact?.phone || '+21631533605').replace(/\s+/g, '');
   const phoneDisplay = contact?.phoneFormatted || '+216 31 533 605';
   const savEmail = contact?.savEmail || contact?.email || 'sav@medicalconcept.tn';
-  const whatsappText = tt(
-    "Bonjour Medical Concept, j'ai besoin d'une intervention SAV sur un appareil.",
-    'Hello Medical Concept, I need technical support for a device.'
-  );
+  const whatsappText = t('warranty.whatsappMessage');
   const whatsappHref = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(whatsappText)}`;
   const formLabel = pick(cmsPage?.heroPrimaryCtaLabelFr, cmsPage?.heroPrimaryCtaLabelEn, loc) ||
-    tt('Demander une intervention', 'Request support');
+    t('warranty.requestSupport');
   const bodyHtml = pick(cmsPage?.bodyHtmlFr, cmsPage?.bodyHtmlEn, loc)?.trim();
 
   const productGroups = brands
@@ -64,67 +63,46 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
 
   const commitments = [
     {
-      title: tt('Garantie 2 ans', '2-year warranty'),
-      text: tt(
-        "Sur tous nos équipements, pièces et main-d'œuvre selon les conditions du fabricant.",
-        'On all our equipment, parts and labor, under the manufacturer’s terms.'
-      ),
+      title: t('common.twoYearWarranty'),
+      text: t('warranty.allEquipmentPartsLaborUnder'),
     },
     {
-      title: tt(`Intervention sous ${responseTime}`, `On site within ${responseTime}`),
-      text: tt('Le jour même dans la plupart des cas, partout en Tunisie.', 'The same day in most cases, anywhere in Tunisia.'),
+      title: t('warranty.siteWithin', { responseTime }),
+      text: t('warranty.sameDayMostCasesAnywhere'),
     },
     {
-      title: tt("Pièces d'origine", 'Genuine spare parts'),
-      text: tt(
-        'Distributeur exclusif : nous commandons les pièces directement chez le fabricant.',
-        'As the exclusive distributor, we order parts directly from the manufacturer.'
-      ),
+      title: t('warranty.genuineSpareParts'),
+      text: t('warranty.asExclusiveDistributorWeOrder'),
     },
     {
-      title: tt('Formation incluse', 'Training included'),
-      text: tt(
-        "À l'installation, puis à la demande pour une nouvelle personne de votre équipe.",
-        'At installation, then on request when someone new joins your team.'
-      ),
+      title: t('common.trainingIncluded'),
+      text: t('warranty.installationThenRequestWhenSomeone'),
     },
   ];
 
   const steps = [
     {
-      title: tt('Faites votre demande', 'Send your request'),
-      text: tt(
-        "Par le formulaire ci-dessous, WhatsApp ou téléphone. Indiquez l'appareil, le numéro de série et l'urgence.",
-        'Use the form below, WhatsApp or phone. Tell us the device, serial number and urgency.'
-      ),
+      title: t('warranty.sendRequest'),
+      text: t('warranty.useFormBelowWhatsappPhone'),
     },
     {
-      title: tt('Diagnostic', 'Diagnosis'),
-      text: tt(
-        "Notre technicien vous rappelle. Une photo ou une vidéo du problème nous aide à préparer l'intervention.",
-        'Our technician calls you back. A photo or video of the problem helps us prepare the visit.'
-      ),
+      title: t('warranty.diagnosis'),
+      text: t('warranty.technicianCallsYouBackPhoto'),
     },
     {
-      title: tt('Intervention', 'On-site service'),
-      text: tt(
-        `Sur place le jour même dans la plupart des cas, au plus tard sous ${responseTime}.`,
-        `On site the same day in most cases, within ${responseTime} at the latest.`
-      ),
+      title: t('warranty.siteService'),
+      text: t('warranty.siteSameDayMostCases', { responseTime }),
     },
     {
-      title: tt('Remise en service', 'Back in service'),
-      text: tt(
-        'Appareil vérifié et testé avec vous. Si besoin, rappel de la prise en main.',
-        'The device is checked and tested with you, with a quick refresher if needed.'
-      ),
+      title: t('warranty.backService'),
+      text: t('warranty.deviceCheckedTestedYouQuick'),
     },
   ];
 
   const checklist = [
-    tt('Le modèle exact et le numéro de série (étiquette au dos ou sous l’appareil)', 'The exact model and serial number (label on the back or underside)'),
-    tt("Le message d'erreur et le moment où il apparaît", 'The error message and when it appears'),
-    tt('Une photo ou une courte vidéo du problème', 'A photo or short video of the problem'),
+    t('warranty.exactModelSerialNumberLabel'),
+    t('warranty.errorMessageWhenItAppears'),
+    t('warranty.photoShortVideoProblem'),
   ];
 
   const h2 = 'text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl';
@@ -133,15 +111,12 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
     <div className="min-h-screen bg-white">
       <PageHero
         badge={pick(cmsPage?.heroBadgeFr, cmsPage?.heroBadgeEn, loc)}
-        title={pick(cmsPage?.titleFr, cmsPage?.titleEn, loc) || tt('Service après-vente et garantie', 'After-sales service & warranty')}
+        title={pick(cmsPage?.titleFr, cmsPage?.titleEn, loc) || t('warranty.afterSalesServiceWarranty')}
         subtitle={
           pick(cmsPage?.subtitleFr, cmsPage?.subtitleEn, loc) ||
-          tt(
-            `Notre technicien intervient le jour même dans la plupart des cas, au plus tard sous ${responseTime}.`,
-            `Our technician is on site the same day in most cases, within ${responseTime} at the latest.`
-          )
+          t('warranty.technicianSiteSameDayMost', { responseTime })
         }
-        crumbs={[{ label: tt('Accueil', 'Home'), href: '/' }, { label: tt('SAV et garantie', 'After-sales & warranty') }]}
+        crumbs={[{ label: t('common.home'), href: '/' }, { label: t('warranty.afterSalesWarranty') }]}
       >
         <div className={HERO_ACTIONS}>
           <a
@@ -161,7 +136,7 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
       )}
 
       <section className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
-        <h2 className={h2}>{tt('Nos engagements', 'Our commitments')}</h2>
+        <h2 className={h2}>{t('warranty.commitments')}</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {commitments.map((item) => (
             <div key={item.title} className="rounded-2xl border-t-4 border-[#007DA5] bg-[#f4f8fa] p-6 shadow-xs">
@@ -173,7 +148,7 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pb-12 md:px-8 md:pb-16">
-        <h2 className={h2}>{tt('Comment se passe une intervention', 'How a service visit works')}</h2>
+        <h2 className={h2}>{t('warranty.howServiceVisitWorks')}</h2>
         <ol className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
             <li key={step.title} className="border-t border-slate-200 pt-5">
@@ -188,7 +163,7 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
       <section id={FORM_ANCHOR.slice(1)} className="scroll-mt-20 border-t border-slate-200/60 bg-[#f0f6fa] py-12 md:py-16">
         <div className="mx-auto grid max-w-7xl items-start gap-8 px-4 md:px-8 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-6 lg:col-span-5">
-            <h2 className={h2}>{tt('À préparer avant votre demande', 'What to have ready')}</h2>
+            <h2 className={h2}>{t('warranty.whatHaveReady')}</h2>
             <ul className="list-disc space-y-2.5 pl-5 text-[15px] leading-relaxed text-slate-700 marker:text-[#007DA5]">
               {checklist.map((item) => (
                 <li key={item}>{item}</li>
@@ -196,7 +171,7 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
             </ul>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <h3 className="text-base font-bold text-[#102B3B]">{tt('Joindre directement le support', 'Reach support directly')}</h3>
+              <h3 className="text-base font-bold text-[#102B3B]">{t('warranty.reachSupportDirectly')}</h3>
               <div className="mt-2 text-sm font-semibold text-[#007DA5]">
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center gap-2.5 hover:underline">
                   <MessageCircle className="h-4 w-4 shrink-0 text-[#25D366]" aria-hidden="true" />
@@ -214,10 +189,7 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
             </div>
 
             <p className="text-sm leading-relaxed text-slate-600">
-              {tt(
-                "Maintenance préventive et contrat d'entretien après la garantie : disponibles sur demande.",
-                'Preventive maintenance and post-warranty service contracts are available on request.'
-              )}
+              {t('warranty.preventiveMaintenancePostWarrantyService')}
             </p>
           </div>
 
@@ -235,7 +207,7 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
 
       {faqs.length > 0 && (
         <section className="mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
-          <h2 className={h2}>{tt('Questions fréquentes', 'Frequently asked questions')}</h2>
+          <h2 className={h2}>{t('warranty.frequentlyAskedQuestions')}</h2>
           <div className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
             {faqs.map((faq) => (
               <details key={faq.id} className="group">
@@ -254,11 +226,8 @@ export default async function WarrantyPage({ params }: { params: Promise<{ local
 
       <CtaBanner
         locale={loc}
-        title={tt('Un appareil en panne ?', 'Device out of order?')}
-        text={tt(
-          'Remplissez le formulaire ou écrivez-nous directement sur WhatsApp.',
-          'Fill in the form or message us directly on WhatsApp.'
-        )}
+        title={t('warranty.deviceOutOrder')}
+        text={t('warranty.fillFormMessageUsDirectly')}
         primary={{ href: FORM_ANCHOR, label: formLabel }}
         whatsapp={whatsappDigits}
         whatsappDisplay={whatsappDisplay}

@@ -1,0 +1,63 @@
+{
+  "dedicatedBrands": "{count} marques dédiées",
+  "dedicatedBrand": "{count} marque dédiée",
+  "specialtiesTurnkeyClinicalSupport": "{count} spécialités · Accompagnement clé en main",
+  "selectSpecialtyDiscoverEquipmentTailored": "Sélectionnez votre spécialité pour découvrir les équipements adaptés à votre pratique clinique, sportive ou esthétique, toutes marques confondues.",
+  "requestEquipmentStudy": "Demander une étude d’équipement",
+  "exploreBrands": "Découvrir nos marques",
+  "recommendedBrands": "Marques recommandées : ",
+  "lookingEquipFacility": "Vous souhaitez équiper votre établissement ?",
+  "advisorsHelpYouSelectIdeal": "Nos conseillers vous orientent vers la combinaison d’équipements la plus adaptée à votre pratique.",
+  "whatsappMessage": "Bonjour Medical Concept, je souhaite une étude d’équipement pour mon métier.",
+  "sectors": {
+    "all": "Tous les métiers",
+    "sante": "Santé & clinique",
+    "sport": "Sport & fitness",
+    "esthetique": "Esthétique & amincissement"
+  },
+  "shown": "{count, plural, one {# métier affiché} other {# métiers affichés}}",
+  "professions": {
+    "kinesitherapeutes": {
+      "sector": "Santé & rééducation",
+      "summary": "Gagnez du temps à chaque séance et traitez plus de pathologies : técarthérapie, cryothérapie compressive, BFR connecté et tables 3D.",
+      "highlight1": "Traitement précoce de la douleur et de l’œdème",
+      "highlight2": "Mobilisation rachidienne assistée sans fatigue"
+    },
+    "medecine-du-sport": {
+      "sector": "Sport de haut niveau",
+      "summary": "Récupérer plus vite et suivre chaque athlète du terrain jusqu’au retour au jeu avec les protocoles adoptés par les clubs professionnels.",
+      "highlight1": "Intervention dès la sortie de vestiaire sans glace",
+      "highlight2": "Suivi de la masse musculaire et prévention des blessures"
+    },
+    "cliniques": {
+      "sector": "Milieu hospitalier",
+      "summary": "Dispositifs médicaux certifiés CE classe IIa pour blocs chirurgicaux, rééducation fonctionnelle, dialyse et consultations spécialisées.",
+      "highlight1": "Suivi hydrique et volémique au chevet du patient",
+      "highlight2": "Mobilier médical scandinave garanti 10 ans"
+    },
+    "nutritionnistes": {
+      "sector": "Nutrition & suivi métabolique",
+      "summary": "Allez au-delà du simple poids avec les bilans de composition corporelle InBody et fidélisez vos patients grâce à des suivis objectifs.",
+      "highlight1": "Analyse segmentaire masse grasse, muscle et graisse viscérale",
+      "highlight2": "Différenciation précise de l’eau intra et extracellulaire"
+    },
+    "salles-de-sport": {
+      "sector": "Fitness & Coaching",
+      "summary": "Valorisez votre coaching et créez de nouveaux centres de profit grâce aux bilans InBody, aux séances EMS sans fil et au BFR.",
+      "highlight1": "Preuve chiffrée de transformation pour vos adhérents",
+      "highlight2": "Séances EMS globales de 20 minutes pilotées sur tablette"
+    },
+    "amincissement": {
+      "sector": "Silhouette & bien-être",
+      "summary": "Combinez diagnostic initial InBody et technologies non invasives Omeoenergetica et EMS pour des cures minceur rentables et mesurables.",
+      "highlight1": "Suivi objectif avant/après de la perte de masse grasse",
+      "highlight2": "Protocoles corps ciblés cellulite et raffermissement"
+    },
+    "esthetique": {
+      "sector": "Médecine esthétique & anti-âge",
+      "summary": "Technologies biophysiques non invasives pour la stimulation du collagène, l’éclat du teint, le remodelage corporel et la récupération post-actes.",
+      "highlight1": "Soins du fascia visage et corps avec contrôle thermique",
+      "highlight2": "Récupération accélérée après actes chirurgicaux"
+    }
+  }
+}

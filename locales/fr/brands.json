@@ -1,0 +1,21 @@
+{
+  "whatsappMessage": "Bonjour Medical Concept, je souhaite des informations sur vos marques.",
+  "officialDistributorTunisiaGlobalManufacturers": "Distributeur exclusif en Tunisie · {count} constructeurs mondiaux",
+  "exclusiveBrands": "Nos {count} marques exclusives",
+  "eachManufacturerExclusivelyRepresentedTunisia": "Chaque marque est représentée en exclusivité par Medical Concept en Tunisie. Nous assurons les démonstrations, l’installation, la formation sur site et le service après-vente sous 24-48h.",
+  "exploreProfession": "Explorer par métier",
+  "oneDedicatedPartnerAllBrands": "Un interlocuteur unique pour les {count} marques en Tunisie",
+  "genuineManufacturerParts2Year": "Pièces d’origine constructeur · Garantie 2 ans · Formation certifiante sur site · Intervention SAV sous 24-48h.",
+  "afterSalesWarranty": "SAV & garantie",
+  "testEquipmentBeforeMakingChoice": "Testez nos équipements avant de choisir",
+  "personalizedDemonstrationLaSoukraShowroom": "Démonstration personnalisée au showroom de La Soukra ou directement dans votre établissement.",
+  "flagshipDevices": "Appareils phares : ",
+  "exploreRange": "Découvrir la gamme",
+  "filters": {
+    "all": "Toutes les marques",
+    "reeducation": "Rééducation & sport",
+    "diagnostic": "Diagnostic & mesure",
+    "esthetique": "Esthétique & EMS"
+  },
+  "shown": "{count, plural, one {# marque affichée} other {# marques affichées}}"
+}

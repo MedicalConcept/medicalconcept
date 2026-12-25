@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const loc = locale as AppLocale;
-  const tt = (fr: string, en: string) => (loc === 'en' ? en : fr);
+  const t = await getT(loc);
   const [allArticles, { upcoming, past }, page, contact, variants] = await Promise.all([
     getAllArticles(),
     getEventsTimeline(),
@@ -65,30 +66,30 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       <PageHero
         badge={
           pick(page?.heroBadgeFr, page?.heroBadgeEn, loc) ||
-          tt('Blog & Publications Cliniques', 'Blog & Clinical Publications')
+          t('blog.blogClinicalPublications')
         }
-        title={pick(page?.titleFr, page?.titleEn, loc) || tt('Blog, dossiers et actualités', 'Blog, insights & news')}
+        title={pick(page?.titleFr, page?.titleEn, loc) || t('blog.blogInsightsNews')}
         subtitle={pick(page?.subtitleFr, page?.subtitleEn, loc)}
-        crumbs={[{ label: tt('Accueil', 'Home'), href: '/' }, { label: 'Blog' }]}
+        crumbs={[{ label: t('common.home'), href: '/' }, { label: 'Blog' }]}
       />
 
       {/* Featured */}
       <section className="mx-auto max-w-7xl space-y-6 px-4 py-12 sm:py-16 md:px-8">
-        <h2 className={h2}>{tt('À la une', 'Featured')}</h2>
+        <h2 className={h2}>{t('blog.featured')}</h2>
         <FeaturedArticles articles={featured} locale={loc} variants={variants} />
       </section>
 
       {/* Latest */}
       {latest.length > 0 && (
         <section className="mx-auto max-w-7xl space-y-6 px-4 pb-12 sm:pb-16 md:px-8">
-          <h2 className={h2}>{tt('Autres articles', 'More articles')}</h2>
+          <h2 className={h2}>{t('blog.moreArticles')}</h2>
           <ArticleGrid articles={latest} locale={loc} variants={variants} showFeatured={false} />
           <div className="flex justify-center pt-4">
             <Link
               href="/articles"
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#007DA5] px-7 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#006687] sm:w-auto sm:text-base"
             >
-              {tt('Voir tous les articles', 'View all articles')}
+              {t('blog.viewAllArticles')}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -102,11 +103,11 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <h2 className={h2}>
                 {upcoming.length > 0
-                  ? tt('Événements et formations', 'Events & trainings')
-                  : tt('Nos derniers événements', 'Our latest events')}
+                  ? t('blog.eventsTrainings')
+                  : t('blog.latestEvents')}
               </h2>
               <Link href="/events" className={moreLink}>
-                {tt('Tous les événements', 'All events')}
+                {t('blog.allEvents')}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -127,13 +128,10 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
           <div className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-200/80 bg-[#f8fafc] p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="space-y-1">
               <h2 className="text-lg font-bold text-[#102B3B]">
-                {tt('Suivez-nous sur les réseaux sociaux', 'Follow us on social media')}
+                {t('blog.followUsSocialMedia')}
               </h2>
               <p className="text-sm text-slate-600">
-                {tt(
-                  'Démonstrations, formations et installations en Tunisie.',
-                  'Demos, trainings and installations across Tunisia.'
-                )}
+                {t('blog.demosTrainingsInstallationsAcrossTunisia')}
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -159,14 +157,11 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
 
       <CtaBanner
         locale={loc}
-        title={tt('Envie de tester un équipement ?', 'Want to try the equipment?')}
-        text={tt(
-          'Démonstration personnalisée au showroom de La Soukra ou directement dans votre établissement.',
-          'Personalized demonstration at our La Soukra showroom or directly at your facility.'
-        )}
+        title={t('blog.wantTryEquipment')}
+        text={t('blog.personalizedDemonstrationLaSoukraShowroom')}
         whatsapp={contact?.whatsapp}
         whatsappDisplay={contact?.whatsappDisplay}
-        whatsappText={tt('Bonjour Medical Concept', 'Hello Medical Concept')}
+        whatsappText={t('common.whatsappMessage')}
       />
     </div>
   );

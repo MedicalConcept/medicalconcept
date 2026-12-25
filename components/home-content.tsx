@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import type { ComponentProps, ReactNode } from 'react';
 import { ArrowRight, Building, Mail, MessageCircle, Phone } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -153,7 +154,7 @@ function BrandsSection({
   brands: Json[];
   linkFor: (card: Json) => ComponentProps<typeof Link>['href'];
 }) {
-  const isEn = locale === 'en';
+  const t = useTranslations();
   const cards = (section?.cards ?? []).filter(active).sort(byOrder);
   if (!cards.length) return null;
   return (
@@ -161,13 +162,11 @@ function BrandsSection({
       <div className="mb-8 max-w-3xl">
         <h2 className="text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl">
           {pick(section?.titleFr, section?.titleEn, locale) ||
-            (isEn ? 'Our 7 brands' : 'Nos 7 marques')}
+            (t('home.sevenBrands'))}
         </h2>
         <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
           {pick(section?.subtitleFr, section?.subtitleEn, locale) ||
-            (isEn
-              ? 'Explore our full portfolio below. Complete product specifications are also available on each brand portal.'
-              : 'Toute la gamme est présentée ici. La fiche technique complète de chaque produit est sur le site de la marque.')}
+            (t('home.exploreFullPortfolioBelowComplete'))}
         </p>
       </div>
 
@@ -201,7 +200,7 @@ function BrandsSection({
               <div className="mt-4 flex items-center pt-3 text-sm font-semibold text-[#007DA5] transition-transform group-hover:translate-x-0.5">
                 <span>
                   {pick(card.ctaLabelFr, card.ctaLabelEn, locale) ||
-                    (isEn ? 'Discover' : 'Découvrir')} →
+                    (t('home.discover'))} →
                 </span>
               </div>
             </Link>
@@ -221,7 +220,7 @@ function ProfessionsSection({
   locale: AppLocale;
   linkFor: (card: Json) => ComponentProps<typeof Link>['href'];
 }) {
-  const isEn = locale === 'en';
+  const t = useTranslations();
   const cards = (section?.cards ?? []).filter(active).sort(byOrder);
   if (!cards.length) return null;
   return (
@@ -229,13 +228,11 @@ function ProfessionsSection({
       <div className="mb-8 max-w-3xl">
         <h2 className="text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl">
           {pick(section?.titleFr, section?.titleEn, locale) ||
-            (isEn ? 'Select your specialty' : 'Vous êtes...')}
+            (t('home.selectSpecialty'))}
         </h2>
         <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
           {pick(section?.subtitleFr, section?.subtitleEn, locale) ||
-            (isEn
-              ? 'Choose your field: discover the equipment tailored to your practice across all our international brands.'
-              : 'Choisissez votre métier : nous vous montrons les équipements qui répondent à vos besoins, toutes marques confondues.')}
+            (t('home.chooseFieldDiscoverEquipmentTailored'))}
         </p>
       </div>
 
@@ -259,7 +256,7 @@ function ProfessionsSection({
             <div className="mt-4 flex items-center pt-3 text-sm font-semibold text-[#007DA5] transition-transform group-hover:translate-x-0.5">
               <span>
                 {pick(card.ctaLabelFr, card.ctaLabelEn, locale) ||
-                  (isEn ? 'View solutions' : 'Voir les solutions')} →
+                  (t('common.viewSolutions'))} →
               </span>
             </div>
           </Link>
@@ -297,6 +294,7 @@ function Stats({ hp, locale }: { hp: Json; locale: AppLocale }) {
 }
 
 function Partners({ hp, locale }: { hp: Json; locale: AppLocale }) {
+  const t = useTranslations();
   const section = hp.partnersSection ?? {};
   const logos = (section.logos ?? []).filter(active).sort(byOrder);
   if (!logos.length) return null;
@@ -309,12 +307,12 @@ function Partners({ hp, locale }: { hp: Json; locale: AppLocale }) {
             <Building className="h-3.5 w-3.5" />
             <span>
               {pick(section.badgeFr, section.badgeEn, locale) ||
-                (locale === 'en' ? 'Testimonials' : 'Témoignages')}
+                (t('common.testimonials'))}
             </span>
           </div>
           <h2 className="text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl md:text-4xl">
             {pick(section.titleFr, section.titleEn, locale) ||
-              (locale === 'en' ? 'They trust us' : 'Ils nous font confiance')}
+              (t('common.theyTrustUs'))}
           </h2>
           {pick(section.subtitleFr, section.subtitleEn, locale) && (
             <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-slate-600 md:text-base">
@@ -330,7 +328,7 @@ function Partners({ hp, locale }: { hp: Json; locale: AppLocale }) {
           >
             <span>
               {pick(section.ctaLabelFr, section.ctaLabelEn, locale) ||
-                (locale === 'en' ? 'View all testimonials' : 'Voir tous les témoignages')}
+                (t('home.viewAllTestimonials'))}
             </span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </CmsLink>
@@ -343,6 +341,7 @@ function Partners({ hp, locale }: { hp: Json; locale: AppLocale }) {
 }
 
 function Testimonials({ hp, locale }: { hp: Json; locale: AppLocale }) {
+  const t = useTranslations();
   const items = (hp.testimonials ?? []).filter(active);
   if (!items.length) return null;
   return (
@@ -350,7 +349,7 @@ function Testimonials({ hp, locale }: { hp: Json; locale: AppLocale }) {
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <h2 className="text-center text-2xl font-bold text-[#102B3B] md:text-3xl">
           {pick(hp.testimonialsHeader?.titleFr, hp.testimonialsHeader?.titleEn, locale) ||
-            (locale === 'en' ? 'What our partners say' : 'Ils nous font confiance')}
+            (t('home.whatPartnersSay'))}
         </h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {items.slice(0, 6).map((t: Json) => (
@@ -385,7 +384,7 @@ function Testimonials({ hp, locale }: { hp: Json; locale: AppLocale }) {
             href="/testimonials"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#007DA5] hover:underline"
           >
-            {locale === 'en' ? 'View all testimonials' : 'Voir tous les témoignages'}
+            {t('home.viewAllTestimonials')}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -456,6 +455,7 @@ function Demo({
   professions: Json[];
   brands: Json[];
 }) {
+  const t = useTranslations();
   const section = hp.demoSection ?? {};
   const isEn = locale === 'en';
   const bullets =
@@ -476,8 +476,8 @@ function Demo({
           label: isEn ? p.nameEn || p.nameFr : p.nameFr,
         }))
       : [
-          { value: 'Kinésithérapeute', label: isEn ? 'Physiotherapist' : 'Kinésithérapeute' },
-          { value: 'Médecin du sport', label: isEn ? 'Sports physician' : 'Médecin du sport' },
+          { value: 'Kinésithérapeute', label: t('home.physiotherapist') },
+          { value: 'Médecin du sport', label: t('home.sportsPhysician') },
         ];
 
   const deviceOptions =
@@ -502,13 +502,11 @@ function Demo({
 
             <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-[#102B3B] sm:text-4xl">
               {pick(section.titleFr, section.titleEn, locale) ||
-                (isEn ? 'Try the equipment in your own clinic' : 'Essayez l’appareil dans votre cabinet')}
+                (t('home.tryEquipmentOwnClinic'))}
             </h2>
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
               {pick(section.subtitleFr, section.subtitleEn, locale) ||
-                (isEn
-                  ? 'Free demonstration at your clinic or in our La Soukra showroom. Our team will get back to you promptly.'
-                  : 'Démonstration gratuite, chez vous ou dans nos locaux à La Soukra. Notre équipe vous rappelle très vite.')}
+                (t('home.freeDemonstrationClinicLaSoukra'))}
             </p>
 
             {bullets.length > 0 && (
@@ -525,7 +523,7 @@ function Demo({
             <div className="space-y-2.5 pt-4 text-sm text-slate-700">
               <div className="font-semibold text-slate-900">
                 {pick(section.directTitleFr, section.directTitleEn, locale) ||
-                  (isEn ? 'Or reach us directly:' : 'Ou directement :')}
+                  (t('home.reachUsDirectly'))}
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
                 {whatsapp && (

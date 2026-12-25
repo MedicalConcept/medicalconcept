@@ -22,6 +22,11 @@ const manrope = localFont({
   display: "swap",
 });
 
+/** Add a file here when a 'use client' component starts using it. */
+const CLIENT_NAMESPACES = [
+  "common", "navigation", "forms", "validation", "articles", "article", "brands", "solutions", "thankYou", "notFound",
+];
+
 export async function generateMetadata({
   params,
 }: {
@@ -52,7 +57,8 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  // Only the texts used by browser components are sent to the visitor.
+  const messages = Object.fromEntries(Object.entries(await getMessages()).filter(([name]) => CLIENT_NAMESPACES.includes(name)));
 
   return (
     <html

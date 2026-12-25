@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import NextLink from 'next/link';
@@ -49,21 +50,14 @@ const FALLBACK_DEVICE_OPTIONS = [
   { value: "Lojer (Tables d'examen)", label: "Lojer (Tables d'examen)" },
 ];
 
-const FALLBACK_PROFESSION_OPTIONS = [
-  { value: 'Kinésithérapeute', label: 'Kinésithérapeute' },
-  { value: 'Médecin / Traumatologue', label: 'Médecin / Traumatologue' },
-  { value: 'Nutritionniste / Diététicien', label: 'Nutritionniste / Diététicien' },
-  { value: 'Esthéticienne / Centre esthétique', label: 'Esthéticienne / Centre esthétique' },
-  { value: 'Salle de sport / Préparateur physique', label: 'Salle de sport / Préparateur physique' },
-];
-
-const PROFESSION_EN_LABELS: Record<string, string> = {
-  'Kinésithérapeute': 'Physiotherapist',
-  'Médecin / Traumatologue': 'Physician / Traumatologist',
-  'Nutritionniste / Diététicien': 'Nutritionist / Dietitian',
-  'Esthéticienne / Centre esthétique': 'Aesthetician / Aesthetic clinic',
-  'Salle de sport / Préparateur physique': 'Gym / Strength & conditioning coach',
-};
+/** Stored values stay in French for the team; labels are in contact.fallbackProfessions. */
+const FALLBACK_PROFESSIONS = [
+  { value: 'Kinésithérapeute', key: 'physiotherapist' },
+  { value: 'Médecin / Traumatologue', key: 'physician' },
+  { value: 'Nutritionniste / Diététicien', key: 'nutritionist' },
+  { value: 'Esthéticienne / Centre esthétique', key: 'aesthetician' },
+  { value: 'Salle de sport / Préparateur physique', key: 'gym' },
+] as const;
 
 function ContactSkeleton() {
   return (
@@ -92,19 +86,16 @@ export default async function ContactPage({
   const { locale } = await params;
   const loc = locale as AppLocale;
   const isEn = loc === 'en';
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(loc);
 
   const cmsPage = await getPageBySystemKey('contact');
 
   const heroTitle =
     pick(cmsPage?.titleFr, cmsPage?.titleEn, loc)?.trim() ||
-    tt('Contact, démonstrations et demandes de devis', 'Contact, demonstrations & quote requests');
+    t('contact.contactDemonstrationsQuoteRequests');
   const heroSubtitle =
     pick(cmsPage?.subtitleFr, cmsPage?.subtitleEn, loc)?.trim() ||
-    tt(
-      'Une démonstration showroom, un devis ou une étude d’équipement : précisez votre besoin, notre équipe commerciale vous rappelle rapidement.',
-      'Whether you need a showroom demo, a quote, or an equipment consultation: tell us what you need and our sales team will get back to you promptly.'
-    );
+    t('contact.whetherYouNeedShowroomDemo');
   const heroBadge = pick(cmsPage?.heroBadgeFr, cmsPage?.heroBadgeEn, loc);
 
   return (
@@ -115,8 +106,8 @@ export default async function ContactPage({
         title={heroTitle}
         subtitle={heroSubtitle}
         crumbs={[
-          { label: tt('Accueil', 'Home'), href: '/' },
-          { label: tt('Contact et SAV', 'Contact & Support') },
+          { label: t('common.home'), href: '/' },
+          { label: t('contact.contactSupport') },
         ]}
       />
 
@@ -137,7 +128,7 @@ async function ContactDynamic({
   locale: AppLocale;
   isEn: boolean;
 }) {
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(locale);
   const sp = await searchParams;
   // next-intl drops the hash from pathname objects, so it is appended here.
   const savFormHref = `${getPathname({ href: '/warranty', locale })}#formulaire-sav`;
@@ -203,9 +194,9 @@ async function ContactDynamic({
           value: p.nameFr,
           label: isEn ? p.nameEn || p.nameFr : p.nameFr,
         }))
-      : FALLBACK_PROFESSION_OPTIONS.map((o) => ({
+      : FALLBACK_PROFESSIONS.map((o) => ({
           value: o.value,
-          label: isEn ? PROFESSION_EN_LABELS[o.value] ?? o.label : o.label,
+          label: t(`contact.fallbackProfessions.${o.key}`),
         }));
   if (defaultProfession && !professionOptions.some((o) => o.value === defaultProfession)) {
     professionOptions.unshift({ value: defaultProfession, label: defaultProfession });
@@ -241,7 +232,7 @@ async function ContactDynamic({
         {/* Left column */}
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-4">
-            <h2 className="text-xl font-bold text-[#102B3B]">{tt('Nous joindre', 'Reach us')}</h2>
+            <h2 className="text-xl font-bold text-[#102B3B]">{t('contact.reachUs')}</h2>
             <div className="space-y-3 text-sm leading-relaxed text-slate-700">
               <div className="flex items-center gap-3 min-h-[40px]">
                 <span className="w-9 h-9 rounded-lg bg-emerald-50 text-[#25D366] flex items-center justify-center shrink-0 border border-emerald-100 shadow-xs">
@@ -277,7 +268,7 @@ async function ContactDynamic({
                   <MapPin className="w-4 h-4" />
                 </span>
                 <div className="text-slate-700 font-medium text-sm">
-                  <span className="font-semibold text-slate-900 block">{tt('Adresse :', 'Address:')}</span>
+                  <span className="font-semibold text-slate-900 block">{t('contact.address')}</span>
                   {addressText}
                 </div>
               </div>
@@ -287,7 +278,7 @@ async function ContactDynamic({
                     <Clock className="w-4 h-4" />
                   </span>
                   <div className="text-slate-700 font-medium text-sm">
-                    <span className="font-semibold text-slate-900 block">{tt('Horaires :', 'Hours:')}</span>
+                    <span className="font-semibold text-slate-900 block">{t('contact.hours')}</span>
                     {hoursText}
                   </div>
                 </div>
@@ -354,16 +345,13 @@ async function ContactDynamic({
           {/* SAV box */}
           <div className="bg-[#f0f6f8] rounded-xl p-5 border border-slate-200/60 space-y-3">
             <h3 className="text-sm font-bold text-[#102B3B]">
-              {tt('Besoin d’une intervention SAV ou d’un support technique ?', 'Need an after-sales intervention or technical support?')}
+              {t('contact.needAfterSalesInterventionTechnical')}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              {tt(
-                'Tous nos équipements sont garantis 2 ans. Pour déclarer une panne avec numéro de série, niveau d’urgence et pièce jointe, utilisez notre formulaire dédié de support technique.',
-                'All our equipment comes with a 2-year warranty. To report a fault with serial number, urgency level, and attachment, please use our dedicated technical support form.'
-              )}
+              {t('contact.allEquipmentComes2Year')}
             </p>
             <NextLink href={savFormHref} className="inline-flex items-center gap-1.5 text-sm font-bold text-[#007DA5] hover:underline">
-              <span>{tt('Accéder au formulaire SAV', 'Open the SAV support form')}</span>
+              <span>{t('contact.openSavSupportForm')}</span>
               <span aria-hidden="true">→</span>
             </NextLink>
           </div>

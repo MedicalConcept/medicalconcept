@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import { ChevronRight, Quote, Star } from 'lucide-react';
 import { CmsLink } from '@/components/cms-link';
 import { CtaBanner } from '@/components/common/cta-banner';
@@ -32,8 +33,7 @@ interface SolutionCard {
  * and recommended products, so the page is never empty.
  */
 export async function ProfessionPage({ profession: p, locale }: { profession: any; locale: AppLocale }) {
-  const isEn = locale === 'en';
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(locale);
   const [contact, settings, variants, brands, products] = await Promise.all([
     getContact(),
     getSettings(),
@@ -48,7 +48,7 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
   const whatsapp = String(contact?.whatsapp || '').replace(/\D/g, '');
   const whatsappIntro =
     pick(p.whatsappIntroFr, p.whatsappIntroEn, locale) ||
-    tt(`Bonjour Medical Concept, je souhaite des informations (${name}).`, `Hello Medical Concept, I would like information (${name}).`);
+    t('profession.whatsappMessage', { name });
   const responseTime = settings?.guaranteeResponseTime || '24-48h';
 
   const heroImage = p.heroImageUrl || p.coverImageUrl;
@@ -72,7 +72,7 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
         title: pick(s.titleFr, s.titleEn, locale),
         description: pick(s.descriptionFr, s.descriptionEn, locale),
         href: s.linkUrl && !s.brandId ? localizePath(s.linkUrl, locale) : brandHref(s.brandId),
-        linkLabel: pick(s.linkLabelFr, s.linkLabelEn, locale) || tt('Voir la solution', 'View solution'),
+        linkLabel: pick(s.linkLabelFr, s.linkLabelEn, locale) || t('profession.viewSolution'),
       }))
     : products.map((prod) => ({
         image: prod.image,
@@ -81,7 +81,7 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
         title: pick(prod.nameFr, prod.nameEn, locale),
         description: '',
         href: brandHref(prod.brandId ?? undefined),
-        linkLabel: tt('Voir la marque', 'View brand'),
+        linkLabel: t('profession.viewBrand'),
       }));
   const solutionsGrid =
     solutions.length === 2 ? 'md:grid-cols-2' : solutions.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 lg:grid-cols-3';
@@ -90,10 +90,10 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
   const faqs = arr(p.faqs);
 
   const guarantees = [
-    [tt('Garantie 2 ans', '2-year warranty'), tt('sur tous les équipements', 'across all devices')],
-    [tt(`SAV sous ${responseTime}`, `${responseTime} after-sales support`), tt('le jour même le plus souvent', 'same day in most cases')],
-    [tt('Formation incluse', 'Training included'), tt('pour rentabiliser vite', 'for a faster return on investment')],
-    [tt('Financement', 'Financing'), tt('solutions disponibles', 'flexible options available')],
+    [t('common.twoYearWarranty'), t('profession.acrossAllDevices')],
+    [t('profession.afterSalesSupport', { responseTime }), t('profession.sameDayMostCases')],
+    [t('common.trainingIncluded'), t('profession.fasterReturnInvestment')],
+    [t('profession.financing'), t('profession.flexibleOptionsAvailable')],
   ].map(([title, text]) => (
     <div key={title} className="rounded-xl border border-slate-200/80 bg-white p-4">
       <div className="text-sm font-bold text-[#102B3B]">{title}</div>
@@ -108,8 +108,8 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
         title={pick(p.heroHeadlineFr || p.nameFr, p.heroHeadlineEn || p.nameEn, locale)}
         subtitle={pick(p.heroSubheadlineFr || p.overviewFr, p.heroSubheadlineEn || p.overviewEn, locale)}
         crumbs={[
-          { label: tt('Accueil', 'Home'), href: '/' },
-          { label: tt('Solutions par métier', 'Solutions by profession'), href: '/solutions' },
+          { label: t('common.home'), href: '/' },
+          { label: t('common.solutionsProfession'), href: '/solutions' },
           { label: pick(p.navTitleFr, p.navTitleEn, locale) || name },
         ]}
         media={
@@ -133,7 +133,7 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
             href={localizePath(p.heroCtaUrl || demoUrl, locale)}
             className={BUTTON_PRIMARY}
           >
-            {pick(p.heroCtaLabelFr, p.heroCtaLabelEn, locale) || tt('Demander une démo', 'Request a demo')}
+            {pick(p.heroCtaLabelFr, p.heroCtaLabelEn, locale) || t('common.requestDemo')}
           </CmsLink>
           <WhatsAppLink number={whatsapp} text={whatsappIntro} label={`WhatsApp ${contact?.whatsappDisplay || ''}`.trim()} />
         </div>
@@ -142,7 +142,7 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-14 sm:space-y-20 sm:py-20 md:px-8">
         {expectations.length > 0 && (
           <section className="space-y-6">
-            <h2 className={H2}>{tt('Ce que vous attendez de votre équipement', 'What you expect from your equipment')}</h2>
+            <h2 className={H2}>{t('profession.whatYouExpectFromEquipment')}</h2>
             <div className={`grid gap-6 ${expectations.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
               {expectations.map((e) => (
                 <div key={e.title} className="rounded-xl border border-t-4 border-slate-200/80 border-t-[#007DA5] bg-white p-6">
@@ -158,7 +158,7 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
         {solutions.length > 0 && (
           <section className="space-y-6">
             <h2 className={H2}>
-              {pick(p.solutionsSectionTitleFr, p.solutionsSectionTitleEn, locale) || tt('Nos solutions pour vous', 'Our solutions for you')}
+              {pick(p.solutionsSectionTitleFr, p.solutionsSectionTitleEn, locale) || t('profession.solutionsYou')}
             </h2>
             <div className={`grid gap-6 ${solutionsGrid}`}>
               {solutions.map((s) => (
@@ -199,30 +199,30 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
 
         {testimonials.length > 0 ? (
           <section className="space-y-6">
-            <h2 className={H2}>{tt('Ils nous font confiance', 'They trust us')}</h2>
+            <h2 className={H2}>{t('common.theyTrustUs')}</h2>
             <div className={`grid gap-6 ${testimonials.length > 1 ? 'lg:grid-cols-2' : ''}`}>
-              {testimonials.map((t) => (
-                <figure key={t.name} className="relative flex flex-col gap-5 rounded-2xl border border-slate-200/90 bg-white p-6 sm:flex-row sm:gap-8 sm:p-8">
+              {testimonials.map((item) => (
+                <figure key={item.name} className="relative flex flex-col gap-5 rounded-2xl border border-slate-200/90 bg-white p-6 sm:flex-row sm:gap-8 sm:p-8">
                   <Quote className="absolute right-6 top-6 h-8 w-8 rotate-180 fill-slate-100 text-slate-200" aria-hidden="true" />
                   <div
                     aria-hidden="true"
                     className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#007DA5] to-[#102B3B] text-xl font-extrabold tracking-wider text-white"
                   >
-                    {t.initials || String(t.name).slice(0, 1)}
+                    {item.initials || String(item.name).slice(0, 1)}
                   </div>
                   <div className="flex flex-col gap-4">
-                    <div className="flex gap-1" role="img" aria-label={tt('5 étoiles sur 5', '5 out of 5 stars')}>
+                    <div className="flex gap-1" role="img" aria-label={t('profession.fiveOut5Stars')}>
                       {[0, 1, 2, 3, 4].map((i) => (
                         <Star key={i} className="h-4 w-4 fill-[#FF5A36] text-[#FF5A36]" aria-hidden="true" />
                       ))}
                     </div>
                     <blockquote className={`font-bold leading-snug text-[#102B3B] ${testimonials.length > 1 ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'}`}>
-                      {pick(t.quoteFr, t.quoteEn, locale)}
+                      {pick(item.quoteFr, item.quoteEn, locale)}
                     </blockquote>
                     <figcaption className="mt-auto">
-                      <p className="font-extrabold text-[#102B3B]">{t.name}</p>
-                      <p className="text-sm font-semibold text-[#007DA5]">{pick(t.roleFr, t.roleEn, locale)}</p>
-                      <p className="text-[13px] text-slate-600">{pick(t.specialtyFr, t.specialtyEn, locale)}</p>
+                      <p className="font-extrabold text-[#102B3B]">{item.name}</p>
+                      <p className="text-sm font-semibold text-[#007DA5]">{pick(item.roleFr, item.roleEn, locale)}</p>
+                      <p className="text-[13px] text-slate-600">{pick(item.specialtyFr, item.specialtyEn, locale)}</p>
                     </figcaption>
                   </div>
                 </figure>
@@ -234,10 +234,7 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
           <section className="grid items-center gap-8 rounded-2xl border border-slate-200/70 bg-[#F4F8FA] p-6 sm:p-8 md:p-10 lg:grid-cols-2">
             <p className="text-balance text-lg font-bold leading-relaxed text-[#102B3B] sm:text-xl">
               {pick(p.accompanimentTextFr, p.accompanimentTextEn, locale) ||
-                tt(
-                  `Installation, formation sur site et SAV sous ${responseTime} : une seule équipe vous accompagne.`,
-                  `Installation, on-site training and ${responseTime} after-sales support: one team by your side.`,
-                )}
+                t('profession.installationSiteTrainingAfterSales', { responseTime })}
             </p>
             <div className="grid gap-3.5 sm:grid-cols-2">{guarantees}</div>
           </section>
@@ -245,7 +242,7 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
 
         {faqs.length > 0 && (
           <section className="space-y-6">
-            <h2 className={H2}>{tt('Questions fréquentes', 'Frequently asked questions')}</h2>
+            <h2 className={H2}>{t('profession.frequentlyAskedQuestions')}</h2>
             <div className="divide-y divide-slate-200 border-y border-slate-200">
               {faqs.map((f) => (
                 <details key={f.questionFr} className="group">
@@ -263,12 +260,12 @@ export async function ProfessionPage({ profession: p, locale }: { profession: an
 
       <CtaBanner
         locale={locale}
-        title={pick(p.bottomCta?.titleFr, p.bottomCta?.titleEn, locale) || tt('Parlons de votre équipement', "Let's discuss your equipment")}
+        title={pick(p.bottomCta?.titleFr, p.bottomCta?.titleEn, locale) || t('profession.letsDiscussEquipment')}
         text={
           pick(p.bottomCta?.subtitleFr, p.bottomCta?.subtitleEn, locale) ||
-          tt('Planifiez une démonstration dans notre showroom ou sur site.', 'Schedule a demo at our showroom or on site.')
+          t('profession.scheduleDemoShowroomSite')
         }
-        primary={{ href: demoUrl, label: tt('Demander une démo', 'Request a demo') }}
+        primary={{ href: demoUrl, label: t('common.requestDemo') }}
         whatsapp={contact?.whatsapp}
         whatsappDisplay={contact?.whatsappDisplay}
         whatsappText={pick(p.bottomCta?.whatsappMsgFr, p.bottomCta?.whatsappMsgEn, locale) || whatsappIntro}

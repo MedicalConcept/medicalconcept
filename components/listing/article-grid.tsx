@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/i18n/pick';
@@ -6,11 +7,7 @@ import { mediaSrcSet } from '@/lib/media';
 import type { MediaVariants } from '@/lib/queries';
 import type { AppLocale } from '@/i18n/routing';
 
-const TYPE_LABELS: Record<string, { fr: string; en: string }> = {
-  article: { fr: 'Article', en: 'Article' },
-  event: { fr: 'Événement', en: 'Event' },
-  congres: { fr: 'Congrès', en: 'Congress' },
-};
+const TYPES = ['article', 'event', 'congres'] as const;
 
 /** Card grid for published articles — used by /blog and /articles. */
 export function ArticleGrid({ articles, locale, variants = {}, showType = false, showFeatured = true }: {
@@ -20,15 +17,16 @@ export function ArticleGrid({ articles, locale, variants = {}, showType = false,
   showType?: boolean;
   showFeatured?: boolean;
 }) {
+  const t = useTranslations();
   if (!articles.length) {
-    return <p className="py-16 text-center text-slate-400">{locale === 'en' ? 'No articles yet.' : 'Aucun article pour le moment.'}</p>;
+    return <p className="py-16 text-center text-slate-400">{t('articles.noArticlesYet')}</p>;
   }
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {articles.map((a) => {
         const href = entityHref('article', a.slugFr, a.slugEn, locale);
         const image = a.coverImageUrl || a.imageUrl;
-        const typeLabel = TYPE_LABELS[a.type];
+        const type = TYPES.find((value) => value === a.type);
         return (
           <Link
             key={a.id}
@@ -52,12 +50,12 @@ export function ArticleGrid({ articles, locale, variants = {}, showType = false,
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 {showFeatured && a.featured && (
                   <span className="rounded-full bg-[#007DA5]/10 px-2.5 py-0.5 font-semibold text-[#007DA5]">
-                    {locale === 'en' ? 'Featured' : 'À la une'}
+                    {t('articles.featured')}
                   </span>
                 )}
-                {showType && typeLabel && (
+                {showType && type && (
                   <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-medium text-slate-600">
-                    {typeLabel[locale === 'en' ? 'en' : 'fr']}
+                    {t(`articles.types.${type}`)}
                   </span>
                 )}
                 {pick(a.categoryFr, a.categoryEn, locale) && (
@@ -76,7 +74,7 @@ export function ArticleGrid({ articles, locale, variants = {}, showType = false,
               )}
               <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-sm">
                 <span className="inline-flex items-center gap-1.5 font-bold text-[#007DA5] group-hover:underline">
-                  {locale === 'en' ? 'Read more' : 'Lire la suite'}
+                  {t('articles.readMore')}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="text-xs text-slate-500">

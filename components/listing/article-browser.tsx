@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState, type ComponentProps } from 'react';
 import { ArrowRight, ArrowUpDown, RotateCcw, Search } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -26,7 +27,6 @@ export interface ArticleListItem {
 interface ArticleBrowserProps {
   items: ArticleListItem[];
   categories: ArticleCategory[];
-  isEn: boolean;
   initialCategory?: string;
   initialQuery?: string;
 }
@@ -36,7 +36,7 @@ const FIELD =
 const LABEL = 'mb-1.5 block text-[13px] font-semibold text-slate-700';
 
 /** Full article list with search, category, period and sort controls. */
-export function ArticleBrowser({ items, categories, isEn, initialCategory = '', initialQuery = '' }: ArticleBrowserProps) {
+export function ArticleBrowser({ items, categories, initialCategory = '', initialQuery = '' }: ArticleBrowserProps) {
   const [category, setCategory] = useState(initialCategory);
   const [query, setQuery] = useState(initialQuery);
   const [oldestFirst, setOldestFirst] = useState(false);
@@ -44,7 +44,7 @@ export function ArticleBrowser({ items, categories, isEn, initialCategory = '', 
   const [to, setTo] = useState('');
   const [cols, setCols] = useGridColumns(1, 'mc-article-columns');
   const wide = cols === 1;
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = useTranslations();
 
   const results = items
     .filter((a) => !category || a.categories.some((c) => c.key === category))
@@ -73,19 +73,17 @@ export function ArticleBrowser({ items, categories, isEn, initialCategory = '', 
     window.history.replaceState(null, '', window.location.pathname);
   }
 
-  const count = isEn
-    ? `${results.length} ${results.length === 1 ? 'article' : 'articles'} shown`
-    : `${results.length} ${results.length > 1 ? 'articles affichés' : 'article affiché'}`;
+  const count = t('articles.shown', { count: results.length });
 
   return (
     <div className="space-y-8">
       <section
-        aria-label={tt('Recherche et filtres des articles', 'Article search and filters')}
+        aria-label={t('articles.articleSearchFilters')}
         className="space-y-5 rounded-2xl border border-slate-200/90 bg-[#f8fbfd] p-5 sm:p-6"
       >
         <div className="grid items-end gap-4 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <label htmlFor="articles-search" className={LABEL}>{tt('Rechercher un article', 'Search articles')}</label>
+            <label htmlFor="articles-search" className={LABEL}>{t('articles.searchArticles')}</label>
             <div className="relative">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
               <input
@@ -94,13 +92,13 @@ export function ArticleBrowser({ items, categories, isEn, initialCategory = '', 
                 value={query}
                 maxLength={100}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={tt('Titre, mot-clé, marque (InBody, Tecar...)', 'Title, keyword, brand (InBody, Tecar...)')}
+                placeholder={t('articles.titleKeywordBrandInbodyTecar')}
                 className={`${FIELD} pl-10 pr-3`}
               />
             </div>
           </div>
           <div className="lg:col-span-3">
-            <label htmlFor="articles-sort" className={LABEL}>{tt('Trier par date', 'Sort by date')}</label>
+            <label htmlFor="articles-sort" className={LABEL}>{t('articles.sortDate')}</label>
             <div className="relative">
               <ArrowUpDown className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
               <select
@@ -109,26 +107,26 @@ export function ArticleBrowser({ items, categories, isEn, initialCategory = '', 
                 onChange={(e) => setOldestFirst(e.target.value === 'oldest')}
                 className={`${FIELD} pl-10 pr-3 font-medium`}
               >
-                <option value="newest">{tt("Plus récents d'abord", 'Newest first')}</option>
-                <option value="oldest">{tt("Plus anciens d'abord", 'Oldest first')}</option>
+                <option value="newest">{t('articles.newestFirst')}</option>
+                <option value="oldest">{t('articles.oldestFirst')}</option>
               </select>
             </div>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-4">
             <div>
-              <label htmlFor="articles-from" className={LABEL}>{tt('Du (début)', 'From')}</label>
+              <label htmlFor="articles-from" className={LABEL}>{t('articles.from')}</label>
               <input id="articles-from" type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className={`${FIELD} px-3`} />
             </div>
             <div>
-              <label htmlFor="articles-to" className={LABEL}>{tt('Au (fin)', 'To')}</label>
+              <label htmlFor="articles-to" className={LABEL}>{t('articles.to')}</label>
               <input id="articles-to" type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className={`${FIELD} px-3`} />
             </div>
           </div>
         </div>
 
         <div className="flex flex-col justify-between gap-4 border-t border-slate-200/80 pt-4 sm:flex-row sm:items-center">
-          <div role="group" aria-label={tt('Filtrer par catégorie', 'Filter by category')} className="flex flex-wrap gap-2">
-            {[{ key: '', label: tt('Tout', 'All') }, ...categories].map((c) => (
+          <div role="group" aria-label={t('articles.filterCategory')} className="flex flex-wrap gap-2">
+            {[{ key: '', label: t('articles.all') }, ...categories].map((c) => (
               <button
                 key={c.key}
                 type="button"
@@ -149,7 +147,7 @@ export function ArticleBrowser({ items, categories, isEn, initialCategory = '', 
             {filtered && (
               <button type="button" onClick={reset} className="inline-flex min-h-[36px] items-center gap-1.5 font-bold text-[#007DA5] hover:underline">
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                {tt('Réinitialiser', 'Reset')}
+                {t('articles.reset')}
               </button>
             )}
             {/* Phones always show one column. */}
@@ -162,9 +160,9 @@ export function ArticleBrowser({ items, categories, isEn, initialCategory = '', 
 
       {results.length === 0 ? (
         <div className="space-y-2 rounded-2xl border border-slate-200/90 bg-[#f8fbfd] p-10 text-center">
-          <p className="text-lg font-bold text-[#102B3B]">{tt('Aucun article ne correspond à ces critères', 'No articles match these criteria')}</p>
+          <p className="text-lg font-bold text-[#102B3B]">{t('articles.noArticlesMatchTheseCriteria')}</p>
           <p className="text-sm text-slate-600">
-            {tt('Élargissez la période, modifiez votre recherche ou réinitialisez les filtres.', 'Widen the dates, change your search or reset the filters.')}
+            {t('articles.widenDatesChangeSearchReset')}
           </p>
         </div>
       ) : (
@@ -219,8 +217,8 @@ export function ArticleBrowser({ items, categories, isEn, initialCategory = '', 
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
                   <span className="text-[13px] font-medium text-slate-600">{a.meta}</span>
-                  <Link href={a.href} aria-label={`${tt("Lire l'article", 'Read article')} : ${a.title}`} className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-bold text-[#007DA5] hover:underline">
-                    {tt("Lire l'article", 'Read article')}
+                  <Link href={a.href} aria-label={`${t('articles.readArticle')} : ${a.title}`} className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-bold text-[#007DA5] hover:underline">
+                    {t('articles.readArticle')}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -231,12 +229,12 @@ export function ArticleBrowser({ items, categories, isEn, initialCategory = '', 
         <div className="flex flex-col items-center gap-2 pt-2 text-center text-sm text-slate-600">
           <p>
             {narrowed
-              ? tt('Fin des résultats pour ces filtres.', 'End of results for these filters.')
-              : tt('Vous avez parcouru tous nos articles.', 'You have reached the end of our articles.')}
+              ? t('articles.endResultsTheseFilters')
+              : t('articles.youHaveReachedEndArticles')}
           </p>
           {narrowed && (
             <button type="button" onClick={reset} className="min-h-[36px] font-bold text-[#007DA5] hover:underline">
-              {tt(`Voir les ${items.length} articles`, `View all ${items.length} articles`)}
+              {t('articles.viewAllArticles', { count: items.length })}
             </button>
           )}
         </div>

@@ -1,0 +1,23 @@
+{
+  "officialWebsite": "Official website",
+  "applications": "Applications: {name}",
+  "face": "Face",
+  "body": "Body",
+  "technicalSheet": "Technical sheet",
+  "moreDetails": "More details",
+  "close": "Close",
+  "contactUs": "Contact us",
+  "requestBrochure": "Request the brochure",
+  "keyFeatures": "Key features",
+  "technicalSpecifications": "Technical specifications",
+  "indications": "Indications",
+  "twoYearWarrantyAfterSales": "2-year warranty · After-sales support in Tunisia · On-site training",
+  "highlights": "Highlights",
+  "range": "The range",
+  "whoIt": "Who is it for?",
+  "discover": "Discover {name}",
+  "scheduleDemoShowroomSite": "Schedule a demo at our showroom or on site.",
+  "whatsappMessage": "Hello Medical Concept, I would like information about {name}.",
+  "photoFace": "face",
+  "photoBody": "body"
+}

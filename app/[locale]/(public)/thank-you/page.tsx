@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ArrowRight, Check, Clock } from 'lucide-react';
@@ -12,8 +13,9 @@ import type { AppLocale } from '@/i18n/routing';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getT(locale);
   return {
-    title: locale === 'en' ? 'Thank you' : 'Merci',
+    title: t('thankYou.thankYou'),
     // Confirmation page: only meaningful after submitting a form.
     robots: { index: false, follow: true },
   };
@@ -37,9 +39,8 @@ async function ThankYouContent({ params, searchParams }: Props) {
   const { locale } = await params;
   const sp = await searchParams;
   const loc = locale as AppLocale;
-  const isEn = loc === 'en';
   const isSav = sp.type === 'sav';
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(loc);
 
   const [cmsPage, contact, settings] = await Promise.all([
     getPageBySystemKey('thank-you'),
@@ -50,54 +51,36 @@ async function ThankYouContent({ params, searchParams }: Props) {
 
   const whatsappNumber = String(contact?.whatsapp || '21658866619').replace(/\D/g, '') || '21658866619';
   const whatsappText = isSav
-    ? tt(
-        `Bonjour Medical Concept SAV, je viens d'ouvrir le ticket.`,
-        `Hello Medical Concept Support, I just opened a ticket.`
-      )
-    : tt(
-        'Bonjour Medical Concept, je viens de soumettre une demande sur votre site.',
-        'Hello Medical Concept, I just submitted an inquiry on your website.'
-      );
+    ? t('thankYou.whatsappMessage')
+    : t('thankYou.whatsappMessage2');
 
   const nextLinks = [
     {
       href: '/testimonials',
-      title: tt('Nos témoignages', 'Client testimonials'),
-      text: tt(
-        'Cliniques, hôpitaux et clubs sportifs racontent leur expérience.',
-        'Clinics, hospitals and sports clubs share their experience.'
-      ),
-      cta: tt('Lire les témoignages', 'Read testimonials'),
+      title: t('thankYou.clientTestimonials'),
+      text: t('thankYou.clinicsHospitalsSportsClubsShare'),
+      cta: t('thankYou.readTestimonials'),
     },
     {
       href: '/solutions',
-      title: tt('Solutions par métier', 'Solutions by profession'),
-      text: tt(
-        'Découvrez les équipements adaptés à votre pratique.',
-        'Discover the equipment suited to your practice.'
-      ),
-      cta: tt('Voir les solutions', 'View solutions'),
+      title: t('common.solutionsProfession'),
+      text: t('thankYou.discoverEquipmentSuitedPractice'),
+      cta: t('common.viewSolutions'),
     },
     {
       href: '/events',
-      title: tt('Nos événements', 'Our events'),
-      text: tt(
-        'Formations, congrès et démonstrations : venez nous rencontrer.',
-        'Trainings, congresses and demonstrations: come and meet us.'
-      ),
-      cta: tt('Voir les événements', 'View events'),
+      title: t('thankYou.events'),
+      text: t('thankYou.trainingsCongressesDemonstrationsComeMeet'),
+      cta: t('thankYou.viewEvents'),
     },
   ] as const;
 
   const defaultTitle =
     pick(cmsPage?.titleFr, cmsPage?.titleEn, loc)?.trim() ||
-    tt('Merci, votre demande est bien envoyée', 'Thank you, your request has been sent');
+    t('thankYou.thankYouRequestHasBeen');
   const defaultSubtitle =
     pick(cmsPage?.subtitleFr, cmsPage?.subtitleEn, loc)?.trim() ||
-    tt(
-      'Notre équipe vous rappelle rapidement. Pour aller plus vite, écrivez-nous directement sur WhatsApp.',
-      'Our team will call you back shortly. For a faster response, message us directly on WhatsApp.'
-    );
+    t('thankYou.teamWillCallYouBack');
 
   return (
     <div className="bg-white min-h-screen">
@@ -108,41 +91,35 @@ async function ThankYouContent({ params, searchParams }: Props) {
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-[40px] font-extrabold text-[#102B3B] tracking-tight leading-tight max-w-2xl mx-auto">
             {isSav
-              ? tt(
-                  'Merci, votre ticket de support technique SAV est enregistré',
-                  'Thank you, your SAV technical support ticket has been recorded'
-                )
+              ? t('thankYou.thankYouSavTechnicalSupport')
               : defaultTitle}
           </h1>
           <p className="text-[15px] sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
             {isSav
-              ? tt(
-                  'Notre équipe technique analyse votre signalement et vous recontacte rapidement. En cas d’urgence immédiate, écrivez-nous sur WhatsApp.',
-                  'Our technical team is reviewing your report and will contact you shortly. For urgent cases, message us directly on WhatsApp.'
-                )
+              ? t('thankYou.technicalTeamReviewingReportWill')
               : defaultSubtitle}
           </p>
 
           <p className="inline-flex items-center gap-2 text-[15px] sm:text-base font-semibold text-[#102B3B]">
             <Clock className="h-5 w-5 shrink-0 text-[#007DA5]" aria-hidden="true" />
-            {tt(`Réponse de notre équipe sous ${responseTime}`, `Our team replies within ${responseTime}`)}
+            {t('thankYou.teamRepliesWithin', { responseTime })}
           </p>
 
           {isSav && (
             <div>
-              <SavSummary isEn={isEn} />
+              <SavSummary />
             </div>
           )}
 
           <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
-            <WhatsAppLink number={whatsappNumber} text={whatsappText} label={tt('Écrire sur WhatsApp', 'Message us on WhatsApp')} />
+            <WhatsAppLink number={whatsappNumber} text={whatsappText} label={t('thankYou.messageUsWhatsapp')} />
             <Link
               href={isSav ? '/warranty' : '/'}
               className={BUTTON_SECONDARY}
             >
               {isSav
-                ? tt('Retour à la page SAV et garantie', 'Back to After-sales & warranty')
-                : tt("Retour à l'accueil", 'Back to home')}
+                ? t('thankYou.backAfterSalesWarranty')
+                : t('thankYou.backHome')}
             </Link>
           </div>
         </div>
@@ -151,7 +128,7 @@ async function ThankYouContent({ params, searchParams }: Props) {
       <section className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16 space-y-12">
         <div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B3B] tracking-tight mb-8">
-            {tt('En attendant notre réponse', 'While you wait for our reply')}
+            {t('thankYou.whileYouWaitReply')}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {nextLinks.map((item) => (

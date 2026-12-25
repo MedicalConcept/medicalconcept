@@ -20,12 +20,13 @@ export const SAV_ATTACHMENT_MAX_BYTES = SAV_RULES.attachmentMaxMb * 1024 * 1024;
 export const SAV_URGENCIES = ['Faible', 'Moyenne', 'Élevée', 'Critique'] as const;
 export type SavUrgency = (typeof SAV_URGENCIES)[number];
 
-export const SAV_URGENCY_LABELS: Record<SavUrgency, { fr: string; en: string }> = {
-  Faible: { fr: 'Faible', en: 'Low' },
-  Moyenne: { fr: 'Moyenne', en: 'Medium' },
-  Élevée: { fr: 'Élevée', en: 'High' },
-  Critique: { fr: 'Critique', en: 'Critical' },
-};
+/** Translation keys: forms.urgency.* and forms.urgencyHint.* */
+export const SAV_URGENCY_KEYS = {
+  Faible: 'low',
+  Moyenne: 'medium',
+  Élevée: 'high',
+  Critique: 'critical',
+} as const satisfies Record<SavUrgency, string>;
 
 /**
  * Accepted attachments. The extension decides, not the browser's MIME type,

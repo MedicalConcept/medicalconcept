@@ -1,0 +1,63 @@
+{
+  "dedicatedBrands": "{count} dedicated brands",
+  "dedicatedBrand": "{count} dedicated brand",
+  "specialtiesTurnkeyClinicalSupport": "{count} specialties · Turnkey clinical support",
+  "selectSpecialtyDiscoverEquipmentTailored": "Select your specialty to discover equipment tailored to your clinical, sports, or aesthetic practice across all our partner brands.",
+  "requestEquipmentStudy": "Request an equipment study",
+  "exploreBrands": "Explore our brands",
+  "recommendedBrands": "Recommended brands: ",
+  "lookingEquipFacility": "Looking to equip your facility?",
+  "advisorsHelpYouSelectIdeal": "Our advisors help you select the ideal equipment combination tailored to your clinical practice.",
+  "whatsappMessage": "Hello Medical Concept, I would like an equipment consultation for my specialty.",
+  "sectors": {
+    "all": "All specialties",
+    "sante": "Healthcare & Clinical",
+    "sport": "Sports & Fitness",
+    "esthetique": "Aesthetics & Slimming"
+  },
+  "shown": "{count, plural, one {# specialty shown} other {# specialties shown}}",
+  "professions": {
+    "kinesitherapeutes": {
+      "sector": "Healthcare & Rehab",
+      "summary": "Save time in every session and treat more conditions: tecar therapy, compressive cryotherapy, connected BFR, and 3D mobilization tables.",
+      "highlight1": "Early pain & edema management",
+      "highlight2": "Assisted spinal mobilization without practitioner fatigue"
+    },
+    "medecine-du-sport": {
+      "sector": "Elite Sports Medicine",
+      "summary": "Accelerate recovery and monitor athletes from pitch-side trauma to return-to-play using protocols trusted by pro clubs.",
+      "highlight1": "Ice-free locker-room intervention immediately post-match",
+      "highlight2": "Segmental muscle tracking & injury prevention"
+    },
+    "cliniques": {
+      "sector": "Hospital Environment",
+      "summary": "CE Class IIa certified medical devices for surgical wards, functional rehabilitation, dialysis units, and specialized consultations.",
+      "highlight1": "Bedside hydration and fluid balance monitoring",
+      "highlight2": "Scandinavian medical tables with 10-year structural warranty"
+    },
+    "nutritionnistes": {
+      "sector": "Nutrition & Metabolic Care",
+      "summary": "Go beyond scale weight with InBody segmental body composition analysis and retain patients through objective tracking.",
+      "highlight1": "Segmental fat mass, skeletal muscle & visceral fat analysis",
+      "highlight2": "Accurate intracellular & extracellular water differentiation"
+    },
+    "salles-de-sport": {
+      "sector": "Fitness & Coaching",
+      "summary": "Elevate coaching value and unlock new revenue streams with InBody checkups, wireless EMS training, and connected BFR.",
+      "highlight1": "Quantified body transformation tracking for members",
+      "highlight2": "20-minute wireless full-body EMS sessions via tablet"
+    },
+    "amincissement": {
+      "sector": "Body Contouring & Wellness",
+      "summary": "Combine InBody baseline diagnostics with non-invasive Omeoenergetica & EMS protocols for measurable, high-ROI slimming programs.",
+      "highlight1": "Objective before/after fat loss validation",
+      "highlight2": "Targeted cellulite reduction and skin firming protocols"
+    },
+    "esthetique": {
+      "sector": "Aesthetic Medicine & Anti-Aging",
+      "summary": "Non-invasive biophysical systems for collagen stimulation, facial radiance, body sculpting, and post-procedure recovery.",
+      "highlight1": "Face & body fascia treatments with precision thermal control",
+      "highlight2": "Accelerated recovery after aesthetic procedures"
+    }
+  }
+}

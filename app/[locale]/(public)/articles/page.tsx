@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ArrowLeft, BookOpen } from 'lucide-react';
@@ -24,12 +25,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
-type ListProps = Pick<Parameters<typeof ArticleBrowser>[0], 'items' | 'categories' | 'isEn'>;
+type ListProps = Pick<Parameters<typeof ArticleBrowser>[0], 'items' | 'categories'>;
 
 export default async function ArticlesPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: SearchParams }) {
   const { locale } = await params;
   const loc = locale as AppLocale;
-  const tt = (fr: string, en: string) => (loc === 'en' ? en : fr);
+  const t = await getT(loc);
   const [page, articles, variants, contact] = await Promise.all([
     getPageBySystemKey('articles-overview'),
     getAllArticles(),
@@ -60,7 +61,7 @@ export default async function ArticlesPage({ params, searchParams }: { params: P
       ].join(' '),
     };
   });
-  const list: ListProps = { items, categories: allCategories(articles, loc), isEn: loc === 'en' };
+  const list: ListProps = { items, categories: allCategories(articles, loc) };
 
   return (
     <>
@@ -68,20 +69,20 @@ export default async function ArticlesPage({ params, searchParams }: { params: P
         badge={
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#007DA5]">
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-            {pick(page?.heroBadgeFr, page?.heroBadgeEn, loc) || tt('Bibliothèque complète', 'Full library')} · {items.length} publications
+            {pick(page?.heroBadgeFr, page?.heroBadgeEn, loc) || t('articles.fullLibrary')} · {items.length} publications
           </div>
         }
-        title={pick(page?.titleFr, page?.titleEn, loc) || tt('Ensemble des articles et dossiers', 'All Articles & Clinical Reports')}
+        title={pick(page?.titleFr, page?.titleEn, loc) || t('articles.allArticlesClinicalReports')}
         subtitle={pick(page?.subtitleFr, page?.subtitleEn, loc)}
         crumbs={[
-          { label: tt('Accueil', 'Home'), href: '/' },
+          { label: t('common.home'), href: '/' },
           { label: 'Blog', href: '/blog' },
-          { label: tt('Tous les articles', 'All articles') },
+          { label: t('articles.allArticles') },
         ]}
         aside={
           <Link href="/blog" className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#007DA5] hover:underline">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            {tt('Retour à la page Blog', 'Back to Blog')}
+            {t('articles.backBlog')}
           </Link>
         }
       />
@@ -95,14 +96,11 @@ export default async function ArticlesPage({ params, searchParams }: { params: P
 
       <CtaBanner
         locale={loc}
-        title={tt('Testez nos technologies en cabinet ou en studio', 'Test our technologies in your clinic or studio')}
-        text={tt(
-          'Planifiez une démonstration personnalisée avec nos spécialistes produits à La Soukra ou sur site.',
-          'Schedule a personalized demo with our product specialists in La Soukra or at your facility.'
-        )}
+        title={t('articles.testTechnologiesClinicStudio')}
+        text={t('articles.schedulePersonalizedDemoProductSpecialists')}
         whatsapp={contact?.whatsapp}
         whatsappDisplay={contact?.whatsappDisplay}
-        whatsappText={tt('Bonjour Medical Concept', 'Hello Medical Concept')}
+        whatsappText={t('common.whatsappMessage')}
       />
     </>
   );

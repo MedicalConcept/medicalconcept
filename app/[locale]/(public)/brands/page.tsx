@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import { getBrands, getAllProducts, getProfessions, getPageBySystemKey, getContact, getMediaVariants } from '@/lib/queries';
 import { mediaSrcSet } from '@/lib/media';
@@ -27,6 +28,7 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
   const { locale } = await params;
   const loc = locale as AppLocale;
   const isEn = loc === 'en';
+  const t = await getT(loc);
   const [brands, products, professions, page, contact, mediaVariants] = await Promise.all([
     getBrands(),
     getAllProducts(),
@@ -79,23 +81,17 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
   const whatsapp = String(contact?.whatsapp ?? '').replace(/[^\d]/g, '');
   const whatsappDisplay = contact?.whatsappDisplay || contact?.whatsapp || '';
   const waText =
-    isEn
-      ? 'Hello Medical Concept, I would like information about your brands.'
-      : 'Bonjour Medical Concept, je souhaite des informations sur vos marques.';
+    t('brands.whatsappMessage');
 
   const badge =
     pick(page?.heroBadgeFr, page?.heroBadgeEn, loc) ||
-    (isEn
-      ? `Official distributor in Tunisia · ${cards.length} global manufacturers`
-      : `Distributeur exclusif en Tunisie · ${cards.length} constructeurs mondiaux`);
+    (t('brands.officialDistributorTunisiaGlobalManufacturers', { count: cards.length }));
   const title =
     pick(page?.titleFr, page?.titleEn, loc) ||
-    (isEn ? `Our ${cards.length} exclusive brands` : `Nos ${cards.length} marques exclusives`);
+    (t('brands.exclusiveBrands', { count: cards.length }));
   const subtitle =
     pick(page?.subtitleFr, page?.subtitleEn, loc) ||
-    (isEn
-      ? 'Each manufacturer is exclusively represented in Tunisia by Medical Concept. We handle product demos, installation, on-site training, and after-sales service within 24-48h.'
-      : 'Chaque marque est représentée en exclusivité par Medical Concept en Tunisie. Nous assurons les démonstrations, l’installation, la formation sur site et le service après-vente sous 24-48h.');
+    (t('brands.eachManufacturerExclusivelyRepresentedTunisia'));
 
   return (
     <div className="pb-0">
@@ -105,13 +101,13 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
         title={title}
         subtitle={subtitle}
         crumbs={[
-          { label: isEn ? 'Home' : 'Accueil', href: '/' },
-          { label: isEn ? 'Our brands' : 'Nos marques' },
+          { label: t('common.home'), href: '/' },
+          { label: t('common.brands') },
         ]}
       >
         <div className={HERO_ACTIONS}>
           <Link href="/solutions" className={BUTTON_PRIMARY}>
-            {isEn ? 'Explore by profession' : 'Explorer par métier'}
+            {t('brands.exploreProfession')}
           </Link>
           <WhatsAppLink number={whatsapp} text={waText} label={`WhatsApp ${whatsappDisplay}`} />
         </div>
@@ -132,14 +128,10 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
             </div>
             <div className="space-y-1">
               <h3 className="text-base font-bold text-[#102B3B] sm:text-lg">
-                {isEn
-                  ? `One dedicated partner for all ${cards.length} brands in Tunisia`
-                  : `Un interlocuteur unique pour les ${cards.length} marques en Tunisie`}
+                {t('brands.oneDedicatedPartnerAllBrands', { count: cards.length })}
               </h3>
               <p className="text-sm leading-relaxed text-slate-600">
-                {isEn
-                  ? 'Genuine manufacturer parts · 2-year warranty · Certified on-site training · 24-48h after-sales response.'
-                  : 'Pièces d’origine constructeur · Garantie 2 ans · Formation certifiante sur site · Intervention SAV sous 24-48h.'}
+                {t('brands.genuineManufacturerParts2Year')}
               </p>
             </div>
           </div>
@@ -147,7 +139,7 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
             href="/warranty"
             className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#007DA5] bg-white px-5 py-2.5 text-sm font-semibold text-[#007DA5] transition-colors hover:bg-sky-50 lg:w-auto"
           >
-            {isEn ? 'After-Sales & Warranty' : 'SAV & Garantie'}
+            {t('brands.afterSalesWarranty')}
           </Link>
         </div>
       </section>
@@ -157,12 +149,10 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 md:px-8 lg:flex-row lg:flex-wrap lg:items-center">
           <div className="w-full min-w-0 max-w-xl space-y-1.5 text-center lg:text-left">
             <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              {isEn ? 'Test our equipment before making a choice' : 'Testez nos équipements avant de choisir'}
+              {t('brands.testEquipmentBeforeMakingChoice')}
             </h2>
             <p className="text-sm text-white/95 sm:text-base">
-              {isEn
-                ? 'Personalized demonstration at our La Soukra showroom or directly at your facility.'
-                : 'Démonstration personnalisée au showroom de La Soukra ou directement dans votre établissement.'}
+              {t('brands.personalizedDemonstrationLaSoukraShowroom')}
             </p>
           </div>
           <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
@@ -170,11 +160,11 @@ export default async function BrandsPage({ params }: { params: Promise<{ locale:
               href={{ pathname: '/contact', query: { type: 'demo' } }}
               className={BUTTON_ON_BLUE}
             >
-              {isEn ? 'Request a demo' : 'Demander une démo'}
+              {t('common.requestDemo')}
             </Link>
             <WhatsAppLink
               number={whatsapp}
-              text={isEn ? 'Hello Medical Concept, I would like information about your brands.' : 'Bonjour Medical Concept, je souhaite des informations sur vos marques.'}
+              text={t('brands.whatsappMessage')}
               label={`WhatsApp ${whatsappDisplay}`}
               large
             />

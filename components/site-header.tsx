@@ -13,7 +13,6 @@ export async function SiteHeader({ locale }: { locale: AppLocale }) {
     getBrands(),
   ]);
 
-  const isEn = locale === 'en';
   const nav = (navigation ?? {}) as { mainLinks?: HeaderNavLink[]; mobileExtraLinks?: HeaderNavLink[] };
 
   const professionItems: HeaderProfessionItem[] = professions.map((p) => ({

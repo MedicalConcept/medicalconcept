@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { ReactNode } from 'react';
 import sanitizeHtml from 'sanitize-html';
 import { Download } from 'lucide-react';
@@ -30,7 +31,7 @@ function SideCard({ title, children }: { title: string; children: ReactNode }) {
 export async function ArticlePage({ article, locale }: { article: any; locale: AppLocale }) {
   const a = article as any;
   const isEn = locale === 'en';
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(locale);
   const relatedSlugs = strArr(a.relatedSlugs);
   const [found, articles, variants, contact] = await Promise.all([
     getArticlesBySlugs(relatedSlugs),
@@ -72,7 +73,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
 
   const callout = a.callout as Json | null;
   const calloutTitle = pick(callout?.titleFr, callout?.titleEn, locale);
-  const calloutLink = (pick(callout?.linkTextFr, callout?.linkTextEn, locale) || tt('En savoir plus', 'Learn more')).replace(/\s*→\s*$/, '');
+  const calloutLink = (pick(callout?.linkTextFr, callout?.linkTextEn, locale) || t('article.learnMore')).replace(/\s*→\s*$/, '');
   const cta = a.ctaButtons as Json | null;
   const primaryCta = pick(cta?.primaryTextFr, cta?.primaryTextEn, locale);
   const secondaryCta = pick(cta?.secondaryTextFr, cta?.secondaryTextEn, locale);
@@ -109,9 +110,9 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
           wideTitle
           subtitle={pick(a.subtitleFr, a.subtitleEn, locale)}
           crumbs={[
-            { label: tt('Accueil', 'Home'), href: '/' },
+            { label: t('common.home'), href: '/' },
             { label: 'Blog', href: '/blog' },
-            { label: tt('Tous les articles', 'All articles'), href: '/articles' },
+            { label: t('article.allArticles'), href: '/articles' },
             { label: title },
           ]}
         >
@@ -121,7 +122,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-12">
           <div className="min-w-0 space-y-10 lg:col-span-8">
             {gallery.length > 0 ? (
-              <ArticleGallery photos={[...(image ? [{ url: image, alt: imageAlt }] : []), ...gallery]} isEn={isEn} />
+              <ArticleGallery photos={[...(image ? [{ url: image, alt: imageAlt }] : []), ...gallery]} />
             ) : (
               image && (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -169,7 +170,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
                 className="inline-flex min-h-[44px] items-center gap-2 font-bold text-[#007DA5] hover:underline"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
-                {tt('Télécharger le document (PDF)', 'Download the document (PDF)')}
+                {t('article.downloadDocumentPdf')}
               </a>
             )}
 
@@ -214,19 +215,19 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
 
           <aside className="space-y-6 lg:col-span-4">
             {sections.some((s) => s.title) && (
-              <SideCard title={pick(a.sidebarTitleFr, a.sidebarTitleEn, locale) || tt('Dans cet article', 'In this article')}>
-                <nav aria-label={tt('Sommaire', 'Contents')} className="text-sm font-medium text-[#007DA5]">
+              <SideCard title={pick(a.sidebarTitleFr, a.sidebarTitleEn, locale) || t('article.thisArticle')}>
+                <nav aria-label={t('article.contents')} className="text-sm font-medium text-[#007DA5]">
                   {sections.filter((s) => s.title).map((s) => (
                     <a key={s.id} href={`#${s.id}`} className="block py-2 leading-snug hover:underline">{s.title}</a>
                   ))}
                   {gallery.length > 0 && (
-                    <a href="#galerie-photos" className="block py-2 font-semibold leading-snug hover:underline">{tt('Galerie photos', 'Photo gallery')}</a>
+                    <a href="#galerie-photos" className="block py-2 font-semibold leading-snug hover:underline">{t('article.photoGallery')}</a>
                   )}
                 </nav>
               </SideCard>
             )}
 
-            <SideCard title={tt('Catégories', 'Categories')}>
+            <SideCard title={t('article.categories')}>
               <div className="flex flex-wrap gap-2">
                 {allCategories(articles, locale).map((c) => (
                   <Link
@@ -265,18 +266,15 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
                 <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#007DA5]/10 font-extrabold text-[#007DA5]">MC</span>
                 <div>
                   <p className="text-sm font-bold text-[#102B3B]">Medical Concept</p>
-                  <p className="text-xs text-slate-600">{tt('Équipe éditoriale & Experts cliniques', 'Editorial team and clinical specialists')}</p>
+                  <p className="text-xs text-slate-600">{t('article.editorialTeamClinicalSpecialists')}</p>
                 </div>
               </div>
               <p className="mt-4 text-[13px] leading-relaxed text-slate-600">
-                {tt(
-                  "Retrouvez nos analyses cliniques, retours d'expérience et actualités sur les équipements de pointe en Tunisie.",
-                  'Read our clinical analyses, field reports and news on advanced medical equipment in Tunisia.'
-                )}
+                {t('article.readClinicalAnalysesFieldReports')}
               </p>
             </section>
 
-            <SideCard title={tt("PARTAGER L'ARTICLE", 'SHARE THIS ARTICLE')}>
+            <SideCard title={t('article.shareThisArticle')}>
               <div className="flex gap-2">
                 {shareLinks.map((s) => (
                   <a
@@ -298,7 +296,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
       {related.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 pb-12 md:px-8 md:pb-16">
           <h2 className="border-t border-slate-200 pt-8 text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl">
-            {tt('À lire aussi', 'Related reading')}
+            {t('article.relatedReading')}
           </h2>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
             {related.slice(0, 3).map((r) => {
@@ -337,18 +335,18 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
 
       <CtaBanner
         locale={locale}
-        title={pick(banner?.titleFr, banner?.titleEn, locale) || tt("Besoin d'un conseil ou d'une démonstration ?", 'Need advice or a demonstration?')}
+        title={pick(banner?.titleFr, banner?.titleEn, locale) || t('article.needAdviceDemonstration')}
         text={
           pick(banner?.descriptionFr, banner?.descriptionEn, locale) ||
-          tt('Notre équipe vous accompagne partout en Tunisie.', 'Our team supports you across Tunisia.')
+          t('article.teamSupportsYouAcrossTunisia')
         }
         primary={{
           href: banner?.buttonUrl || '/contact?type=demo',
-          label: pick(banner?.buttonTextFr, banner?.buttonTextEn, locale) || tt('Demander une démo', 'Request a demo'),
+          label: pick(banner?.buttonTextFr, banner?.buttonTextEn, locale) || t('common.requestDemo'),
         }}
         whatsapp={contact?.whatsapp}
         whatsappDisplay={contact?.whatsappDisplay}
-        whatsappText={pick(banner?.whatsappMsgFr, banner?.whatsappMsgEn, locale) || tt('Bonjour Medical Concept', 'Hello Medical Concept')}
+        whatsappText={pick(banner?.whatsappMsgFr, banner?.whatsappMsgEn, locale) || t('common.whatsappMessage')}
       />
     </>
   );

@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import { HomeContent } from '@/components/home-content';
 import type { AppLocale } from '@/i18n/routing';
@@ -8,16 +9,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const isEn = locale === 'en';
+  const t = await getT(locale);
   return {
     title: {
-      absolute: isEn
-        ? 'Medical Concept Tunisia — High-End Medical & Sports Technologies'
-        : 'Medical Concept Tunisie — Technologies médicales haut de gamme',
+      absolute: t('home.medicalConceptTunisiaHighEnd'),
     },
-    description: isEn
-      ? 'Official distributor of world-leading brands in body composition, rehabilitation, physiotherapy and medical aesthetics.'
-      : 'Distributeur officiel des plus grandes marques mondiales en analyse corporelle, rééducation, physiothérapie et esthétique.',
+    description: t('home.officialDistributorWorldLeadingBrands'),
   };
 }
 

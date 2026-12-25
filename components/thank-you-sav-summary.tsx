@@ -1,7 +1,8 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useSyncExternalStore } from 'react';
-import { SAV_SUMMARY_KEY, SAV_URGENCY_LABELS, type SavSummaryData } from '@/lib/validation/sav-rules';
+import { SAV_SUMMARY_KEY, SAV_URGENCY_KEYS, type SavSummaryData } from '@/lib/validation/sav-rules';
 
 const subscribe = () => () => {};
 const readSummary = () => {
@@ -12,16 +13,16 @@ const readSummary = () => {
   }
 };
 
-export function SavSummary({ isEn }: { isEn: boolean }) {
+export function SavSummary() {
+  const t = useTranslations();
   const raw = useSyncExternalStore(subscribe, readSummary, () => null);
   if (!raw) return null;
   const summary = JSON.parse(raw) as SavSummaryData;
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
 
   const items = [
-    { label: tt('Référence :', 'Reference:'), value: summary.referenceId },
-    { label: tt('Appareil :', 'Device:'), value: summary.product },
-    { label: tt('Urgence :', 'Urgency:'), value: SAV_URGENCY_LABELS[summary.urgency]?.[isEn ? 'en' : 'fr'] },
+    { label: t('thankYou.reference'), value: summary.referenceId },
+    { label: t('thankYou.device'), value: summary.product },
+    { label: t('thankYou.urgency'), value: t(`forms.urgency.${SAV_URGENCY_KEYS[summary.urgency]}`) },
   ];
 
   return (
@@ -35,10 +36,7 @@ export function SavSummary({ isEn }: { isEn: boolean }) {
       </div>
       {summary.attachmentMissing && (
         <p role="status" className="mx-auto max-w-xl rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
-          {tt(
-            "Votre fichier n'a pas pu nous être transmis. Envoyez-le sur WhatsApp en indiquant votre référence.",
-            'Your file could not be delivered to us. Please send it on WhatsApp with your reference.'
-          )}
+          {t('thankYou.fileCouldNotBeDelivered')}
         </p>
       )}
     </div>

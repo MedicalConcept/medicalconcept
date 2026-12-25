@@ -1,0 +1,18 @@
+{
+  "contactDemonstrationsQuoteRequests": "Contact, demonstrations & quote requests",
+  "whetherYouNeedShowroomDemo": "Whether you need a showroom demo, a quote, or an equipment consultation: tell us what you need and our sales team will get back to you promptly.",
+  "contactSupport": "Contact & Support",
+  "reachUs": "Reach us",
+  "address": "Address:",
+  "hours": "Hours:",
+  "needAfterSalesInterventionTechnical": "Need an after-sales intervention or technical support?",
+  "allEquipmentComes2Year": "All our equipment comes with a 2-year warranty. To report a fault with serial number, urgency level, and attachment, please use our dedicated technical support form.",
+  "openSavSupportForm": "Open the SAV support form",
+  "fallbackProfessions": {
+    "physiotherapist": "Physiotherapist",
+    "physician": "Physician / Traumatologist",
+    "nutritionist": "Nutritionist / Dietitian",
+    "aesthetician": "Aesthetician / Aesthetic clinic",
+    "gym": "Gym / Strength & conditioning coach"
+  }
+}

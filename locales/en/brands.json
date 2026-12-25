@@ -1,0 +1,21 @@
+{
+  "whatsappMessage": "Hello Medical Concept, I would like information about your brands.",
+  "officialDistributorTunisiaGlobalManufacturers": "Official distributor in Tunisia · {count} global manufacturers",
+  "exclusiveBrands": "Our {count} exclusive brands",
+  "eachManufacturerExclusivelyRepresentedTunisia": "Each manufacturer is exclusively represented in Tunisia by Medical Concept. We handle product demos, installation, on-site training, and after-sales service within 24-48h.",
+  "exploreProfession": "Explore by profession",
+  "oneDedicatedPartnerAllBrands": "One dedicated partner for all {count} brands in Tunisia",
+  "genuineManufacturerParts2Year": "Genuine manufacturer parts · 2-year warranty · Certified on-site training · 24-48h after-sales response.",
+  "afterSalesWarranty": "After-Sales & Warranty",
+  "testEquipmentBeforeMakingChoice": "Test our equipment before making a choice",
+  "personalizedDemonstrationLaSoukraShowroom": "Personalized demonstration at our La Soukra showroom or directly at your facility.",
+  "flagshipDevices": "Flagship devices: ",
+  "exploreRange": "Explore range",
+  "filters": {
+    "all": "All brands",
+    "reeducation": "Rehab & Sports",
+    "diagnostic": "Diagnostics & Measurement",
+    "esthetique": "Aesthetics & EMS"
+  },
+  "shown": "{count, plural, one {# brand shown} other {# brands shown}}"
+}

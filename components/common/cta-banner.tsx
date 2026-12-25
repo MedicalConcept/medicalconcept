@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { CmsLink } from '@/components/cms-link';
 import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { BUTTON_ON_BLUE } from '@/lib/button-styles';
@@ -17,6 +18,7 @@ interface CtaBannerProps {
 
 /** Full-width blue banner closing a page: main action + WhatsApp. */
 export function CtaBanner({ locale, title, text, primary, whatsapp, whatsappDisplay, whatsappText }: CtaBannerProps) {
+  const t = useTranslations();
   return (
     <section className="bg-[#007DA5] py-10 text-white sm:py-12">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 md:px-8 lg:flex-row">
@@ -29,7 +31,7 @@ export function CtaBanner({ locale, title, text, primary, whatsapp, whatsappDisp
             <a href={primary.href} className={BUTTON_ON_BLUE}>{primary.label}</a>
           ) : (
             <CmsLink href={localizePath(primary?.href ?? '/contact?type=demo', locale)} className={BUTTON_ON_BLUE}>
-              {primary?.label ?? (locale === 'en' ? 'Request a demo' : 'Demander une démo')}
+              {primary?.label ?? (t('common.requestDemo'))}
             </CmsLink>
           )}
           <WhatsAppLink number={whatsapp} text={whatsappText} label={`WhatsApp ${whatsappDisplay || ''}`.trim()} large />

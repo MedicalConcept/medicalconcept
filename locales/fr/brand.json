@@ -1,0 +1,23 @@
+{
+  "officialWebsite": "Site officiel",
+  "applications": "Applications : {name}",
+  "face": "Visage",
+  "body": "Corps",
+  "technicalSheet": "Fiche technique",
+  "moreDetails": "Plus de détails",
+  "close": "Fermer",
+  "contactUs": "Nous contacter",
+  "requestBrochure": "Demander la brochure",
+  "keyFeatures": "Points forts",
+  "technicalSpecifications": "Caractéristiques techniques",
+  "indications": "Indications",
+  "twoYearWarrantyAfterSales": "Garantie 2 ans · SAV en Tunisie · Formation sur site",
+  "highlights": "Points forts",
+  "range": "La gamme",
+  "whoIt": "Pour qui ?",
+  "discover": "Découvrir {name}",
+  "scheduleDemoShowroomSite": "Planifiez une démonstration dans notre showroom ou sur site.",
+  "whatsappMessage": "Bonjour Medical Concept, je souhaite des informations sur {name}.",
+  "photoFace": "visage",
+  "photoBody": "corps"
+}

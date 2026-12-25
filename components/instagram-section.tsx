@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { SocialIcon } from '@/components/common/social-icons';
 import { getInstagramFeed } from '@/lib/instagram';
@@ -8,7 +9,7 @@ export async function InstagramSection({ locale }: { locale: AppLocale }) {
   const feed = await getInstagramFeed();
   if (!feed) return null;
   const isEn = locale === 'en';
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(locale);
   const date = new Intl.DateTimeFormat(isEn ? 'en-GB' : 'fr-FR', { dateStyle: 'long', timeZone: 'Africa/Tunis' });
 
   return (
@@ -16,13 +17,10 @@ export async function InstagramSection({ locale }: { locale: AppLocale }) {
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div className="space-y-2">
           <h2 className="text-2xl font-extrabold tracking-tight text-[#102B3B] sm:text-3xl">
-            {tt('Dernières publications Instagram', 'Latest Instagram posts')}
+            {t('blog.latestInstagramPosts')}
           </h2>
           <p className="text-sm leading-relaxed text-slate-600">
-            {tt(
-              'Retrouvez nos temps forts sur le terrain, démonstrations au showroom et congrès scientifiques en Tunisie.',
-              'Follow our field highlights, showroom demos and scientific congresses across Tunisia.'
-            )}
+            {t('blog.followFieldHighlightsShowroomDemos')}
           </p>
         </div>
         <a
@@ -32,7 +30,7 @@ export async function InstagramSection({ locale }: { locale: AppLocale }) {
           className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#102B3B] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#007DA5]"
         >
           <SocialIcon id="instagram" />
-          {tt('Suivre', 'Follow')} @{feed.username}
+          {t('blog.follow')} @{feed.username}
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
@@ -59,7 +57,7 @@ export async function InstagramSection({ locale }: { locale: AppLocale }) {
               {post.isVideo && (
                 <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/70 text-white">
                   <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-                  <span className="sr-only">{tt('Vidéo', 'Video')}</span>
+                  <span className="sr-only">{t('blog.video')}</span>
                 </span>
               )}
             </div>
@@ -72,7 +70,7 @@ export async function InstagramSection({ locale }: { locale: AppLocale }) {
                 <p lang="fr" className="line-clamp-3 text-sm font-medium leading-relaxed text-[#102B3B]">{post.caption}</p>
               </div>
               <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#007DA5] group-hover:underline">
-                {tt('Voir la publication', 'View post')}
+                {t('blog.viewPost')}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </div>

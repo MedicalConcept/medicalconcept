@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react';
 
@@ -10,11 +11,11 @@ export interface ArticlePhoto {
 }
 
 /** Article photos: main preview, thumbnails and a full-screen viewer. */
-export function ArticleGallery({ photos, isEn }: { photos: ArticlePhoto[]; isEn: boolean }) {
+export function ArticleGallery({ photos }: { photos: ArticlePhoto[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const photo = photos[index];
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = useTranslations();
   const move = (step: number) => setIndex((i) => (i + step + photos.length) % photos.length);
 
   const arrows = (
@@ -22,7 +23,7 @@ export function ArticleGallery({ photos, isEn }: { photos: ArticlePhoto[]; isEn:
       <button
         type="button"
         onClick={() => move(-1)}
-        aria-label={tt('Photo précédente', 'Previous photo')}
+        aria-label={t('article.previousPhoto')}
         className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl bg-slate-900/70 text-white hover:bg-slate-900"
       >
         <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -30,7 +31,7 @@ export function ArticleGallery({ photos, isEn }: { photos: ArticlePhoto[]; isEn:
       <button
         type="button"
         onClick={() => move(1)}
-        aria-label={tt('Photo suivante', 'Next photo')}
+        aria-label={t('article.nextPhoto')}
         className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl bg-slate-900/70 text-white hover:bg-slate-900"
       >
         <ChevronRight className="h-5 w-5" aria-hidden="true" />
@@ -42,13 +43,13 @@ export function ArticleGallery({ photos, isEn }: { photos: ArticlePhoto[]; isEn:
     <div id="galerie-photos" className="scroll-mt-28 space-y-4">
       <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#102B3B] sm:text-2xl">
         <Images className="h-5 w-5 shrink-0 text-[#007DA5]" aria-hidden="true" />
-        {tt('Galerie photos', 'Photo gallery')}
+        {t('article.photoGallery')}
       </h2>
       <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200 bg-[#e9f4f8]">
         <button
           type="button"
           onClick={() => dialog.current?.showModal()}
-          aria-label={tt('Agrandir la photo', 'Enlarge photo')}
+          aria-label={t('article.enlargePhoto')}
           className="block h-full w-full cursor-zoom-in"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -78,7 +79,7 @@ export function ArticleGallery({ photos, isEn }: { photos: ArticlePhoto[]; isEn:
 
       <dialog
         ref={dialog}
-        aria-label={tt('Galerie photos', 'Photo gallery')}
+        aria-label={t('article.photoGallery')}
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
         onKeyDown={(e) => {
           if (e.key === 'ArrowLeft') move(-1);
@@ -91,7 +92,7 @@ export function ArticleGallery({ photos, isEn }: { photos: ArticlePhoto[]; isEn:
           <button
             type="button"
             onClick={() => dialog.current?.close()}
-            aria-label={tt('Fermer', 'Close')}
+            aria-label={t('article.close')}
             className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 hover:bg-white/25"
           >
             <X className="h-5 w-5" aria-hidden="true" />

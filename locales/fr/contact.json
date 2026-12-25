@@ -1,0 +1,18 @@
+{
+  "contactDemonstrationsQuoteRequests": "Contact, démonstrations et demandes de devis",
+  "whetherYouNeedShowroomDemo": "Une démonstration showroom, un devis ou une étude d’équipement : précisez votre besoin, notre équipe commerciale vous rappelle rapidement.",
+  "contactSupport": "Contact et SAV",
+  "reachUs": "Nous joindre",
+  "address": "Adresse :",
+  "hours": "Horaires :",
+  "needAfterSalesInterventionTechnical": "Besoin d’une intervention SAV ou d’un support technique ?",
+  "allEquipmentComes2Year": "Tous nos équipements sont garantis 2 ans. Pour déclarer une panne avec numéro de série, niveau d’urgence et pièce jointe, utilisez notre formulaire dédié de support technique.",
+  "openSavSupportForm": "Accéder au formulaire SAV",
+  "fallbackProfessions": {
+    "physiotherapist": "Kinésithérapeute",
+    "physician": "Médecin / Traumatologue",
+    "nutritionist": "Nutritionniste / diététicien",
+    "aesthetician": "Esthéticienne / centre esthétique",
+    "gym": "Salle de sport / Préparateur physique"
+  }
+}

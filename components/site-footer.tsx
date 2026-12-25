@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import {
   Mail,
   MapPin,
@@ -41,20 +42,18 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
   ]);
   const f: Json = footer ?? {};
   const c: Json = contact ?? {};
-  const isEn = locale === 'en';
+  const t = await getT(locale);
 
   const pickL = (fr?: string, en?: string) => pick(fr, en, locale);
 
   const description =
     pickL(f.descriptionFr, f.descriptionEn) ||
-    (isEn
-      ? 'Exclusive distributor in Tunisia of 7 leading equipment brands for healthcare, sports and wellness, since 2016.'
-      : "Distributeur exclusif en Tunisie de 7 marques d'équipement pour la santé, le sport et le bien-être, depuis 2016.");
+    (t('footer.exclusiveDistributorTunisia7Leading'));
 
   const address =
     pickL(f.addressFr, f.addressEn) || pickL(c.addressFr, c.addressEn) || 'La Soukra, Tunis';
 
-  const directionsLabel = pickL(f.directionsLabelFr, f.directionsLabelEn) || (isEn ? 'Directions' : 'Itinéraire');
+  const directionsLabel = pickL(f.directionsLabelFr, f.directionsLabelEn) || (t('footer.directions'));
   const directionsUrl =
     f.directionsUrl ||
     c.mapDirectionsUrl ||
@@ -66,9 +65,9 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
   const phoneHref = `tel:${String(phoneDisplay).replace(/\s+/g, '')}`;
   const emailAddress = c.email || 'contact@medicalconcept.tn';
 
-  const contactTitle = pickL(f.contactTitleFr, f.contactTitleEn) || (isEn ? 'Contact' : 'Contact');
-  const brandsTitle = pickL(f.brandsTitleFr, f.brandsTitleEn) || (isEn ? 'Our brands' : 'Nos marques');
-  const infoTitle = pickL(f.infoTitleFr, f.infoTitleEn) || (isEn ? 'Information' : 'Informations');
+  const contactTitle = pickL(f.contactTitleFr, f.contactTitleEn) || (t('footer.contact'));
+  const brandsTitle = pickL(f.brandsTitleFr, f.brandsTitleEn) || (t('common.brands'));
+  const infoTitle = pickL(f.infoTitleFr, f.infoTitleEn) || (t('footer.information'));
 
   const sortLinks = (links?: FooterLink[]) =>
     (links ?? []).slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -202,7 +201,7 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-700/50 pt-5 text-xs text-slate-400 sm:flex-row">
           <p>
             © {year} Medical Concept.{' '}
-            {pickL(f.copyrightFr, f.copyrightEn) || (isEn ? 'All rights reserved.' : 'Tous droits réservés.')}
+            {pickL(f.copyrightFr, f.copyrightEn) || (t('footer.allRightsReserved'))}
           </p>
         </div>
       </div>

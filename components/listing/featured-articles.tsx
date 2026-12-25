@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { articleCategories } from '@/lib/articles';
@@ -15,6 +16,7 @@ export function FeaturedArticles({ articles, locale, variants }: {
   locale: AppLocale;
   variants: Record<string, MediaVariants>;
 }) {
+  const t = useTranslations();
   const [lead, ...others] = articles;
   if (!lead) return null;
   const side = others.slice(0, 3);
@@ -58,7 +60,7 @@ export function FeaturedArticles({ articles, locale, variants }: {
           <p className="text-sm leading-relaxed text-slate-600 sm:text-base">{pick(lead.subtitleFr, lead.subtitleEn, locale)}</p>
           <div className="flex items-center justify-between gap-3 pt-2">
             <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#007DA5] group-hover:underline">
-              {locale === 'en' ? 'Read more' : 'Lire la suite'}
+              {t('articles.readMore')}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </span>
             {date(lead)}

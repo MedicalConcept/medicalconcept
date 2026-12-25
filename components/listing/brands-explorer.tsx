@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -23,44 +24,39 @@ export interface BrandCardData {
   professions: { label: string; href: string | { pathname: string; params?: Record<string, string> } }[];
 }
 
-const FILTERS = [
-  { id: 'all', fr: 'Toutes les marques', en: 'All brands' },
-  { id: 'reeducation', fr: 'Rééducation & Sport', en: 'Rehab & Sports' },
-  { id: 'diagnostic', fr: 'Diagnostic & Mesure', en: 'Diagnostics & Measurement' },
-  { id: 'esthetique', fr: 'Esthétique & EMS', en: 'Aesthetics & EMS' },
-] as const;
+const FILTERS = ['all', 'reeducation', 'diagnostic', 'esthetique'] as const;
 
 export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; locale: AppLocale }) {
+  const t = useTranslations();
   const [filter, setFilter] = useState<string>('all');
   const [cols, setCols] = useGridColumns(2);
-  const isEn = locale === 'en';
   const shown = filter === 'all' ? brands : brands.filter((b) => b.category === filter);
 
   return (
     <div className="space-y-8">
       <div className="flex flex-col gap-4 border-b border-slate-200/80 pb-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex w-full flex-wrap items-center gap-1.5 rounded-xl bg-slate-100 p-1.5 sm:w-fit">
-          {FILTERS.map((tab) => {
-            const count = tab.id === 'all' ? brands.length : brands.filter((b) => b.category === tab.id).length;
-            const activeTab = filter === tab.id;
+          {FILTERS.map((id) => {
+            const count = id === 'all' ? brands.length : brands.filter((b) => b.category === id).length;
+            const activeTab = filter === id;
             return (
               <button
-                key={tab.id}
+                key={id}
                 type="button"
-                onClick={() => setFilter(tab.id)}
+                onClick={() => setFilter(id)}
                 className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-[13px] font-semibold transition-colors sm:text-sm ${
                   activeTab ? 'bg-white text-[#102B3B] shadow-sm' : 'text-slate-600 hover:text-[#102B3B]'
                 }`}
               >
-                {isEn ? tab.en : tab.fr}
-                {tab.id === 'all' ? ` (${count})` : ''}
+                {t(`brands.filters.${id}`)}
+                {id === 'all' ? ` (${count})` : ''}
               </button>
             );
           })}
         </div>
         <div className="flex items-center gap-3">
           <span className="text-[13px] font-medium tabular-nums text-slate-600">
-            {shown.length} {isEn ? (shown.length > 1 ? 'brands shown' : 'brand shown') : shown.length > 1 ? 'marques affichées' : 'marque affichée'}
+            {t('brands.shown', { count: shown.length })}
           </span>
           <GridViewToggle value={cols} onChange={setCols} />
         </div>
@@ -139,7 +135,7 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
                 {b.keyProducts && (
                   <div className="border-t border-slate-100 pt-2 text-[13px] text-slate-600">
                     <span className="font-semibold text-slate-800">
-                      {isEn ? 'Flagship devices: ' : 'Appareils phares : '}
+                      {t('brands.flagshipDevices')}
                     </span>
                     <span>{b.keyProducts}</span>
                   </div>
@@ -162,7 +158,7 @@ export function BrandsExplorer({ brands, locale }: { brands: BrandCardData[]; lo
                   href={b.href as never}
                   className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-bold text-[#007DA5] transition-colors hover:text-[#005f7e]"
                 >
-                  <span>{isEn ? 'Explore range' : 'Découvrir la gamme'}</span>
+                  <span>{t('brands.exploreRange')}</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import sanitizeHtml from 'sanitize-html';
 import { PageHero } from '@/components/common/page-hero';
@@ -27,6 +28,7 @@ export function LegalDocument({
   seedBodies,
   children,
 }: LegalDocumentProps) {
+  const t = useTranslations();
   const rawBody = pick(page?.bodyHtmlFr, page?.bodyHtmlEn, locale)?.trim() || '';
   const bodyHtml =
     rawBody && !seedBodies.includes(rawBody)
@@ -42,7 +44,7 @@ export function LegalDocument({
         badge={pick(page?.heroBadgeFr, page?.heroBadgeEn, locale)}
         title={pick(page?.titleFr, page?.titleEn, locale) || defaultTitle}
         subtitle={pick(page?.subtitleFr, page?.subtitleEn, locale) || defaultSubtitle}
-        crumbs={[{ label: locale === 'en' ? 'Home' : 'Accueil', href: '/' }, { label: crumb }]}
+        crumbs={[{ label: t('common.home'), href: '/' }, { label: crumb }]}
       />
 
       <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-12">

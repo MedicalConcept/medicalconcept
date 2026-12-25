@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { entityHref } from '@/lib/i18n/paths';
@@ -17,6 +18,7 @@ export function EventCard({
   locale: AppLocale;
   variants: Record<string, MediaVariants>;
 }) {
+  const t = useTranslations();
   const title = pick(e.titleFr, e.titleEn, locale);
   const date = pick(e.dateFr, e.dateEn, locale);
   const type = pick(e.typeFr, e.typeEn, locale);
@@ -51,7 +53,7 @@ export function EventCard({
         {description && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">{description}</p>}
         {e.article && (
           <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-[#007DA5] group-hover:underline">
-            {locale === 'en' ? 'Learn more' : 'En savoir plus'}
+            {t('events.learnMore')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </span>
         )}

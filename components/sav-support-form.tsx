@@ -10,7 +10,7 @@ import {
   SAV_RULES,
   SAV_SUMMARY_KEY,
   SAV_URGENCIES,
-  SAV_URGENCY_LABELS,
+  SAV_URGENCY_KEYS,
   savAttachmentType,
   type SavSummaryData,
   type SavUrgency,
@@ -26,13 +26,6 @@ interface SavSupportFormProps {
 
 const OTHER = 'Autre équipement';
 
-const URGENCY_HINTS: Record<SavUrgency, { fr: string; en: string }> = {
-  Faible: { fr: 'Question technique ou entretien', en: 'Technical question or routine maintenance' },
-  Moyenne: { fr: 'Dysfonctionnement partiel', en: 'Partial malfunction' },
-  Élevée: { fr: "Panne bloquante (appareil à l'arrêt)", en: 'Blocking fault (device down)' },
-  Critique: { fr: 'Urgence clinique immédiate', en: 'Immediate clinical emergency' },
-};
-
 const inputClass =
   'w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-base sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#007DA5]/20 focus:border-[#007DA5]';
 const labelClass = 'block text-[13px] font-semibold text-[#102B3B] mb-1.5';
@@ -46,7 +39,7 @@ export function SavSupportForm({
 }: SavSupportFormProps) {
   const router = useRouter();
   const tv = useTranslations('validation');
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = useTranslations();
 
   const fileInput = useRef<HTMLInputElement>(null);
   const [product, setProduct] = useState('');
@@ -101,17 +94,11 @@ export function SavSupportForm({
         result?.error ||
           (res.status === 413
             ? tv('fileTooLarge', { max: SAV_RULES.attachmentMaxMb })
-            : tt(
-                "Votre demande n'a pas pu être envoyée. Réessayez ou contactez-nous directement :",
-                'Your request could not be sent. Please try again or contact us directly:'
-              ))
+            : t('forms.requestCouldNotBeSent'))
       );
     } catch {
       setError(
-        tt(
-          'Problème de connexion. Vérifiez votre réseau ou contactez-nous directement :',
-          'Connection problem. Check your network or contact us directly:'
-        )
+        t('forms.connectionProblemCheckNetworkContact')
       );
     }
     setIsSubmitting(false);
@@ -127,15 +114,12 @@ export function SavSupportForm({
         </div>
         <div className="space-y-1">
           <h3 className="text-lg font-extrabold tracking-tight text-[#102B3B] sm:text-xl">
-            {tt('Demande de support technique', 'Technical support request')}
+            {t('forms.technicalSupportRequest')}
           </h3>
           <p className="text-sm leading-relaxed text-slate-600">
-            {tt(
-              'Pour une démonstration ou un devis, utilisez plutôt la page',
-              'For a demonstration or a quote, please use the'
-            )}{' '}
+            {t('forms.demonstrationQuotePleaseUse')}{' '}
             <Link href="/contact" className="font-medium text-[#007DA5] hover:underline">
-              {tt('Contact', 'Contact page')}
+              {t('forms.contactPage')}
             </Link>
             .
           </p>
@@ -148,42 +132,42 @@ export function SavSupportForm({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="sav-name" className={labelClass}>{tt('Nom et prénom', 'Full name')} {required}</label>
+            <label htmlFor="sav-name" className={labelClass}>{t('forms.fullName2')} {required}</label>
             <input
               id="sav-name" name="name" type="text" autoComplete="name" required
               minLength={SAV_RULES.nameMin} maxLength={SAV_RULES.nameMax} className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="sav-company" className={labelClass}>{tt('Établissement', 'Organization')} {required}</label>
+            <label htmlFor="sav-company" className={labelClass}>{t('forms.organization')} {required}</label>
             <input
               id="sav-company" name="company" type="text" autoComplete="organization" required
-              placeholder={tt('Cabinet, clinique, centre ou club', 'Practice, clinic, center or club')}
+              placeholder={t('forms.practiceClinicCenterClub')}
               minLength={SAV_RULES.companyMin} maxLength={SAV_RULES.companyMax} className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="sav-phone" className={labelClass}>{tt('Téléphone de rappel', 'Callback phone')} {required}</label>
+            <label htmlFor="sav-phone" className={labelClass}>{t('forms.callbackPhone')} {required}</label>
             <input
               id="sav-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required placeholder="+216"
               pattern="[+0-9().\-\s]{5,40}" maxLength={SAV_RULES.phoneMax}
-              title={tt('Format accepté : +216 20 000 000', 'Accepted format: +216 20 000 000')} className={inputClass}
+              title={t('forms.acceptedFormat21620000')} className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="sav-email" className={labelClass}>{tt('E-mail', 'Email')}</label>
+            <label htmlFor="sav-email" className={labelClass}>{t('forms.email')}</label>
             <input
               id="sav-email" name="email" type="email" autoComplete="email"
               maxLength={SAV_RULES.emailMax} className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="sav-product" className={labelClass}>{tt('Appareil', 'Device')} {required}</label>
+            <label htmlFor="sav-product" className={labelClass}>{t('forms.device')} {required}</label>
             <select
               id="sav-product" name="product" required value={product}
               onChange={(e) => setProduct(e.target.value)} className={inputClass}
             >
-              <option value="" disabled>{tt("Sélectionnez l'appareil", 'Select the device')}</option>
+              <option value="" disabled>{t('forms.selectDevice')}</option>
               {productGroups.map((group) => (
                 <optgroup key={group.brand} label={group.brand}>
                   {group.products.map((name) => (
@@ -191,30 +175,30 @@ export function SavSupportForm({
                   ))}
                 </optgroup>
               ))}
-              <option value={OTHER}>{tt('Autre équipement', 'Other equipment')}</option>
+              <option value={OTHER}>{t('forms.otherEquipment')}</option>
             </select>
           </div>
           <div>
-            <label htmlFor="sav-serial" className={labelClass}>{tt('Numéro de série', 'Serial number')} {required}</label>
+            <label htmlFor="sav-serial" className={labelClass}>{t('forms.serialNumber')} {required}</label>
             <input
               id="sav-serial" name="serialNumber" type="text" required autoComplete="off"
               maxLength={SAV_RULES.serialMax} aria-describedby="sav-serial-help" className={inputClass}
             />
             <p id="sav-serial-help" className="mt-1 text-xs text-slate-500">
-              {tt("Sur l'étiquette au dos ou sous l'appareil.", 'On the label at the back or underside of the device.')}
+              {t('forms.labelBackUndersideDevice')}
             </p>
           </div>
         </div>
 
         {product === OTHER && (
           <div>
-            <label htmlFor="sav-other" className={labelClass}>{tt("Marque et modèle de l'appareil", 'Device brand and model')} {required}</label>
+            <label htmlFor="sav-other" className={labelClass}>{t('forms.deviceBrandModel')} {required}</label>
             <input id="sav-other" name="otherProduct" type="text" required maxLength={120} className={inputClass} />
           </div>
         )}
 
         <fieldset>
-          <legend className={labelClass}>{tt("Niveau d'urgence", 'Urgency level')} {required}</legend>
+          <legend className={labelClass}>{t('forms.urgencyLevel')} {required}</legend>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {SAV_URGENCIES.map((value) => (
               <label
@@ -231,10 +215,10 @@ export function SavSupportForm({
                 />
                 <span>
                   <span className="block text-sm font-bold leading-snug text-[#102B3B]">
-                    {SAV_URGENCY_LABELS[value][isEn ? 'en' : 'fr']}
+                    {t(`forms.urgency.${SAV_URGENCY_KEYS[value]}`)}
                   </span>
                   <span className="block text-xs leading-snug text-slate-600">
-                    {URGENCY_HINTS[value][isEn ? 'en' : 'fr']}
+                    {t(`forms.urgencyHint.${SAV_URGENCY_KEYS[value]}`)}
                   </span>
                 </span>
               </label>
@@ -243,20 +227,17 @@ export function SavSupportForm({
         </fieldset>
 
         <div>
-          <label htmlFor="sav-description" className={labelClass}>{tt('Description du problème', 'Problem description')} {required}</label>
+          <label htmlFor="sav-description" className={labelClass}>{t('forms.problemDescription')} {required}</label>
           <textarea
             id="sav-description" name="description" rows={4} required
             minLength={SAV_RULES.descriptionMin} maxLength={SAV_RULES.descriptionMax}
-            placeholder={tt(
-              "Ce que vous observez, le code d'erreur affiché et le moment où le problème apparaît",
-              'What you observe, any error code displayed and when the problem occurs'
-            )}
+            placeholder={t('forms.whatYouObserveAnyError')}
             className={inputClass}
           />
         </div>
 
         <div>
-          <span className={labelClass}>{tt('Photo, courte vidéo ou PDF', 'Photo, short video or PDF')}</span>
+          <span className={labelClass}>{t('forms.photoShortVideoPdf')}</span>
           <label
             className={`flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 transition-colors focus-within:border-[#007DA5] focus-within:ring-2 focus-within:ring-[#007DA5]/20 hover:border-[#007DA5]/60 hover:bg-[#f0f6fa] ${file ? 'hidden' : ''}`}
           >
@@ -264,12 +245,9 @@ export function SavSupportForm({
               <Upload className="h-4 w-4" aria-hidden="true" />
             </span>
             <span>
-              <span className="block text-sm font-semibold text-[#102B3B]">{tt('Ajouter un fichier', 'Add a file')}</span>
+              <span className="block text-sm font-semibold text-[#102B3B]">{t('forms.addFile')}</span>
               <span className="block text-xs text-slate-600">
-                {tt(
-                  `JPG, PNG, HEIC, MP4, MOV ou PDF, ${SAV_RULES.attachmentMaxMb} Mo maximum`,
-                  `JPG, PNG, HEIC, MP4, MOV or PDF, ${SAV_RULES.attachmentMaxMb} MB maximum`
-                )}
+                {t('forms.jpgPngHeicMp4Mov', { attachmentMaxMb: SAV_RULES.attachmentMaxMb })}
               </span>
             </span>
             <input
@@ -285,7 +263,7 @@ export function SavSupportForm({
                   <div className="truncate text-sm font-bold text-[#102B3B]">{file.name}</div>
                   <div className="text-xs tabular-nums text-slate-600">
                     {(file.size / 1024 / 1024).toLocaleString(isEn ? 'en' : 'fr', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}{' '}
-                    {tt('Mo', 'MB')}
+                    {t('forms.mb')}
                   </div>
                 </div>
               </div>
@@ -294,7 +272,7 @@ export function SavSupportForm({
                 className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-rose-700 hover:bg-rose-50"
               >
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
-                {tt('Retirer', 'Remove')}
+                {t('forms.remove')}
               </button>
             </div>
           )}
@@ -308,19 +286,13 @@ export function SavSupportForm({
               className="mt-0.5 h-4 w-4 shrink-0 accent-[#007DA5]"
             />
             <label htmlFor="sav-consent" className="cursor-pointer text-[13px] font-medium leading-relaxed text-slate-700">
-              {tt(
-                "J'accepte que Medical Concept utilise mes données pour répondre à ma demande.",
-                'I agree that Medical Concept may use my details to respond to my request.'
-              )}
+              {t('forms.iAgreeThatMedicalConcept2')}
             </label>
           </div>
           <p className="pl-6.5 text-xs leading-relaxed text-slate-600">
-            {tt(
-              'Ne nous envoyez pas de données de santé ni de photos de patients.',
-              'Do not send us patient health data or photos of patients.'
-            )}{' '}
+            {t('forms.doNotSendUsPatient2')}{' '}
             <Link href="/privacy" className="font-medium text-[#007DA5] hover:underline">
-              {tt('Politique de confidentialité', 'Privacy policy')}
+              {t('forms.privacyPolicy')}
             </Link>
           </p>
         </div>
@@ -348,7 +320,7 @@ export function SavSupportForm({
           type="submit" disabled={isSubmitting}
           className="min-h-[48px] w-full rounded-lg bg-[#007DA5] px-6 py-3 text-base font-bold text-white shadow-xs transition-colors hover:bg-[#00688a] disabled:opacity-60"
         >
-          {isSubmitting ? tt('Envoi en cours...', 'Sending...') : tt('Envoyer la demande', 'Send request')}
+          {isSubmitting ? t('forms.sending2') : t('forms.sendRequest')}
         </button>
       </form>
     </div>

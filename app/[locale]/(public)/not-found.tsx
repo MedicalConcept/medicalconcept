@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 
 /**
@@ -8,12 +8,12 @@ import { Link } from '@/i18n/navigation';
  * Next.js sends this file with every page, so the full version lives in /missing.
  */
 export default function NotFound() {
-  const isEn = useLocale() === 'en';
+  const t = useTranslations();
   return (
     <div className="mx-auto max-w-7xl space-y-4 px-4 py-20 md:px-8">
-      <h1 className="text-3xl font-extrabold text-[#102B3B]">{isEn ? 'Page not found' : 'Page introuvable'}</h1>
+      <h1 className="text-3xl font-extrabold text-[#102B3B]">{t('notFound.pageNotFound')}</h1>
       <Link href="/" className="font-semibold text-[#007DA5] hover:underline">
-        {isEn ? 'Back to home' : 'Retour à l’accueil'}
+        {t('notFound.backHome')}
       </Link>
     </div>
   );

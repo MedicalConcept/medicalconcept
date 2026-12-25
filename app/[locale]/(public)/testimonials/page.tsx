@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import sanitizeHtml from 'sanitize-html';
 import { Award, Clock, CreditCard, Quote, ShieldCheck } from 'lucide-react';
@@ -53,8 +54,7 @@ export default async function TestimonialsPage({
 }) {
   const { locale } = await params;
   const loc = locale as AppLocale;
-  const isEn = loc === 'en';
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(loc);
 
   const [cmsPage, settings, contact, references, homepage] = await Promise.all([
     getPageBySystemKey('references-overview'),
@@ -68,13 +68,10 @@ export default async function TestimonialsPage({
 
   const heroTitle =
     pick(cmsPage?.titleFr, cmsPage?.titleEn, loc)?.trim() ||
-    tt('Ils nous font confiance', 'Trusted by leading professionals');
+    t('testimonials.trustedLeadingProfessionals');
   const heroSubtitle =
     pick(cmsPage?.subtitleFr, cmsPage?.subtitleEn, loc)?.trim() ||
-    tt(
-      `Plus de ${equippedCount} cliniques, hôpitaux, centres de rééducation, clubs sportifs d'élite et praticiens équipés par Medical Concept partout en Tunisie.`,
-      `Over ${equippedCount} clinics, hospitals, rehabilitation centers, elite sports clubs, and practitioners equipped by Medical Concept across Tunisia.`
-    );
+    t('testimonials.overClinicsHospitalsRehabilitationCenters', { equippedCount });
   const heroBadge = pick(cmsPage?.heroBadgeFr, cmsPage?.heroBadgeEn, loc);
 
   const testimonials: Testimonial[] = references.map((r) => ({
@@ -87,13 +84,13 @@ export default async function TestimonialsPage({
     featured: r.featured,
     avatarUrl: (r.logoUrl && r.logoUrl !== '-' ? r.logoUrl : r.imageUrl) || undefined,
   }));
-  const quoted = (text: string) => (isEn ? `“${text}”` : `«\u00a0${text}\u00a0»`);
+  const quoted = (text: string) => (t('testimonials.text', { text }));
   const responseTime = settings?.guaranteeResponseTime || '24-48h';
   const guarantees = [
-    { icon: ShieldCheck, title: tt('Garantie 2 ans', '2-year warranty'), text: tt('Sur tous nos équipements', 'On all our equipment') },
-    { icon: Clock, title: tt(`SAV sous ${responseTime}`, `${responseTime} after-sales support`), text: tt('Partout en Tunisie', 'Anywhere in Tunisia') },
-    { icon: Award, title: tt('Formation incluse', 'Training included'), text: tt('Medical Academy sur site pour vos équipes', 'On-site Medical Academy training for your team') },
-    { icon: CreditCard, title: tt('Financement', 'Financing'), text: tt('Solutions de leasing et paiements échelonnés', 'Leasing and installment payment options') },
+    { icon: ShieldCheck, title: t('common.twoYearWarranty'), text: t('testimonials.allEquipment') },
+    { icon: Clock, title: t('testimonials.afterSalesSupport', { responseTime }), text: t('testimonials.anywhereTunisia') },
+    { icon: Award, title: t('common.trainingIncluded'), text: t('testimonials.siteMedicalAcademyTrainingTeam') },
+    { icon: CreditCard, title: t('testimonials.financing'), text: t('testimonials.leasingInstallmentPaymentOptions') },
   ];
 
   // Featured testimonial: CMS-flagged first, otherwise the first item.
@@ -116,13 +113,13 @@ export default async function TestimonialsPage({
         title={heroTitle}
         subtitle={heroSubtitle}
         crumbs={[
-          { label: tt('Accueil', 'Home'), href: '/' },
-          { label: tt('Témoignages', 'Testimonials') },
+          { label: t('common.home'), href: '/' },
+          { label: t('common.testimonials') },
         ]}
       />
 
       {/* Client logos */}
-      <section aria-label={tt('Nos clients', 'Our clients')} className="border-b border-slate-200/60 bg-[#F8FAFC] py-4">
+      <section aria-label={t('testimonials.clients')} className="border-b border-slate-200/60 bg-[#F8FAFC] py-4">
         <LogoMarquee logos={homepage?.partnersSection?.logos} locale={loc} />
       </section>
 
@@ -159,42 +156,42 @@ export default async function TestimonialsPage({
         {rest.length > 0 && (
           <div>
             <h2 className="text-2xl font-extrabold text-[#102B3B] mb-6">
-              {tt('Ils nous font confiance', 'They trust us')}
+              {t('common.theyTrustUs')}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {rest.map((t, idx) => (
+              {rest.map((item, idx) => (
                 <figure
-                  key={t.name}
+                  key={item.name}
                   className="bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col shadow-xs hover:shadow-md hover:border-[#007DA5]/40 transition-all duration-300"
                 >
                   <Quote className="w-7 h-7 text-[#007DA5]/30 mb-3" aria-hidden />
                   <blockquote className="flex-1">
                     <p className="text-[15px] text-slate-700 leading-relaxed">
-                      {quoted(t.quote)}
+                      {quoted(item.quote)}
                     </p>
                   </blockquote>
                   <figcaption className="mt-5 border-t border-slate-100 pt-4">
                     <div className="flex items-start gap-3">
-                      {t.avatarUrl ? (
+                      {item.avatarUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={t.avatarUrl} alt="" className="h-10 w-10 shrink-0 rounded-full border border-slate-200 object-cover" />
+                        <img src={item.avatarUrl} alt="" className="h-10 w-10 shrink-0 rounded-full border border-slate-200 object-cover" />
                       ) : (
                         <span
                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white shadow-sm ${AVATAR_COLORS[idx % AVATAR_COLORS.length]}`}
                           aria-hidden
                         >
-                          {initialsOf(t.name)}
+                          {initialsOf(item.name)}
                         </span>
                       )}
                       <span className="min-w-0">
-                        <span className="block text-sm font-bold leading-snug text-[#102B3B]">{t.name}</span>
-                        <span className="mt-0.5 block text-xs font-semibold text-[#007DA5]">{t.category}</span>
-                        <span className="mt-0.5 block text-xs text-slate-600">{t.byline}</span>
+                        <span className="block text-sm font-bold leading-snug text-[#102B3B]">{item.name}</span>
+                        <span className="mt-0.5 block text-xs font-semibold text-[#007DA5]">{item.category}</span>
+                        <span className="mt-0.5 block text-xs text-slate-600">{item.byline}</span>
                       </span>
                     </div>
-                    {t.brands.length > 0 && (
-                      <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={tt('Marques utilisées', 'Brands used')}>
-                        {t.brands.map((b) => (
+                    {item.brands.length > 0 && (
+                      <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t('testimonials.brandsUsed')}>
+                        {item.brands.map((b) => (
                           <li key={b} className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600">{b}</li>
                         ))}
                       </ul>
@@ -228,25 +225,19 @@ export default async function TestimonialsPage({
 
       <CtaBanner
         locale={loc}
-        title={tt('Rejoignez nos clients partenaires', 'Join our partner facilities')}
-        text={tt(
-          'Demandez une démonstration dans votre établissement ou visitez notre showroom à La Soukra.',
-          'Request a demonstration at your facility or visit our La Soukra showroom.'
-        )}
+        title={t('testimonials.joinPartnerFacilities')}
+        text={t('testimonials.requestDemonstrationFacilityVisitLa')}
         primary={
           cmsPage?.heroPrimaryCtaUrl
             ? {
                 href: cmsPage.heroPrimaryCtaUrl,
-                label: pick(cmsPage.heroPrimaryCtaLabelFr, cmsPage.heroPrimaryCtaLabelEn, loc) || tt('Demander une démo', 'Request a demo'),
+                label: pick(cmsPage.heroPrimaryCtaLabelFr, cmsPage.heroPrimaryCtaLabelEn, loc) || t('common.requestDemo'),
               }
             : undefined
         }
         whatsapp={contact?.whatsapp}
         whatsappDisplay={contact?.whatsappDisplay}
-        whatsappText={tt(
-          'Bonjour Medical Concept, je souhaite une démonstration dans mon établissement.',
-          'Hello Medical Concept, I would like a demonstration at my facility.'
-        )}
+        whatsappText={t('testimonials.whatsappMessage')}
       />
     </div>
   );

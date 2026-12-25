@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -8,7 +9,8 @@ import { notFound } from 'next/navigation';
  */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === 'en' ? 'Page not found' : 'Page introuvable' };
+  const t = await getT(locale);
+  return { title: t('notFound.pageNotFound') };
 }
 
 // This page never renders, so Next.js can't check that it opens instantly.

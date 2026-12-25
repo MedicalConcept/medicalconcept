@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import { LegalDocument } from '@/components/entity/legal-document';
 import { getContact, getPageBySystemKey, getSettings } from '@/lib/queries';
@@ -13,9 +14,10 @@ const SEED_BODIES = [
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const loc = locale as AppLocale;
+  const t = await getT(loc);
   const page = await getPageBySystemKey('privacy');
   return {
-    title: pick(page?.titleFr, page?.titleEn, loc) || (loc === 'en' ? 'Privacy' : 'Confidentialité'),
+    title: pick(page?.titleFr, page?.titleEn, loc) || (t('privacy.privacy')),
     description: pick(page?.subtitleFr, page?.subtitleEn, loc) || undefined,
   };
 }
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const loc = locale as AppLocale;
-  const tt = (fr: string, en: string) => (loc === 'en' ? en : fr);
+  const t = await getT(loc);
 
   const [cmsPage, settings, contact] = await Promise.all([
     getPageBySystemKey('privacy'),
@@ -37,24 +39,18 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
     <LegalDocument
       page={cmsPage}
       locale={loc}
-      crumb={tt('Confidentialité', 'Privacy')}
-      defaultTitle={tt('Politique de confidentialité', 'Privacy policy')}
-      defaultSubtitle={tt(
-        'Quelles données nous collectons, pourquoi, et comment exercer vos droits.',
-        'What data we collect, why we collect it, and how to exercise your rights.'
-      )}
+      crumb={t('privacy.privacy')}
+      defaultTitle={t('privacy.privacyPolicy')}
+      defaultSubtitle={t('privacy.whatDataWeCollectWhy')}
       seedBodies={SEED_BODIES}
     >
       {/* Section 1: Responsable du traitement */}
       <div className="space-y-2">
         <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
-          {tt('Responsable du traitement', 'Data controller')}
+          {t('privacy.dataController')}
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-          {tt(
-            `${settings?.legalName || 'Medical Concept SARL'}, 9 rue Taieb Mhiri, 2050 Hammam Lif, Ben Arous, Tunisie. Contact : `,
-            `${settings?.legalName || 'Medical Concept SARL'}, 9 rue Taieb Mhiri, 2050 Hammam Lif, Ben Arous, Tunisia. Contact: `
-          )}
+          {t('privacy.rueTaiebMhiri2050', { legalName: settings?.legalName || 'Medical Concept SARL' })}
           <a href={`mailto:${email}`} className="text-[#007DA5] hover:underline font-medium">
             {email}
           </a>
@@ -65,33 +61,24 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       {/* Section 2: Cadre légal */}
       <div className="space-y-2">
         <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
-          {tt('Cadre légal', 'Legal framework')}
+          {t('privacy.legalFramework')}
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-          {tt(
-            'Nous traitons vos données conformément à la loi organique n° 2004-63 du 27 juillet 2004 portant sur la protection des données à caractère personnel.',
-            'We process your personal data in accordance with Tunisian Organic Law No. 2004-63 of July 27, 2004 on the protection of personal data.'
-          )}
+          {t('privacy.weProcessPersonalDataAccordance')}
         </p>
       </div>
 
       {/* Section 3: Données collectées */}
       <div className="space-y-2">
         <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
-          {tt('Données collectées', 'Data we collect')}
+          {t('privacy.dataWeCollect')}
         </h2>
         <div className="text-sm sm:text-[15px] text-slate-700 leading-relaxed space-y-2">
           <p>
-            {tt(
-              'Par nos formulaires : nom et prénom, téléphone, e-mail, métier, ville, appareil concerné et message. Par WhatsApp, si vous nous écrivez par ce canal : votre numéro et vos messages. Par les outils de mesure et de publicité, si vous les acceptez : pages consultées et provenance de la visite.',
-              'Via our forms: full name, phone number, email address, profession, city, device of interest, and message. Via WhatsApp, if you reach out there: your phone number and messages. Via analytics and advertising tools, if accepted: pages visited and referral source.'
-            )}
+            {t('privacy.viaFormsFullNamePhone')}
           </p>
           <p className="font-medium text-[#102B3B]">
-            {tt(
-              'Merci de ne pas nous transmettre de données de santé de patients. Nous n’en avons pas besoin pour répondre à votre demande.',
-              'Please do not send us any patient health records. We do not need them to respond to your inquiry.'
-            )}
+            {t('privacy.pleaseDoNotSendUs')}
           </p>
         </div>
       </div>
@@ -99,20 +86,14 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       {/* Section 4: Pourquoi nous les utilisons */}
       <div className="space-y-2">
         <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
-          {tt('Pourquoi nous les utilisons', 'Why we use your data')}
+          {t('privacy.whyWeUseData')}
         </h2>
         <ul className="list-disc pl-5 text-sm sm:text-[15px] text-slate-700 leading-relaxed space-y-1.5">
           <li>
-            {tt(
-              'Vous rappeler et répondre à votre demande de démonstration, de devis ou d’intervention.',
-              'Call you back and respond to your demonstration, quote, or technical service request.'
-            )}
+            {t('privacy.callYouBackRespondDemonstration')}
           </li>
           <li>
-            {tt(
-              'Assurer le suivi commercial et le service après-vente.',
-              'Manage commercial follow-up and after-sales support.'
-            )}
+            {t('privacy.manageCommercialFollowUpAfter')}
           </li>
         </ul>
       </div>
@@ -120,72 +101,54 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       {/* Section 5: Qui y a accès */}
       <div className="space-y-2">
         <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
-          {tt('Qui y a accès', 'Who has access')}
+          {t('privacy.whoHasAccess')}
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-          {tt(
-            'L’équipe de Medical Concept et notre hébergeur (OVH), pour ces seules finalités. Vos données ne sont jamais vendues.',
-            'The Medical Concept team and our hosting provider (OVH), strictly for these purposes. Your data is never sold.'
-          )}
+          {t('privacy.medicalConceptTeamHostingProvider')}
         </p>
       </div>
 
       {/* Section 6: Durée de conservation */}
       <div className="space-y-2">
         <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
-          {tt('Durée de conservation', 'Data retention')}
+          {t('privacy.dataRetention')}
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-          {tt(
-            'Les demandes de contact sont conservées 3 ans après le dernier échange, puis supprimées.',
-            'Contact inquiries are retained for 3 years after the last exchange, then deleted.'
-          )}
+          {t('privacy.contactInquiriesRetained3Years')}
         </p>
       </div>
 
       {/* Section 7: Cookies */}
       <div className="space-y-2">
         <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
-          {tt('Cookies', 'Cookies')}
+          {t('privacy.cookies')}
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-          {tt(
-            'Ce site n’utilise aucun cookie publicitaire ni outil de mesure d’audience. Un cookie technique peut mémoriser la langue choisie. La carte Google Maps des pages Contact et À propos est fournie par Google, qui peut déposer ses propres cookies.',
-            'This website uses no advertising cookies and no audience measurement tools. A technical cookie may remember your chosen language. The Google Maps map on the Contact and About pages is provided by Google, which may set its own cookies.'
-          )}
+          {t('privacy.thisWebsiteUsesNoAdvertising')}
         </p>
       </div>
 
       {/* Section 8: Sécurité */}
       <div className="space-y-2">
         <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
-          {tt('Sécurité', 'Security')}
+          {t('privacy.security')}
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-          {tt(
-            'Le site utilise une connexion sécurisée (HTTPS) et l’accès à vos données est limité aux personnes habilitées.',
-            'This website uses an encrypted connection (HTTPS) and access to your data is restricted to authorized personnel.'
-          )}
+          {t('privacy.thisWebsiteUsesEncryptedConnection')}
         </p>
       </div>
 
       {/* Section 9: Vos droits */}
       <div className="space-y-2">
         <h2 className="text-lg sm:text-xl font-bold text-[#102B3B]">
-          {tt('Vos droits', 'Your rights')}
+          {t('privacy.rights')}
         </h2>
         <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-          {tt(
-            'Vous pouvez demander l’accès à vos données, leur rectification ou leur suppression, vous opposer à leur traitement et retirer votre consentement, en écrivant à ',
-            'You may request access to, rectification of, or deletion of your personal data, object to its processing, or withdraw your consent by writing to '
-          )}
+          {t('privacy.youMayRequestAccessRectification')}
           <a href={`mailto:${email}`} className="text-[#007DA5] hover:underline font-medium">
             {email}
           </a>
-          {tt(
-            '. Nous répondons sous 30 jours. Vous pouvez aussi saisir l’Instance nationale de protection des données personnelles (INPDP).',
-            '. We respond within 30 days. You may also contact the National Authority for the Protection of Personal Data (INPDP).'
-          )}
+          {t('privacy.weRespondWithin30Days')}
         </p>
       </div>
     </LegalDocument>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Suspense, useEffect, useState } from 'react';
 import { useParams, useSelectedLayoutSegments } from 'next/navigation';
 import {
@@ -127,6 +128,7 @@ function HeaderView({
   rawPath,
   switchHref,
 }: ViewProps) {
+  const t = useTranslations();
   const isEn = locale === 'en';
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -182,11 +184,11 @@ function HeaderView({
   const phoneHref = `tel:${String(phoneDisplay).replace(/\s+/g, '')}`;
   const whatsappNum = String(cc.whatsapp || '').replace(/[^\d]/g, '');
   const whatsappHref = `https://wa.me/${whatsappNum || '21658866619'}`;
-  const showroomLabel = pick(hh.showroomCtaFr, hh.showroomCtaEn, isEn) || (isEn ? 'Book a Showroom Visit' : 'Prendre RDV Showroom');
+  const showroomLabel = pick(hh.showroomCtaFr, hh.showroomCtaEn, isEn) || (t('navigation.bookShowroomVisit'));
   const showroomUrl = hh.showroomCtaUrl || '/contact';
-  const demoLabel = pick(hh.demoCtaFr, hh.demoCtaEn, isEn) || (isEn ? 'Request a demo' : 'Demander une démo');
+  const demoLabel = pick(hh.demoCtaFr, hh.demoCtaEn, isEn) || (t('common.requestDemo'));
   const demoUrl = hh.demoCtaUrl || '/contact?type=demo';
-  const quoteLabel = pick(hh.quoteCtaFr, hh.quoteCtaEn, isEn) || (isEn ? 'Request a quote' : 'Demander un devis');
+  const quoteLabel = pick(hh.quoteCtaFr, hh.quoteCtaEn, isEn) || (t('navigation.requestQuote'));
   const quoteUrl = hh.quoteCtaUrl || '/contact?type=quote';
   const showLang = hh.showLanguageSwitcher !== false;
   const logoUrl = hh.logoUrl || '';
@@ -230,7 +232,7 @@ function HeaderView({
           dark ? 'bg-white/10 border-white/15' : 'bg-slate-100 border-slate-200'
         }`}
         role="group"
-        aria-label="Language selector"
+        aria-label={t('navigation.languageSelector')}
       >
         {(['fr', 'en'] as const).map((l) => (
           <Link
@@ -302,7 +304,7 @@ function HeaderView({
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 sm:gap-5 sm:px-4 md:px-8 lg:gap-8">
-          <Link href="/" className="group flex shrink-0 items-center whitespace-nowrap py-0.5" aria-label="Medical Concept — Home">
+          <Link href="/" className="group flex shrink-0 items-center whitespace-nowrap py-0.5" aria-label={t('navigation.logoHome')}>
             {logoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={logoUrl} alt="Medical Concept" className="h-11 w-auto object-contain transition-transform group-hover:scale-105 sm:h-14 lg:h-16" />
@@ -333,7 +335,7 @@ function HeaderView({
                             {label}
                           </CmsLink>
                           <span className="rounded-full bg-[#007DA5]/10 px-2 py-0.5 text-[10px] font-extrabold text-[#007DA5]">
-                            {professions.length} {isEn ? 'Specialties' : 'Spécialités'}
+                            {professions.length} {t('navigation.specialties')}
                           </span>
                         </div>
                         <div className="max-h-[65vh] space-y-1 overflow-y-auto">
@@ -370,7 +372,7 @@ function HeaderView({
                             href="/solutions"
                             className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs font-bold text-[#007DA5] transition-colors hover:bg-sky-50"
                           >
-                            <span>{isEn ? 'View all solutions by profession' : 'Voir toutes les solutions par métier'}</span>
+                            <span>{t('navigation.viewAllSolutionsProfession')}</span>
                             <ArrowRight className="h-3.5 w-3.5" />
                           </Link>
                         </div>
@@ -389,10 +391,10 @@ function HeaderView({
                       <div className="invisible absolute left-0 top-full z-50 w-[520px] max-w-[90vw] rounded-2xl border border-slate-100 bg-white/95 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover:visible group-hover:opacity-100">
                         <div className="mb-2 flex items-center justify-between border-b border-slate-100 px-3 py-2">
                           <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#007DA5]">
-                            {isEn ? 'Exclusive Partners' : 'Partenaires Exclusifs'}
+                            {t('navigation.exclusivePartners')}
                           </span>
                           <span className="rounded-full bg-[#007DA5]/10 px-2 py-0.5 text-[10px] font-extrabold text-[#007DA5]">
-                            {brands.length} {isEn ? 'Global Brands' : 'Marques Mondiales'}
+                            {brands.length} {t('navigation.globalBrands')}
                           </span>
                         </div>
                         <div className="max-h-[65vh] space-y-1.5 overflow-y-auto">
@@ -440,7 +442,7 @@ function HeaderView({
                             href="/brands"
                             className="flex items-center justify-between rounded-lg px-2 py-1.5 text-xs font-bold text-[#007DA5] transition-colors hover:bg-sky-50"
                           >
-                            <span>{isEn ? 'View all our brands' : 'Voir toutes nos marques'}</span>
+                            <span>{t('navigation.viewAllBrands')}</span>
                             <ArrowRight className="h-3.5 w-3.5" />
                           </Link>
                         </div>
@@ -513,7 +515,7 @@ function HeaderView({
               href={localizePath(quoteUrl, locale)}
               className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg bg-[#007DA5] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#00688a] sm:px-4 sm:text-sm"
             >
-              <span className="sm:hidden">{isEn ? 'Quote' : 'Devis'}</span>
+              <span className="sm:hidden">{t('navigation.quote')}</span>
               <span className="hidden sm:inline">{quoteLabel}</span>
             </CmsLink>
             <button
@@ -535,7 +537,7 @@ function HeaderView({
           <div className="fixed inset-0 touch-none bg-slate-900/45 backdrop-blur-[2px]" onClick={() => setMobileOpen(false)} aria-hidden="true" />
           <aside className="relative z-10 flex max-h-[88vh] w-[92vw] max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
             <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 sm:px-5">
-              <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center" aria-label="Medical Concept — Home">
+              <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center" aria-label={t('navigation.logoHome')}>
                 {logoUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={logoUrl} alt="Medical Concept" className="h-10 w-auto object-contain" />
@@ -549,7 +551,7 @@ function HeaderView({
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-sky-50 hover:text-[#007DA5]"
-                  aria-label="Close menu"
+                  aria-label={t('navigation.closeMenu')}
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -565,7 +567,7 @@ function HeaderView({
                     isHomeActive ? 'bg-sky-50 text-[#007DA5]' : 'text-[#102B3B] hover:bg-slate-50'
                   }`}
                 >
-                  {isEn ? 'Home' : 'Accueil'}
+                  {t('common.home')}
                 </Link>
 
                 {/* Metiers accordion */}
@@ -578,14 +580,14 @@ function HeaderView({
                         isSolutionsActive ? 'text-[#007DA5]' : 'text-[#102B3B] hover:text-[#007DA5]'
                       }`}
                     >
-                      {isEn ? 'Solutions by profession' : 'Solutions par métier'}
+                      {t('common.solutionsProfession')}
                     </Link>
                     <button
                       type="button"
                       onClick={() => setExpanded((p) => (p === 'metiers' ? null : 'metiers'))}
                       aria-expanded={expanded === 'metiers'}
                       className="flex min-h-[44px] min-w-[48px] items-center justify-center border-l border-slate-200/70 text-slate-600 transition-colors hover:text-[#007DA5]"
-                      aria-label="Toggle solutions submenu"
+                      aria-label={t('navigation.toggleSolutions')}
                     >
                       <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${expanded === 'metiers' ? 'rotate-180 text-[#007DA5]' : ''}`} />
                     </button>
@@ -613,7 +615,7 @@ function HeaderView({
                         onClick={() => setMobileOpen(false)}
                         className="mt-1 flex min-h-[44px] items-center justify-between rounded-lg bg-sky-50/70 px-3 py-2 text-[13px] font-bold text-[#007DA5] transition-colors hover:bg-sky-50"
                       >
-                        <span>{isEn ? 'View all solutions' : 'Voir toutes les solutions'}</span>
+                        <span>{t('navigation.viewAllSolutions')}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
@@ -630,14 +632,14 @@ function HeaderView({
                         isBrandsActive ? 'text-[#007DA5]' : 'text-[#102B3B] hover:text-[#007DA5]'
                       }}`}
                     >
-                      {isEn ? 'Our brands' : 'Nos marques'}
+                      {t('common.brands')}
                     </Link>
                     <button
                       type="button"
                       onClick={() => setExpanded((p) => (p === 'marques' ? null : 'marques'))}
                       aria-expanded={expanded === 'marques'}
                       className="flex min-h-[44px] min-w-[48px] items-center justify-center border-l border-slate-200/70 text-slate-600 transition-colors hover:text-[#007DA5]"
-                      aria-label="Toggle brands submenu"
+                      aria-label={t('navigation.toggleBrands')}
                     >
                       <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${expanded === 'marques' ? 'rotate-180 text-[#007DA5]' : ''}`} />
                     </button>
@@ -672,7 +674,7 @@ function HeaderView({
                         onClick={() => setMobileOpen(false)}
                         className="mt-1 flex min-h-[44px] items-center justify-between rounded-lg bg-sky-50/70 px-3 py-2 text-[13px] font-bold text-[#007DA5] transition-colors hover:bg-sky-50"
                       >
-                        <span>{isEn ? 'View all our brands' : 'Voir toutes nos marques'}</span>
+                        <span>{t('navigation.viewAllBrands')}</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
@@ -699,15 +701,17 @@ function HeaderView({
                         </CmsLink>
                       );
                     })}
-                  <CmsLink
-                    href={localizePath('/sav-garantie', locale)}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-[15px] font-semibold transition-colors ${
-                      isWarrantyActive ? 'bg-sky-50 text-[#007DA5]' : 'text-slate-800 hover:bg-slate-50'
-                    }`}
-                  >
-                    {isEn ? 'After-Sales & Warranty' : 'SAV & Garantie'}
-                  </CmsLink>
+                  {!sortedExtra.some((extra) => extra.url === '/sav-garantie') && (
+                    <CmsLink
+                      href={localizePath('/sav-garantie', locale)}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex min-h-[44px] items-center rounded-xl px-3.5 py-2.5 text-[15px] font-semibold transition-colors ${
+                        isWarrantyActive ? 'bg-sky-50 text-[#007DA5]' : 'text-slate-800 hover:bg-slate-50'
+                      }`}
+                    >
+                      {t('navigation.afterSalesWarranty')}
+                    </CmsLink>
+                  )}
                   {sortedExtra.map((extra) => (
                     <CmsLink
                       key={extra.id}
@@ -742,7 +746,7 @@ function HeaderView({
                       className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-[#102B3B] transition-colors hover:bg-slate-200"
                     >
                       <Phone className="h-3.5 w-3.5 text-[#007DA5]" />
-                      <span>{isEn ? 'Call' : 'Appeler'}</span>
+                      <span>{t('navigation.call')}</span>
                     </a>
                     <a
                       href={whatsappHref}

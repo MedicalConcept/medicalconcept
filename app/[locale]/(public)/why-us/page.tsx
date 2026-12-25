@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import sanitizeHtml from 'sanitize-html';
 import { Link } from '@/i18n/navigation';
@@ -35,8 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function WhyUsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const loc = locale as AppLocale;
-  const isEn = loc === 'en';
-  const tt = (fr: string, en: string) => (isEn ? en : fr);
+  const t = await getT(loc);
 
   const [cmsPage, settings, contact, brands] = await Promise.all([
     getPageBySystemKey('why-us'),
@@ -52,13 +52,10 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
 
   const heroTitle =
     pick(cmsPage?.titleFr, cmsPage?.titleEn, loc)?.trim() ||
-    tt('Pourquoi choisir Medical Concept ?', 'Why choose Medical Concept?');
+    t('whyUs.whyChooseMedicalConcept');
   const heroSubtitle =
     pick(cmsPage?.subtitleFr, cmsPage?.subtitleEn, loc)?.trim() ||
-    tt(
-      `Un appareil n'est rentable que s'il est bien choisi, bien installé et toujours en marche. C'est notre métier depuis ${foundedYear}.`,
-      `A medical device only pays off when it is properly chosen, properly installed, and always up and running. That has been our mission since ${foundedYear}.`
-    );
+    t('whyUs.medicalDeviceOnlyPaysOff', { foundedYear });
   const heroBadge = pick(cmsPage?.heroBadgeFr, cmsPage?.heroBadgeEn, loc);
 
   const rawBodyHtml = pick(cmsPage?.bodyHtmlFr, cmsPage?.bodyHtmlEn, loc)?.trim() || '';
@@ -76,89 +73,56 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
   const reasons = [
     {
       icon: ICONS.exclusivite,
-      title: tt("L'exclusivité", 'Exclusivity'),
-      text: tt(
-        `Seuls distributeurs en Tunisie de nos ${officialBrands} marques : un interlocuteur unique pour l'achat, les pièces et la garantie.`,
-        `Sole official distributor in Tunisia for our ${officialBrands} brands: a single point of contact for purchasing, spare parts, and warranty.`
-      ),
+      title: t('whyUs.exclusivity'),
+      text: t('whyUs.soleOfficialDistributorTunisiaBrands', { officialBrands }),
     },
     {
       icon: ICONS.essayer,
-      title: tt("Essayer avant d'acheter", 'Try before you buy'),
-      text: tt(
-        'Démonstration gratuite dans votre établissement, sur vos propres cas.',
-        'Free demonstration directly at your facility, with your own patients or clients.'
-      ),
+      title: t('whyUs.tryBeforeYouBuy'),
+      text: t('whyUs.freeDemonstrationDirectlyFacilityOwn'),
     },
     {
       icon: ICONS.formation,
-      title: tt('La formation incluse', 'Training included'),
-      text: tt(
-        "Votre équipe est formée à l'installation, pour utiliser l'appareil dès le premier jour.",
-        'Your team is trained upon installation so you can operate the device from day one.'
-      ),
+      title: t('whyUs.trainingIncluded'),
+      text: t('whyUs.teamTrainedUponInstallationSo'),
     },
     {
       icon: ICONS.sav,
-      title: tt('Le SAV sous 24-48h', '24-48h after-sales support'),
-      text: tt(
-        'Notre technicien intervient le jour même dans la plupart des cas. Garantie 2 ans.',
-        'Our technician intervenes the same day in most cases. 2-year warranty included.'
-      ),
+      title: t('whyUs.afterSalesSupport'),
+      text: t('whyUs.technicianIntervenesSameDayMost'),
     },
     {
       icon: ICONS.financement,
-      title: tt('Le financement', 'Flexible financing'),
-      text: tt(
-        'Des solutions de paiement adaptées à votre trésorerie, à étudier avec notre équipe.',
-        'Payment plans tailored to your cash flow, designed with our advisory team.'
-      ),
+      title: t('whyUs.flexibleFinancing'),
+      text: t('whyUs.paymentPlansTailoredCashFlow'),
     },
     {
       icon: ICONS.visibilite,
-      title: tt('Un pack marketing offert', 'Complimentary marketing pack'),
-      text: tt(
-        'Un pack marketing offert pour chaque achat de nos solutions.',
-        'A complimentary marketing pack included with every equipment purchase.'
-      ),
+      title: t('whyUs.complimentaryMarketingPack'),
+      text: t('whyUs.complimentaryMarketingPackIncludedEvery'),
     },
   ];
 
   const steps = [
     {
-      title: tt('Votre demande', 'Your inquiry'),
-      text: tt(
-        'Formulaire, WhatsApp ou téléphone : nous vous rappelons pour comprendre votre activité.',
-        'Form, WhatsApp, or phone: we call you back to understand your practice and needs.'
-      ),
+      title: t('whyUs.inquiry'),
+      text: t('whyUs.formWhatsappPhoneWeCall'),
     },
     {
-      title: tt('La démonstration', 'Live demonstration'),
-      text: tt(
-        'Gratuite, dans votre établissement ou à La Soukra, sur vos propres cas.',
-        'Free of charge, at your facility or our La Soukra showroom, on real cases.'
-      ),
+      title: t('whyUs.liveDemonstration'),
+      text: t('whyUs.freeChargeFacilityLaSoukra'),
     },
     {
-      title: tt('Le devis', 'Tailored quote'),
-      text: tt(
-        'Une offre claire, avec les solutions de financement si besoin.',
-        'A transparent proposal, including financing options if needed.'
-      ),
+      title: t('whyUs.tailoredQuote'),
+      text: t('whyUs.transparentProposalIncludingFinancingOptions'),
     },
     {
-      title: tt('Installation et formation', 'Installation & training'),
-      text: tt(
-        "Nous installons l'appareil et formons votre équipe.",
-        'We install the device and train your entire clinical or coaching team.'
-      ),
+      title: t('whyUs.installationTraining'),
+      text: t('whyUs.weInstallDeviceTrainEntire'),
     },
     {
-      title: tt('Le suivi', 'Ongoing follow-up'),
-      text: tt(
-        'SAV sous 24-48h, garantie 2 ans, et un pack marketing offert pour chaque achat de nos solutions.',
-        '24-48h technical support, 2-year warranty, and a complimentary marketing pack with every purchase.'
-      ),
+      title: t('whyUs.ongoingFollowUp'),
+      text: t('whyUs.technicalSupport'),
     },
   ];
 
@@ -170,8 +134,8 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
         title={heroTitle}
         subtitle={heroSubtitle}
         crumbs={[
-          { label: tt('Accueil', 'Home'), href: '/' },
-          { label: tt('À propos', 'About'), href: '/about' },
+          { label: t('common.home'), href: '/' },
+          { label: t('whyUs.about'), href: '/about' },
           { label: heroTitle },
         ]}
       />
@@ -188,7 +152,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
       {/* Six reasons */}
       <section className="py-14 md:py-16 px-4 md:px-8 max-w-7xl mx-auto overflow-hidden">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B3B] mb-8">
-          {tt('Six raisons de nous choisir', 'Six reasons to choose us')}
+          {t('whyUs.sixReasonsChooseUs')}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -216,7 +180,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
       <section className="bg-[#f0f6fa] py-14 md:py-16 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B3B] mb-8">
-            {tt('De la première demande au suivi', 'From your first inquiry to ongoing support')}
+            {t('whyUs.fromFirstInquiryOngoingSupport')}
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -244,7 +208,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
               <AnimatedCounter end={foundedYear} start={2000} duration={1800} />
             </div>
             <div className="text-xs sm:text-sm text-slate-600 font-medium">
-              {tt('création de Medical Concept', 'year Medical Concept was founded')}
+              {t('whyUs.yearMedicalConceptWasFounded')}
             </div>
           </div>
 
@@ -253,7 +217,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
               <AnimatedCounter end={officialBrands} duration={1800} />
             </div>
             <div className="text-xs sm:text-sm text-slate-600 font-medium">
-              {tt('marques internationales en exclusivité', 'exclusive international brands')}
+              {t('whyUs.exclusiveInternationalBrands')}
             </div>
           </div>
 
@@ -262,7 +226,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
               <AnimatedCounter end={50} suffix="+" duration={1800} />
             </div>
             <div className="text-xs sm:text-sm text-slate-600 font-medium">
-              {tt('analyseurs InBody installés depuis 2023', 'InBody analyzers installed since 2023')}
+              {t('whyUs.inbodyAnalyzersInstalledSince2023')}
             </div>
           </div>
 
@@ -271,7 +235,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
               <AnimatedCounter end={50} duration={1800} />
             </div>
             <div className="text-xs sm:text-sm text-slate-600 font-medium">
-              {tt('congrès, salons et événements depuis 2024', 'congresses, trade shows & events since 2024')}
+              {t('whyUs.congressesTradeShowsEventsSince')}
             </div>
           </div>
         </div>
@@ -281,7 +245,7 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
             href="/testimonials"
             className="inline-flex items-center text-xs sm:text-sm font-semibold text-[#007DA5] hover:underline gap-1"
           >
-            {tt('Voir les témoignages clients →', 'View our client testimonials →')}
+            {t('whyUs.viewClientTestimonials')}
           </Link>
         </div>
       </section>
@@ -297,13 +261,10 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
-              {tt('Parlons de votre projet', "Let's discuss your project")}
+              {t('whyUs.letsDiscussProject')}
             </h2>
             <p className="text-xs sm:text-sm text-cyan-100 max-w-xl">
-              {tt(
-                'Une question sur un appareil, un financement, une installation ? Notre équipe vous répond.',
-                'Questions about a device, financing, or installation? Our team is here to answer.'
-              )}
+              {t('whyUs.questionsAboutDeviceFinancingInstallation')}
             </p>
           </div>
 
@@ -313,11 +274,11 @@ export default async function WhyUsPage({ params }: { params: Promise<{ locale: 
               className={BUTTON_ON_BLUE}
             >
               {pick(cmsPage?.heroPrimaryCtaLabelFr, cmsPage?.heroPrimaryCtaLabelEn, loc) ||
-                tt('Demander une démo', 'Request a demo')}
+                t('common.requestDemo')}
             </CmsLink>
             <WhatsAppLink
               number={whatsappDigits}
-              text={tt('Bonjour Medical Concept, je souhaite des informations.', 'Hello Medical Concept, I would like more information.')}
+              text={t('whyUs.whatsappMessage')}
               label={`WhatsApp ${whatsappDisplay}`}
               large
             />

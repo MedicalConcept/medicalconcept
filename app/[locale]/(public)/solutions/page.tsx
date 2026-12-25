@@ -1,10 +1,11 @@
+import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
 import { getProfessions, getBrands, getPageBySystemKey, getContact, getMediaVariants } from '@/lib/queries';
 import { mediaSrcSet } from '@/lib/media';
 import { BUTTON_ON_BLUE, BUTTON_PRIMARY, BUTTON_SECONDARY, HERO_ACTIONS } from '@/lib/button-styles';
 import { pick } from '@/lib/i18n/pick';
 import { localizePath, entityHref } from '@/lib/i18n/paths';
-import { PROFESSIONS_META } from '@/lib/professions-meta';
+import { PROFESSION_SECTORS, hasSector } from '@/lib/professions-meta';
 import { CmsLink } from '@/components/cms-link';
 import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
@@ -25,6 +26,7 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
   const { locale } = await params;
   const loc = locale as AppLocale;
   const isEn = loc === 'en';
+  const t = await getT(loc);
   const [professions, brands, page, contact, mediaVariants] = await Promise.all([
     getProfessions(),
     getBrands(),
@@ -36,11 +38,13 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
   const brandById = new Map(brands.map((b) => [b.id, b]));
 
   const items: SolutionCardItem[] = professions.map((p) => {
-    const meta = PROFESSIONS_META[p.id];
+    const known = hasSector(p.id) ? p.id : null;
     const cmsHighlights = isEn
       ? p.whyChooseUsEn.length ? p.whyChooseUsEn : p.whyChooseUsFr
       : p.whyChooseUsFr.length ? p.whyChooseUsFr : p.whyChooseUsEn;
-    const highlights = cmsHighlights.length >= 2 ? cmsHighlights.slice(0, 2) : meta ? (isEn ? meta.highlightsEn : meta.highlightsFr) : [];
+    const highlights = cmsHighlights.length >= 2 ? cmsHighlights.slice(0, 2) : known
+        ? [t(`solutions.professions.${known}.highlight1`), t(`solutions.professions.${known}.highlight2`)]
+        : [];
 
     const recommendedBrands = p.recommendedBrandIds
       .map((id) => brandById.get(id))
@@ -57,42 +61,34 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
       href: entityHref('profession', p.slugFr, p.slugEn, loc),
       image,
       srcSet: mediaSrcSet(image, mediaVariants),
-      sector: meta?.sector ?? 'sante',
-      sectorLabel: pick(p.heroBadgeFr, p.heroBadgeEn, loc) || (meta ? (isEn ? meta.sectorLabelEn : meta.sectorLabelFr) : ''),
+      sector: known ? PROFESSION_SECTORS[known] : 'sante',
+      sectorLabel: pick(p.heroBadgeFr, p.heroBadgeEn, loc) || (known ? t(`solutions.professions.${known}.sector`) : ''),
       title: pick(p.nameFr, p.nameEn, loc),
-      summary: pick(p.overviewFr, p.overviewEn, loc) || (meta ? (isEn ? meta.summaryEn : meta.summaryFr) : ''),
+      summary: pick(p.overviewFr, p.overviewEn, loc) || (known ? t(`solutions.professions.${known}.summary`) : ''),
       highlights,
       recommendedBrands,
-      ctaLabel: isEn ? 'View solutions' : 'Voir les solutions',
+      ctaLabel: t('common.viewSolutions'),
       brandsLabel:
         recommendedBrands.length > 1
-          ? isEn
-            ? `${recommendedBrands.length} dedicated brands`
-            : `${recommendedBrands.length} marques dédiées`
-          : isEn
-            ? `${recommendedBrands.length} dedicated brand`
-            : `${recommendedBrands.length} marque dédiée`,
+          ? t('solutions.dedicatedBrands', { count: recommendedBrands.length })
+          : t('solutions.dedicatedBrand', { count: recommendedBrands.length }),
     };
   });
 
   const badge =
     pick(page?.heroBadgeFr, page?.heroBadgeEn, loc) ||
-    (isEn
-      ? `${items.length} specialties · Turnkey clinical support`
-      : `${items.length} spécialités · Accompagnement clé en main`);
+    (t('solutions.specialtiesTurnkeyClinicalSupport', { count: items.length }));
   const title =
-    pick(page?.titleFr, page?.titleEn, loc) || (isEn ? 'Solutions by profession' : 'Solutions par métier');
+    pick(page?.titleFr, page?.titleEn, loc) || (t('common.solutionsProfession'));
   const subtitle =
     pick(page?.subtitleFr, page?.subtitleEn, loc) ||
-    (isEn
-      ? 'Select your specialty to discover equipment tailored to your clinical, sports, or aesthetic practice across all our partner brands.'
-      : 'Sélectionnez votre spécialité pour découvrir les équipements adaptés à votre pratique clinique, sportive ou esthétique, toutes marques confondues.');
+    (t('solutions.selectSpecialtyDiscoverEquipmentTailored'));
 
   const whatsappNum = String(contact?.whatsapp || '').replace(/[^\d]/g, '');
   const whatsappDisplay = contact?.whatsappDisplay || '+216 58 866 619';
-  const primaryCtaLabel = pick(page?.heroPrimaryCtaLabelFr, page?.heroPrimaryCtaLabelEn, loc) || (isEn ? 'Request an equipment study' : 'Demander une étude d’équipement');
+  const primaryCtaLabel = pick(page?.heroPrimaryCtaLabelFr, page?.heroPrimaryCtaLabelEn, loc) || (t('solutions.requestEquipmentStudy'));
   const primaryCtaUrl = page?.heroPrimaryCtaUrl || '/contact?type=demo';
-  const secondaryCtaLabel = pick(page?.heroSecondaryCtaLabelFr, page?.heroSecondaryCtaLabelEn, loc) || (isEn ? 'Explore our brands' : 'Découvrir nos marques');
+  const secondaryCtaLabel = pick(page?.heroSecondaryCtaLabelFr, page?.heroSecondaryCtaLabelEn, loc) || (t('solutions.exploreBrands'));
   const secondaryCtaUrl = page?.heroSecondaryCtaUrl || '/marques';
 
   return (
@@ -103,8 +99,8 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
         title={title}
         subtitle={subtitle}
         crumbs={[
-          { label: isEn ? 'Home' : 'Accueil', href: '/' },
-          { label: isEn ? 'Solutions by profession' : 'Solutions par métier' },
+          { label: t('common.home'), href: '/' },
+          { label: t('common.solutionsProfession') },
         ]}
       >
         <div className={HERO_ACTIONS}>
@@ -127,8 +123,7 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
       <section className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:py-16 md:px-8">
         <SolutionsExplorer
           items={items}
-          isEn={isEn}
-          recommendedPrefix={isEn ? 'Recommended brands: ' : 'Marques recommandées : '}
+          recommendedPrefix={t('solutions.recommendedBrands')}
         />
       </section>
 
@@ -137,12 +132,10 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 md:px-8 lg:flex-row lg:flex-wrap lg:items-center">
           <div className="w-full min-w-0 max-w-xl space-y-1.5 text-center lg:text-left">
             <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              {isEn ? 'Looking to equip your facility?' : 'Vous souhaitez équiper votre établissement ?'}
+              {t('solutions.lookingEquipFacility')}
             </h2>
             <p className="text-sm text-white/95 sm:text-base">
-              {isEn
-                ? 'Our advisors help you select the ideal equipment combination tailored to your clinical practice.'
-                : 'Nos conseillers vous orientent vers la combinaison d’équipements la plus adaptée à votre pratique.'}
+              {t('solutions.advisorsHelpYouSelectIdeal')}
             </p>
           </div>
           <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
@@ -150,11 +143,11 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
               href={localizePath('/contact?type=demo', loc)}
               className={BUTTON_ON_BLUE}
             >
-              {isEn ? 'Request a demo' : 'Demander une démo'}
+              {t('common.requestDemo')}
             </CmsLink>
             <WhatsAppLink
               number={whatsappNum}
-              text={isEn ? 'Hello Medical Concept, I would like an equipment consultation for my specialty.' : "Bonjour Medical Concept, je souhaite une étude d'équipement pour mon métier."}
+              text={t('solutions.whatsappMessage')}
               label={`WhatsApp ${whatsappDisplay}`}
               large
             />

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import sanitizeHtml from 'sanitize-html';
 import { CmsLink } from '@/components/cms-link';
 import { PageHero } from '@/components/common/page-hero';
@@ -187,6 +188,7 @@ export function CmsExtraBlocks({ blocks, locale }: { blocks: unknown; locale: Ap
 
 /** Custom CMS page — /{slugFr|slugEn} (systemKey == null) */
 export function CmsPage({ page, locale }: { page: any; locale: AppLocale }) {
+  const t = useTranslations();
   const p = page as any;
   const blocks = arr(p.blocks)
     .filter((b: Json) => b.active !== false)
@@ -202,7 +204,7 @@ export function CmsPage({ page, locale }: { page: any; locale: AppLocale }) {
           badge={pick(p.heroBadgeFr, p.heroBadgeEn, locale)}
           title={title}
           subtitle={pick(p.subtitleFr, p.subtitleEn, locale)}
-          crumbs={[{ label: locale === 'en' ? 'Home' : 'Accueil', href: '/' }, { label: title }]}
+          crumbs={[{ label: t('common.home'), href: '/' }, { label: title }]}
         />
       )}
 
