@@ -16,6 +16,6 @@ export async function getClient() {
   return { ip: ip.slice(0, 64), userAgent: (list.get('user-agent') ?? '').slice(0, 300) };
 }
 
-export async function audit(entry: { username: string; action: string; status?: AuditStatus; details?: string; entityId?: string }) {
+export async function audit(entry: { username: string; action: string; entity?: string; status?: AuditStatus; details?: string; entityId?: string }) {
   await getPrisma().auditLog.create({ data: { entity: 'auth', ...entry, ...(await getClient()) } });
 }

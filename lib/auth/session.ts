@@ -95,6 +95,18 @@ export async function requireUser(minimum: UserRole = 'editor'): Promise<Current
   return user;
 }
 
+/**
+ * For CMS form actions, instead of requireUser(): same check, but it answers with the reason
+ * rather than redirecting, so a text typed for an hour survives an expired session.
+ */
+export async function checkUser(minimum: UserRole): Promise<CurrentUser | 'signedOut' | 'forbidden'> {
+  const user = await getCurrentUser();
+  if (!user || user.mustChangePassword) return 'signedOut';
+  if (hasRole(user.role, minimum)) return user;
+  await audit({ username: user.username, action: 'ACCESS', status: 'blocked', details: `role ${minimum} required` });
+  return 'forbidden';
+}
+
 /** Only for the password page and signing out, which must work with a temporary password. */
 export async function requireSession(): Promise<CurrentUser> {
   return (await getCurrentUser()) ?? redirect('/connexion');
