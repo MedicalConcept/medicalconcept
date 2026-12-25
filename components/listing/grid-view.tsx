@@ -37,27 +37,29 @@ export const GRID_COLS_CLASS: Record<GridColumns, string> = {
   3: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
 };
 
-const OPTIONS: { cols: GridColumns; Icon: typeof Columns2; label: string }[] = [
-  { cols: 1, Icon: LayoutList, label: '1 column' },
-  { cols: 2, Icon: Columns2, label: '2 columns' },
-  { cols: 3, Icon: Columns3, label: '3 columns' },
+const OPTIONS: { cols: GridColumns; Icon: typeof Columns2 }[] = [
+  { cols: 1, Icon: LayoutList },
+  { cols: 2, Icon: Columns2 },
+  { cols: 3, Icon: Columns3 },
 ];
 
 export function GridViewToggle({
   value,
   onChange,
+  labels,
 }: {
   value: GridColumns;
   onChange: (cols: GridColumns) => void;
+  labels: Record<GridColumns, string>;
 }) {
   return (
     <div className="flex overflow-hidden rounded-lg border border-line bg-surface">
-      {OPTIONS.map(({ cols, Icon, label }) => (
+      {OPTIONS.map(({ cols, Icon }) => (
         <button
           key={cols}
           type="button"
-          title={label}
-          aria-label={label}
+          title={labels[cols]}
+          aria-label={labels[cols]}
           aria-pressed={value === cols}
           onClick={() => onChange(cols)}
           className={`flex h-8 w-9 items-center justify-center transition-colors ${

@@ -62,7 +62,7 @@ export function SolutionsExplorer({ items, recommendedPrefix }: Props) {
           <span className="text-[13px] font-medium tabular-nums text-ink-soft">
             {t('solutions.shown', { count: filtered.length })}
           </span>
-          <GridViewToggle value={cols} onChange={setCols} />
+          <GridViewToggle value={cols} onChange={setCols} labels={{ 1: t('common.columns.1'), 2: t('common.columns.2'), 3: t('common.columns.3') }} />
         </div>
       </div>
 

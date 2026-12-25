@@ -152,7 +152,7 @@ export function ArticleBrowser({ items, categories, initialCategory = '', initia
             )}
             {/* Phones always show one column. */}
             <div className="hidden md:block">
-              <GridViewToggle value={cols} onChange={setCols} />
+              <GridViewToggle value={cols} onChange={setCols} labels={{ 1: t('common.columns.1'), 2: t('common.columns.2'), 3: t('common.columns.3') }} />
             </div>
           </div>
         </div>

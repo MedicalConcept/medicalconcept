@@ -25,5 +25,6 @@
   "trainingIncluded": "Formation incluse",
   "theyTrustUs": "Ils nous font confiance",
   "whatsappMessage2": "Bonjour Medical Concept, je souhaite des informations.",
-  "messageUsWhatsapp": "Écrivez-nous sur WhatsApp"
+  "messageUsWhatsapp": "Écrivez-nous sur WhatsApp",
+  "columns": { "1": "1 colonne", "2": "2 colonnes", "3": "3 colonnes" }
 }
