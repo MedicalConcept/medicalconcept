@@ -1080,8 +1080,8 @@
       "categoryId": "diagnostics",
       "nameFr": "Tensiomètre InBody",
       "nameEn": "InBody Blood Pressure Monitor",
-      "subtitleFr": "Tensiomètre clinique automatique haute précision, pour un suivi cardiovasculaire intégré.",
-      "subtitleEn": "High-precision automated clinical blood pressure monitor for integrated cardiovascular tracking.",
+      "subtitleFr": "Tensiomètre automatique qui guide la bonne position du bras, même sans assistance.",
+      "subtitleEn": "Automatic blood pressure monitor that guides the arm into the right position, even without assistance.",
       "image": "/api/media/file/optimized/product-inbody-tensiometre.webp",
       "altImage": null,
       "imageAltFr": "Tensiomètre InBody",
@@ -1091,38 +1091,99 @@
       "contactQueryParam": "device",
       "specs": [
         {
+          "labelFr": "Modèle",
+          "valueFr": "BPBIO750",
+          "labelEn": "Model",
+          "valueEn": "BPBIO750"
+        },
+        {
           "labelFr": "Mesure",
+          "valueFr": "Pression systolique et diastolique, pouls",
           "labelEn": "Measurement",
-          "valueFr": "Pression artérielle (systole, diastole) & pouls",
-          "valueEn": "Blood pressure (systolic, diastolic) & pulse rate"
+          "valueEn": "Systolic and diastolic pressure, pulse"
         },
         {
           "labelFr": "Technologie",
+          "valueFr": "Méthode oscillométrique",
           "labelEn": "Technology",
-          "valueFr": "Méthode oscillométrique professionnelle avec guidage",
-          "valueEn": "Professional guided oscillometric measurement"
+          "valueEn": "Oscillometric method"
+        },
+        {
+          "labelFr": "Durée du test",
+          "valueFr": "Environ 30 secondes (20 à 50 s)",
+          "labelEn": "Test time",
+          "valueEn": "About 30 seconds (20 to 50 s)"
+        },
+        {
+          "labelFr": "Tour de bras",
+          "valueFr": "17 à 42 cm",
+          "labelEn": "Arm circumference",
+          "valueEn": "17 to 42 cm"
         },
         {
           "labelFr": "Écran",
+          "valueFr": "LED, avec guide de mesure",
           "labelEn": "Display",
-          "valueFr": "Affichage numérique LED rétroéclairé haute lisibilité",
-          "valueEn": "High-visibility backlit digital LED display"
+          "valueEn": "LED, with measurement guide"
+        },
+        {
+          "labelFr": "Autres valeurs",
+          "valueFr": "Pression pulsée, pression moyenne, double produit",
+          "labelEn": "Other values",
+          "valueEn": "Pulse pressure, mean pressure, rate pressure product",
+          "detailsOnly": true
+        },
+        {
+          "labelFr": "Plage de mesure",
+          "valueFr": "0 à 300 mmHg, pouls de 30 à 240 bpm",
+          "labelEn": "Measuring range",
+          "valueEn": "0 to 300 mmHg, pulse from 30 to 240 bpm",
+          "detailsOnly": true
+        },
+        {
+          "labelFr": "Imprimante",
+          "valueFr": "Thermique intégrée, avec coupe automatique",
+          "labelEn": "Printer",
+          "valueEn": "Built-in thermal printer with automatic cutter",
+          "detailsOnly": true
         },
         {
           "labelFr": "Connectivité",
+          "valueFr": "Port série RS-232C",
           "labelEn": "Connectivity",
-          "valueFr": "Synchronisation automatique avec les analyseurs InBody",
-          "valueEn": "Automatic sync with InBody analyzers"
+          "valueEn": "RS-232C serial port",
+          "detailsOnly": true
         },
         {
-          "labelFr": "Utilisation",
-          "labelEn": "Usage",
-          "valueFr": "Auto-mesure guidée pour cabinet, clinique & centre",
-          "valueEn": "Guided self-measurement for clinics, practices & centers"
+          "labelFr": "Dimensions / poids",
+          "valueFr": "299 × 547 × 485 mm, 7,1 kg",
+          "labelEn": "Dimensions / weight",
+          "valueEn": "299 × 547 × 485 mm, 7.1 kg",
+          "detailsOnly": true
         }
       ],
       "showInCustomLayout": true,
-      "order": 6
+      "order": 6,
+      "descriptionFr": "Le patient glisse son bras dans le brassard et suit le guide affiché à l’écran. Le brassard et le capteur de coude mobiles s’adaptent à sa position, puis le résultat s’affiche et peut être imprimé.",
+      "descriptionEn": "The patient slides an arm into the cuff and follows the on-screen guide. The moving cuff and elbow sensor adapt to their position, then the result is displayed and can be printed.",
+      "keyFeaturesFr": [
+        "Brassard et capteur de coude mobiles",
+        "Mesure possible sur les deux bras",
+        "Guidage vocal",
+        "Détection des signaux de pouls irréguliers",
+        "Bouton d’arrêt d’urgence",
+        "Housse de brassard amovible, pour l’hygiène",
+        "Table et chaise réglable en option"
+      ],
+      "keyFeaturesEn": [
+        "Moving cuff and elbow sensor",
+        "Measures on either arm",
+        "Voice guidance",
+        "Irregular pulse signal detection",
+        "Emergency stop button",
+        "Removable cuff cloth, for hygiene",
+        "Optional table and adjustable chair"
+      ]
     },
     "inbody-ingrip": {
       "brandId": "inbody",
