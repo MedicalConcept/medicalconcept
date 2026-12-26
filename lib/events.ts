@@ -1,5 +1,7 @@
+import type { Event } from '@/generated/prisma/client';
 import { cacheContent } from './cache';
 import { getPrisma } from './db';
+import { eventDateLabel, eventEnd } from './event-dates';
 
 const MONTHS: [RegExp, number][] = [
   [/^jan/, 0], [/^(fev|feb)/, 1], [/^mar/, 2], [/^(avr|apr)/, 3], [/^(mai|may)/, 4], [/^(juin|jun)/, 5],
@@ -7,7 +9,7 @@ const MONTHS: [RegExp, number][] = [
 ];
 
 /**
- * CMS dates are free text ("16 & 17 Mai 2026", "25 au 27 Septembre 2026").
+ * Article dates are free text ("16 & 17 Mai 2026", "25 au 27 Septembre 2026").
  * Returns the end of the last "day month year" found (Tunis time, UTC+1), or null.
  */
 export function parseLabelDate(label: string | null | undefined): number | null {
@@ -65,6 +67,8 @@ export interface EventItem {
   imageUrl: string;
   imageAltFr: string;
   imageAltEn: string;
+  /** False when the photo is only the usual one of the brand. */
+  hasOwnPhoto: boolean;
   locationFr: string;
   locationEn: string;
   durationFr: string;
@@ -80,10 +84,33 @@ export interface EventItem {
   article: { slugFr: string; slugEn: string } | null;
 }
 
+/** An event as visitors see it. */
+export function toEventItem(e: Event): EventItem {
+  return {
+    id: e.id,
+    titleFr: e.titleFr, titleEn: e.titleEn,
+    typeFr: e.badgeFr || e.typeFr, typeEn: e.badgeEn || e.typeEn,
+    dateFr: eventDateLabel(e, 'fr'), dateEn: eventDateLabel(e, 'en'),
+    descriptionFr: e.descriptionFr, descriptionEn: e.descriptionEn,
+    ...eventCover(e), hasOwnPhoto: Boolean(e.imageUrl),
+    locationFr: e.locationFr, locationEn: e.locationEn,
+    durationFr: e.durationFr ?? '', durationEn: e.durationEn ?? '',
+    priceFr: e.priceFr ?? '', priceEn: e.priceEn ?? '',
+    instructor: e.instructor ?? '', seatsLeft: e.seatsLeft,
+    ctaLabelFr: e.ctaLabelFr ?? '', ctaLabelEn: e.ctaLabelEn ?? '', ctaUrl: e.ctaUrl ?? '',
+    article: null,
+  };
+}
+
+/** Over once its last day has ended. Without a date yet, it is still to come. */
+export function isPastEvent(e: Pick<Event, 'dateStart' | 'dateEnd'>, now = Date.now()) {
+  const end = eventEnd(e);
+  return end !== null && end < now;
+}
+
 /**
  * Events from the CMS plus event-type articles, split by their actual date:
- * an event moves to "past" on its own once it is over. The stored `kind` is
- * only used when the date label cannot be read.
+ * an event moves to "past" on its own once it is over.
  */
 export async function getEventsTimeline(): Promise<{ upcoming: EventItem[]; past: EventItem[] }> {
   'use cache';
@@ -100,24 +127,10 @@ export async function getEventsTimeline(): Promise<{ upcoming: EventItem[]; past
 
   const rows: { item: EventItem; time: number | null; isPast: boolean }[] = [];
   for (const e of events) {
-    const time = parseLabelDate(e.dateFr);
     rows.push({
-      time,
-      isPast: time === null ? e.kind === 'past' : time < now,
-      item: {
-        id: e.id,
-        titleFr: e.titleFr, titleEn: e.titleEn,
-        typeFr: e.badgeFr || e.typeFr, typeEn: e.badgeEn || e.typeEn,
-        dateFr: e.dateFr, dateEn: e.dateEn,
-        descriptionFr: e.descriptionFr, descriptionEn: e.descriptionEn,
-        ...eventCover(e),
-        locationFr: e.locationFr, locationEn: e.locationEn,
-        durationFr: e.durationFr ?? '', durationEn: e.durationEn ?? '',
-        priceFr: e.priceFr ?? '', priceEn: e.priceEn ?? '',
-        instructor: e.instructor ?? '', seatsLeft: e.seatsLeft,
-        ctaLabelFr: e.ctaLabelFr ?? '', ctaLabelEn: e.ctaLabelEn ?? '', ctaUrl: e.ctaUrl ?? '',
-        article: null,
-      },
+      time: eventEnd(e),
+      isPast: isPastEvent(e, now),
+      item: toEventItem(e),
     });
   }
   for (const a of articles) {
@@ -133,7 +146,7 @@ export async function getEventsTimeline(): Promise<{ upcoming: EventItem[]; past
         typeEn: a.type === 'congres' ? 'Congress' : 'Event',
         dateFr: a.publishedDateLabelFr, dateEn: a.publishedDateLabelEn,
         descriptionFr: a.subtitleFr, descriptionEn: a.subtitleEn,
-        imageUrl: a.coverImageUrl || a.imageUrl, imageAltFr: a.imageAltFr, imageAltEn: a.imageAltEn,
+        imageUrl: a.coverImageUrl || a.imageUrl, imageAltFr: a.imageAltFr, imageAltEn: a.imageAltEn, hasOwnPhoto: Boolean(a.coverImageUrl || a.imageUrl),
         locationFr: '', locationEn: '', durationFr: '', durationEn: '', priceFr: '', priceEn: '',
         instructor: '', seatsLeft: null, ctaLabelFr: '', ctaLabelEn: '', ctaUrl: '',
         article: { slugFr: a.slugFr, slugEn: a.slugEn },

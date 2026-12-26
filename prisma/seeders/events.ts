@@ -12,6 +12,11 @@ const EVENT_KINDS = new Set(['upcoming', 'training_card', 'past', 'academy']);
 const EVENT_STATUSES = new Set(['published', 'draft', 'archived', 'scheduled', 'trash']);
 
 export async function seedEvents(prisma: PrismaClient) {
+  // Managed in the CMS from now on: importing again must not undo what the team wrote.
+  if (await prisma.auditLog.count({ where: { entity: 'event' } })) {
+    console.log('  Event: already managed in the CMS, skipped');
+    return;
+  }
   // The CMS export has French text in the English fields.
   const items = collectionItems<LegacyEvent>('events.json').map((e) => ({
     ...e,
@@ -30,8 +35,9 @@ export async function seedEvents(prisma: PrismaClient) {
       typeFr: str(e.typeFr),
       typeEn: str(e.typeEn),
       brandRelated: strOrNull(e.brandRelated),
-      dateFr: str(e.dateFr),
-      dateEn: str(e.dateEn),
+      dateStart: str(e.dateStart),
+      dateEnd: str(e.dateEnd),
+      startTime: str(e.startTime),
       locationFr: str(e.locationFr),
       locationEn: str(e.locationEn),
       durationFr: strOrNull(e.durationFr),

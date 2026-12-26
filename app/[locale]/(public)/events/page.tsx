@@ -1,18 +1,15 @@
-import { useTranslations } from 'next-intl';
 import { getT } from '@/i18n/server';
 import type { Metadata } from 'next';
-import { CalendarClock, Clock, GraduationCap, MapPin, Users } from 'lucide-react';
-import { Link } from '@/i18n/navigation';
-import { CmsLink } from '@/components/cms-link';
+import { CalendarClock } from 'lucide-react';
 import { CtaBanner } from '@/components/common/cta-banner';
 import { WhatsAppLink } from '@/components/common/whatsapp-link';
 import { PageHero } from '@/components/common/page-hero';
 import { CmsExtraBlocks } from '@/components/entity/cms-page';
 import { EventCard } from '@/components/listing/event-card';
-import { getEventsTimeline, type EventItem } from '@/lib/events';
+import { UpcomingEvent } from '@/components/listing/upcoming-event';
+import { getEventsTimeline } from '@/lib/events';
 import { getContact, getMediaVariants, getPageBySystemKey } from '@/lib/queries';
 import { pick } from '@/lib/i18n/pick';
-import { entityHref, localizePath } from '@/lib/i18n/paths';
 import type { AppLocale } from '@/i18n/routing';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -72,7 +69,7 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
         {upcoming.length > 0 ? (
           <div className="space-y-4">
             {upcoming.map((e) => (
-              <UpcomingEvent key={e.id} event={e} locale={loc} whatsapp={whatsapp} />
+              <UpcomingEvent key={e.id} event={e} locale={loc} whatsapp={whatsapp} variants={variants} />
             ))}
           </div>
         ) : (
@@ -141,81 +138,5 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
         whatsappText={t('events.whatsappMessage2')}
       />
     </div>
-  );
-}
-
-function UpcomingEvent({ event: e, locale, whatsapp }: { event: EventItem; locale: AppLocale; whatsapp: string }) {
-  const t = useTranslations();
-  const title = pick(e.titleFr, e.titleEn, locale);
-  const location = pick(e.locationFr, e.locationEn, locale);
-  const duration = pick(e.durationFr, e.durationEn, locale);
-  const type = pick(e.typeFr, e.typeEn, locale);
-  const description = pick(e.descriptionFr, e.descriptionEn, locale);
-  const ctaLabel = pick(e.ctaLabelFr, e.ctaLabelEn, locale) || t('events.learnMore');
-  const linkClass =
-    'inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#007DA5] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#006687]';
-
-  return (
-    <article className="flex flex-col gap-6 rounded-2xl border border-line/90 bg-surface p-6 shadow-xs sm:p-8 md:flex-row">
-      <div className="space-y-2 border-b border-line-soft pb-4 text-sm text-ink-soft md:w-1/4 md:shrink-0 md:border-b-0 md:border-r md:pb-0 md:pr-6">
-        <p className="text-xl font-extrabold text-brand sm:text-2xl">{pick(e.dateFr, e.dateEn, locale)}</p>
-        {location && (
-          <p className="flex items-start gap-1.5">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ink-faint" aria-hidden="true" />
-            {location}
-          </p>
-        )}
-        {duration && (
-          <p className="flex items-start gap-1.5">
-            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-ink-faint" aria-hidden="true" />
-            {duration}
-          </p>
-        )}
-      </div>
-      <div className="flex-1 space-y-3">
-        {type && <p className="text-xs font-bold uppercase tracking-wider text-brand">{type}</p>}
-        <h3 className="text-lg font-bold text-heading sm:text-xl">{title}</h3>
-        {description && <p className="text-sm leading-relaxed text-ink-soft">{description}</p>}
-        {(e.instructor || e.seatsLeft !== null) && (
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
-            {e.instructor && (
-              <span className="inline-flex items-center gap-1.5">
-                <GraduationCap className="h-4 w-4 text-brand" aria-hidden="true" />
-                {e.instructor}
-              </span>
-            )}
-            {e.seatsLeft !== null && (
-              <span className="inline-flex items-center gap-1.5">
-                <Users className="h-4 w-4 text-brand" aria-hidden="true" />
-                {e.seatsLeft > 0
-                  ? t('events.seatsLeft', { seatsLeft: e.seatsLeft })
-                  : t('events.fullyBooked')}
-              </span>
-            )}
-          </div>
-        )}
-        <div className="pt-1">
-          {e.article ? (
-            <Link href={entityHref('article', e.article.slugFr, e.article.slugEn, locale)} className={linkClass}>
-              {ctaLabel}
-            </Link>
-          ) : e.ctaUrl.startsWith('/') ? (
-            <CmsLink href={localizePath(e.ctaUrl, locale)} className={linkClass}>
-              {ctaLabel}
-            </CmsLink>
-          ) : e.ctaUrl ? (
-            <a href={e.ctaUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-              {ctaLabel}
-            </a>
-          ) : (
-            <WhatsAppLink
-              number={whatsapp}
-              text={t('events.whatsappMessage3', { title })}
-              label={t('events.registerWhatsapp')}
-            />
-          )}
-        </div>
-      </div>
-    </article>
   );
 }

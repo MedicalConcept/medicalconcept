@@ -488,8 +488,9 @@ model Event {
   typeFr           String   @default("")
   typeEn           String   @default("")
   brandRelated     String?
-  dateFr           String   @default("") // free-text display label, as in the legacy CMS
-  dateEn           String   @default("")
+  dateStart        String   @default("") // "2027-05-16"
+  dateEnd          String   @default("") // empty for a single day
+  startTime        String   @default("") // "19:00", Tunis time
   locationFr       String   @default("")
   locationEn       String   @default("")
   durationFr       String?
