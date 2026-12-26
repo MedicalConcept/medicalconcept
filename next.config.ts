@@ -45,19 +45,24 @@ const nextConfig: NextConfig = {
       ['/en/privacy', '/en/privacy-policy'],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
   },
-  // The private area is never framed, indexed or kept in a cache.
+  // The private area is never framed by another site, indexed or kept in a cache.
   async headers() {
-    return ['/connexion', '/espace', '/espace/:path*'].map((source) => ({
+    const rules = (source: string, framedBy: "'none'" | "'self'") => ({
       source,
       headers: [
-        { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
-        { key: 'X-Frame-Options', value: 'DENY' },
+        { key: 'Content-Security-Policy', value: `frame-ancestors ${framedBy}; base-uri 'self'; form-action 'self'; object-src 'none'` },
+        { key: 'X-Frame-Options', value: framedBy === "'self'" ? 'SAMEORIGIN' : 'DENY' },
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Referrer-Policy', value: 'same-origin' },
         { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         { key: 'Cache-Control', value: 'private, no-store' },
       ],
-    }));
+    });
+    return [
+      ...['/connexion', '/espace', '/espace/:path*'].map((source) => rules(source, "'none'")),
+      // The editors show their live preview in a frame. The last rule that matches wins.
+      rules('/espace/apercu/:type/:id/direct', "'self'"),
+    ];
   },
   experimental: {
     agentFeedback: true,
