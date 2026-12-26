@@ -5,7 +5,7 @@ import { routing, type AppLocale } from './i18n/routing';
 import { SESSION_COOKIE } from './lib/auth/cookie';
 import { privateDetour } from './lib/auth/session';
 import { entityUrl, type EntityKind } from './lib/i18n/paths';
-import { getRouteIndex, type RouteTarget } from './lib/route-index';
+import { getRouteIndex, type RouteIndex, type RouteTarget } from './lib/route-index';
 
 const intl = createMiddleware(routing);
 
@@ -29,6 +29,17 @@ const SECTIONS: { kind: EntityKind; prefixes: string[] }[] = (
 function targetUrl(target: RouteTarget, locale: AppLocale) {
   if (target.kind !== 'page') return entityUrl(target.kind, target.slugFr, target.slugEn, locale);
   return locale === 'en' ? `/en/${target.slugEn}` : `/${target.slugFr}`;
+}
+
+function findTarget(index: RouteIndex, path: string): RouteTarget | undefined {
+  const section = SECTIONS.find((s) => s.prefixes.some((p) => path.startsWith(p)));
+  const slug = path.slice(path.lastIndexOf('/') + 1).toLowerCase();
+  if (section) {
+    const single = section.prefixes.some((p) => path.startsWith(p) && !path.slice(p.length).includes('/'));
+    return single ? index[section.kind].get(slug) : undefined;
+  }
+  if (path.lastIndexOf('/') !== 0) return undefined;
+  return index.brand.get(slug) ?? index.profession.get(slug) ?? index.article.get(slug) ?? index.page.get(slug);
 }
 
 /** Redirect rules may point to a full URL, a localized path or an internal page key. */
@@ -79,16 +90,8 @@ export default async function proxy(request: NextRequest) {
     if (url !== pathname) return redirect(request, url);
   }
 
-  let target: RouteTarget | undefined;
-  const section = SECTIONS.find((s) => s.prefixes.some((p) => path.startsWith(p)));
-  const slug = path.slice(path.lastIndexOf('/') + 1).toLowerCase();
-  if (section) {
-    if (section.prefixes.some((p) => path.startsWith(p) && !path.slice(p.length).includes('/'))) {
-      target = index[section.kind].get(slug);
-    }
-  } else if (path.lastIndexOf('/') === 0) {
-    target = index.brand.get(slug) ?? index.profession.get(slug) ?? index.article.get(slug) ?? index.page.get(slug);
-  }
+  // An unknown address may have just been published: look again, at most every two seconds.
+  const target = findTarget(index, path) ?? findTarget(await getRouteIndex(2000).catch(() => index), path);
   if (!target) return notFound(request, locale);
 
   const url = targetUrl(target, locale);

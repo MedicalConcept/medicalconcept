@@ -8,7 +8,11 @@
     "soon": "Bientôt",
     "unread": "non lues",
     "logout": "Se déconnecter",
-    "groups": { "main": "", "content": "Contenu", "settings": "Réglages" },
+    "groups": {
+      "main": "",
+      "content": "Contenu",
+      "settings": "Réglages"
+    },
     "items": {
       "dashboard": "Tableau de bord",
       "requests": "Demandes",
@@ -51,15 +55,57 @@
     "notArchived": "Toutes, sauf archivées",
     "empty": "Aucune demande pour le moment.",
     "noMatch": "Aucune demande ne correspond à ces filtres.",
-    "columns": { "name": "Nom", "type": "Type", "device": "Produit", "date": "Reçue le", "status": "Statut" },
-    "categories": { "CONTACT": "Contact", "DEMO": "Démonstration", "QUOTE": "Devis", "SAV": "SAV", "BROCHURE": "Brochure" },
-    "statuses": { "unread": "Non lue", "read": "Lue", "archived": "Archivée" },
-    "urgencies": { "low": "Faible", "medium": "Moyenne", "high": "Élevée", "critical": "Critique" },
-    "languages": { "fr": "français", "en": "anglais" },
-    "channels": { "email": "E-mail", "whatsapp": "WhatsApp" },
+    "columns": {
+      "name": "Nom",
+      "type": "Type",
+      "device": "Produit",
+      "date": "Reçue le",
+      "status": "Statut"
+    },
+    "categories": {
+      "CONTACT": "Contact",
+      "DEMO": "Démonstration",
+      "QUOTE": "Devis",
+      "SAV": "SAV",
+      "BROCHURE": "Brochure"
+    },
+    "statuses": {
+      "unread": "Non lue",
+      "read": "Lue",
+      "archived": "Archivée"
+    },
+    "urgencies": {
+      "low": "Faible",
+      "medium": "Moyenne",
+      "high": "Élevée",
+      "critical": "Critique"
+    },
+    "languages": {
+      "fr": "français",
+      "en": "anglais"
+    },
+    "channels": {
+      "email": "E-mail",
+      "whatsapp": "WhatsApp"
+    },
     "allSources": "Toutes les sources",
-    "sources": { "website": "Site web", "phone": "Téléphone", "whatsapp": "WhatsApp", "email": "E-mail", "visit": "Visite", "event": "Événement", "other": "Autre" },
-    "teamSources": { "phone": "Téléphone", "whatsapp": "WhatsApp", "email": "E-mail", "visit": "Visite", "event": "Événement", "other": "Autre" },
+    "sources": {
+      "website": "Site web",
+      "phone": "Téléphone",
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "visit": "Visite",
+      "event": "Événement",
+      "other": "Autre"
+    },
+    "teamSources": {
+      "phone": "Téléphone",
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "visit": "Visite",
+      "event": "Événement",
+      "other": "Autre"
+    },
     "new": "Nouvelle demande",
     "edit": "Modifier la demande",
     "editShort": "Modifier",
@@ -134,7 +180,10 @@
       "help": "Rien ne part d’ici : vous envoyez le message vous-même.",
       "noEmail": "Le client n’a pas laissé d’e-mail.",
       "noWhatsapp": "Ce numéro ne permet pas d’ouvrir WhatsApp.",
-      "subject": { "fr": "Votre demande {reference} – Medical Concept", "en": "Your request {reference} – Medical Concept" },
+      "subject": {
+        "fr": "Votre demande {reference} – Medical Concept",
+        "en": "Your request {reference} – Medical Concept"
+      },
       "messages": {
         "fr": {
           "CONTACT": "Bonjour {name},\n\nMerci pour votre message. \n\nCordialement,\nL’équipe Medical Concept",
@@ -177,10 +226,18 @@
     },
     "total": "{count} photos",
     "totalOne": "1 photo",
-    "columns": { "1": "1 colonne", "2": "2 colonnes", "3": "3 colonnes" },
+    "columns": {
+      "1": "1 colonne",
+      "2": "2 colonnes",
+      "3": "3 colonnes"
+    },
     "show": "Afficher",
     "onSite": "Photos utilisables",
-    "views": { "unused": "Jamais utilisées", "undescribed": "Sans description", "private": "Privées, à trier" },
+    "views": {
+      "unused": "Jamais utilisées",
+      "undescribed": "Sans description",
+      "private": "Privées, à trier"
+    },
     "toSort": "{count} photos privées à trier",
     "toSortOne": "1 photo privée à trier",
     "sortHelp": "Les visiteurs ne peuvent pas voir ces photos. Rendez utilisables celles qui servent au site et supprimez les autres.",
@@ -217,8 +274,15 @@
     "noUsePrivate": "Nulle part : une photo privée ne peut pas être affichée sur le site.",
     "locked": "Pour supprimer cette photo, remplacez-la d’abord aux endroits ci-dessus.",
     "places": {
-      "article": "Article", "event": "Événement", "brand": "Marque", "product": "Produit", "profession": "Profession",
-      "testimonial": "Témoignage ou client", "page": "Page", "settings": "Réglages", "code": "Mise en page"
+      "article": "Article",
+      "event": "Événement",
+      "brand": "Marque",
+      "product": "Produit",
+      "profession": "Profession",
+      "testimonial": "Témoignage ou client",
+      "page": "Page",
+      "settings": "Réglages",
+      "code": "Mise en page"
     },
     "homePage": "Page d’accueil",
     "siteSettings": "Réglages généraux",
@@ -249,7 +313,13 @@
     "allLanguages": "Toutes les langues",
     "empty": "Aucune brochure pour le moment.",
     "noMatch": "Aucune brochure ne correspond à ces filtres.",
-    "columns": { "label": "Nom", "subject": "Produit", "locale": "Langue", "size": "Poids", "updated": "Modifiée le" },
+    "columns": {
+      "label": "Nom",
+      "subject": "Produit",
+      "locale": "Langue",
+      "size": "Poids",
+      "updated": "Modifiée le"
+    },
     "wholeBrand": "toute la gamme",
     "new": "Ajouter une brochure",
     "newIntro": "Elle sera proposée dans les demandes de brochure pour ce produit.",
@@ -262,6 +332,10 @@
     "print": "Imprimer",
     "printHelp": "Pour le donner à un visiteur",
     "loading": "Chargement du PDF…",
+    "panel": "Aperçu du PDF",
+    "panelCurrent": "PDF actuel",
+    "panelNew": "Nouveau PDF, pas encore enregistré",
+    "panelEmpty": "Choisissez un PDF : il s’affichera ici avant d’être enregistré.",
     "close": "Fermer",
     "deleteHelp": "Définitivement",
     "deleteTitle": "Supprimer la brochure « {name} » ?",
@@ -284,9 +358,23 @@
     "status": "Résultat",
     "allStatuses": "Tous les résultats",
     "empty": "Aucune activité ne correspond.",
-    "columns": { "date": "Date", "user": "Compte", "action": "Action", "details": "Détails", "ip": "Adresse IP", "status": "Résultat" },
-    "statuses": { "success": "Réussi", "failure": "Échec", "blocked": "Bloqué" },
-    "users": { "server": "Serveur", "unknown": "Compte inconnu" },
+    "columns": {
+      "date": "Date",
+      "user": "Compte",
+      "action": "Action",
+      "details": "Détails",
+      "ip": "Adresse IP",
+      "status": "Résultat"
+    },
+    "statuses": {
+      "success": "Réussi",
+      "failure": "Échec",
+      "blocked": "Bloqué"
+    },
+    "users": {
+      "server": "Serveur",
+      "unknown": "Compte inconnu"
+    },
     "actions": {
       "LOGIN": "Connexion",
       "LOGOUT": "Déconnexion",
@@ -313,7 +401,21 @@
       "BROCHURE_CREATE": "Brochure ajoutée",
       "BROCHURE_EDIT": "Brochure modifiée",
       "BROCHURE_REPLACE": "PDF d’une brochure remplacé",
-      "BROCHURE_DELETE": "Brochure supprimée"
+      "BROCHURE_DELETE": "Brochure supprimée",
+      "ARTICLE_CREATE": "Article créé",
+      "ARTICLE_DRAFT": "Brouillon d’article enregistré",
+      "ARTICLE_PUBLISH": "Article publié",
+      "ARTICLE_UNPUBLISH": "Article dépublié",
+      "ARTICLE_DISCARD": "Modifications d’un article abandonnées",
+      "ARTICLE_LEAD": "Article affiché en grand sur le blog",
+      "ARTICLE_DELETE": "Article supprimé",
+      "EVENT_CREATE": "Événement créé",
+      "EVENT_DRAFT": "Brouillon d’événement enregistré",
+      "EVENT_PUBLISH": "Événement publié",
+      "EVENT_UNPUBLISH": "Événement dépublié",
+      "EVENT_DISCARD": "Modifications d’un événement abandonnées",
+      "EVENT_DELETE": "Événement supprimé",
+      "DOCUMENT_UPLOAD": "PDF d’article ajouté"
     },
     "details": {
       "command line": "Depuis le serveur",
@@ -365,8 +467,45 @@
       "fileMissing": "Choisissez un fichier.",
       "fileTooLarge": "Ce fichier est trop lourd : {max} Mo maximum.",
       "notPdf": "Ce fichier n’est pas un PDF.",
-      "notPhoto": "Ce fichier n’est pas une photo lisible. Formats acceptés : JPEG, PNG, WebP et AVIF."
-    }
+      "notPhoto": "Ce fichier n’est pas une photo lisible. Formats acceptés : JPEG, PNG, WebP et AVIF.",
+      "link": "Lien incorrect. Exemples : /contact ou https://exemple.com.",
+      "date": "Date incorrecte.",
+      "day": "Choisissez une date valide.",
+      "dayOrder": "Le dernier jour doit être après le premier.",
+      "time": "Choisissez une heure valide.",
+      "number": "Écrivez un nombre entier.",
+      "photo": "Cette photo n’est plus disponible. Choisissez-en une autre.",
+      "slugTaken": "Cette adresse est déjà utilisée par un autre article.",
+      "youtube": "Lien YouTube incorrect. Copiez l’adresse de la vidéo.",
+      "instagram": "Lien Instagram incorrect. Copiez l’adresse de la publication.",
+      "instagramUnknown": "Publication introuvable sur notre compte Instagram, ou Instagram ne répond pas.",
+      "documentMissing": "Ce fichier n’est plus disponible. Choisissez-en un autre."
+    },
+    "saveDraft": "Enregistrer le brouillon",
+    "preview": "Aperçu",
+    "publish": "Publier",
+    "conflict": "Quelqu’un a modifié ce contenu entre-temps. Rien n’est enregistré : copiez votre texte, puis rechargez la page.",
+    "draftSaved": "Brouillon enregistré. Les visiteurs ne le voient pas.",
+    "published": "Publié. Le site est à jour.",
+    "add": "Ajouter",
+    "remove": "Retirer",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "removeConfirm": "Retirer cet élément et son texte ?",
+    "photo": {
+      "choose": "Choisir une photo",
+      "change": "Changer",
+      "remove": "Retirer",
+      "none": "Aucune photo",
+      "title": "Choisir une photo",
+      "search": "Nom ou description",
+      "upload": "Ajouter depuis cet appareil",
+      "close": "Fermer",
+      "empty": "Aucune photo ne correspond.",
+      "more": "Voir plus de photos",
+      "failed": "Les photos n’ont pas pu être chargées. Réessayez."
+    },
+    "insertBelow": "Ajouter un bloc en dessous"
   },
   "table": {
     "actions": "Actions",
@@ -377,5 +516,301 @@
     "of": "sur",
     "pages": "Pages du tableau",
     "perPage": "Par page"
+  },
+  "articles": {
+    "title": "Articles",
+    "one": "Article",
+    "intro": "Les articles du blog. Un article de type événement ou congrès apparaît aussi sur la page Événements.",
+    "new": "Nouvel article",
+    "newIntro": "Commencez par le titre. Vous compléterez le reste ensuite, et rien n’est visible avant la publication.",
+    "back": "Tous les articles",
+    "search": "Titre ou mot-clé",
+    "allTypes": "Tous les types",
+    "empty": "Aucun article pour le moment.",
+    "noMatch": "Aucun article ne correspond à ces filtres.",
+    "types": {
+      "article": "Article",
+      "event": "Événement",
+      "congres": "Congrès"
+    },
+    "columns": {
+      "title": "Titre",
+      "type": "Type",
+      "date": "Date",
+      "status": "État"
+    },
+    "status": "État",
+    "allStatuses": "Tous les états",
+    "statuses": {
+      "published": "Publié",
+      "changed": "Modifications non publiées",
+      "draft": "Brouillon"
+    },
+    "noEnglish": "Anglais incomplet",
+    "edit": "Modifier",
+    "editHelp": "Textes, photos et liens",
+    "preview": "Aperçu",
+    "previewHelp": "Dans un nouvel onglet",
+    "view": "Voir sur le site",
+    "viewHelp": "La version publiée",
+    "unpublish": "Dépublier",
+    "unpublishHelp": "Le retirer du site, sans le supprimer",
+    "discard": "Abandonner les modifications",
+    "discardHelp": "Revenir à la version publiée",
+    "discardTitle": "Abandonner les modifications non publiées ?",
+    "discardText": "La version publiée reste en ligne. Vos modifications seront perdues.",
+    "discardConfirm": "Abandonner",
+    "deleteHelp": "Définitivement",
+    "create": "Créer le brouillon",
+    "unpublishTitle": "Retirer « {name} » du site ?",
+    "unpublishText": "Son adresse affichera « Page introuvable » et Google finira par l’oublier. Le contenu est gardé comme brouillon.",
+    "lead": "Afficher en grand",
+    "leadHelp": "En premier, sur la page du blog",
+    "isLead": "En grand sur le blog",
+    "deleteTitle": "Supprimer « {name} » ?",
+    "deleteText": "L’article sera effacé définitivement, avec ses deux langues. Ses photos restent dans la médiathèque.",
+    "panels": {
+      "main": "L’essentiel",
+      "photo": "Photo principale",
+      "content": "Contenu de l’article",
+      "classify": "Classement",
+      "end": "Bandeau de fin",
+      "details": "Détails d’affichage",
+      "seo": "Google et adresse de la page"
+    },
+    "intros": {
+      "end": "Facultatif. Le grand bandeau bleu en bas de la page. Vide : son texte habituel.",
+      "details": "Facultatif. Laissez vide pour l’affichage automatique.",
+      "seo": "Facultatif. Laissez vide pour utiliser le titre et le résumé."
+    },
+    "fields": {
+      "type": "Type",
+      "date": "Date",
+      "title": "Titre",
+      "subtitle": "Résumé",
+      "subtitleHelp": "Sous le titre et sur les cartes du blog.",
+      "imageAlt": "Description de la photo",
+      "imageAltHelp": "Lue aux personnes malvoyantes. Vide : la description de la médiathèque.",
+      "partTitle": "Titre",
+      "content": "Texte",
+      "galleryPhoto": "Photo",
+      "caption": "Légende",
+      "addPhoto": "Ajouter une photo",
+      "mainCategory": "Catégorie principale",
+      "choose": "Choisir…",
+      "newCategory": "Nouvelle catégorie",
+      "newCategoryName": "Nom de la catégorie",
+      "otherCategories": "Autres catégories",
+      "tags": "Mots-clés",
+      "tagsHelp": "Un par ligne.",
+      "related": "À lire aussi",
+      "none": "Aucun",
+      "featured": "Mettre en avant sur la page du blog",
+      "featuredHelp": "Les quatre premières places. Sans choix, les plus récents les remplissent.",
+      "calloutTitle": "Titre de l’encadré",
+      "description": "Texte",
+      "linkText": "Texte du lien",
+      "linkUrl": "Lien",
+      "linkHelp": "Une page du site, comme /marques/inbody, ou une adresse https://",
+      "primaryText": "Bouton principal",
+      "secondaryText": "Second bouton",
+      "bannerTitle": "Titre du bandeau",
+      "buttonText": "Texte du bouton",
+      "whatsappMsg": "Message WhatsApp préparé",
+      "badge": "Petit texte des cartes « À lire aussi »",
+      "meta": "Ligne sous le titre",
+      "metaHelp": "Si elle contient une date, pensez à la changer aussi. Pour un événement, la dernière date écrite ici décide quand il est passé.",
+      "sidebarTitle": "Titre du sommaire",
+      "slugFr": "Adresse en français",
+      "slugEn": "Adresse en anglais",
+      "slugHelp": "L’ancienne adresse continuera de fonctionner.",
+      "seoTitle": "Titre dans Google",
+      "seoDescription": "Description dans Google",
+      "partTitleHelp": "Facultatif. Il apparaît aussi dans le sommaire de l’article.",
+      "photoHelp": "En haut de l’article et sur les cartes du blog.",
+      "ogImage": "Image de partage",
+      "ogImageHelp": "Facultatif. Affichée quand le lien est partagé sur Facebook ou WhatsApp. Vide : la photo principale."
+    },
+    "blocks": {
+      "add": "Ajouter un bloc",
+      "types": {
+        "text": "Texte",
+        "photo": "Photo",
+        "gallery": "Galerie de photos",
+        "youtube": "Vidéo YouTube",
+        "instagram": "Publication Instagram",
+        "quote": "Citation",
+        "table": "Tableau",
+        "box": "Encadré",
+        "buttons": "Boutons",
+        "pdf": "Document PDF"
+      },
+      "helps": {
+        "text": "Avec titre, gras, listes et liens",
+        "photo": "Une photo avec sa légende",
+        "gallery": "Plusieurs photos à faire défiler",
+        "youtube": "Lue dans l’article",
+        "instagram": "Une vidéo ou une photo de notre compte",
+        "quote": "Une phrase mise en valeur",
+        "table": "Pour comparer ou lister",
+        "box": "Un point important sur fond coloré",
+        "buttons": "Un ou deux boutons",
+        "pdf": "Un programme, une étude…"
+      },
+      "format": {
+        "toolbar": "Mise en forme",
+        "bold": "Gras",
+        "italic": "Italique",
+        "heading": "Sous-titre",
+        "bullets": "Liste à puces",
+        "numbers": "Liste numérotée",
+        "link": "Lien",
+        "address": "/contact ou https://…",
+        "apply": "Appliquer",
+        "unlink": "Retirer le lien"
+      },
+      "youtube": {
+        "url": "Lien de la vidéo",
+        "help": "Copiez l’adresse depuis YouTube. Exemple : https://www.youtube.com/watch?v=…",
+        "title": "Titre de la vidéo"
+      },
+      "instagram": {
+        "url": "Lien de la publication",
+        "choose": "Choisir une publication",
+        "help": "Seulement les publications de notre compte. Une fois l’article publié, la publication affiche « Lire l’article » sur la page du blog.",
+        "video": "Vidéo",
+        "loading": "Chargement des publications…",
+        "failed": "Les publications n’ont pas pu être chargées. Vous pouvez coller le lien à la place."
+      },
+      "quote": {
+        "text": "Citation",
+        "author": "Auteur",
+        "authorHelp": "Nom et fonction de la personne citée."
+      },
+      "table": {
+        "cells": "Cases",
+        "help": "La première ligne contient les titres des colonnes. Une case laissée vide en anglais affiche le texte français.",
+        "line": "ligne",
+        "column": "colonne",
+        "columnTitle": "Titre de colonne",
+        "addRow": "Ajouter une ligne",
+        "addColumn": "Ajouter une colonne",
+        "removeRow": "Retirer la ligne",
+        "removeColumn": "Retirer la colonne",
+        "removeRowConfirm": "Retirer cette ligne et son texte, dans les deux langues ?",
+        "removeColumnConfirm": "Retirer cette colonne et son texte, dans les deux langues ?"
+      },
+      "pdf": {
+        "file": "Fichier",
+        "choose": "Choisir un PDF",
+        "label": "Texte du lien",
+        "help": "{max} Mo maximum. Tout visiteur pourra le télécharger : pas de brochure ici, elles s’envoient sur demande.",
+        "failed": "Le PDF n’a pas pu être envoyé. Réessayez."
+      }
+    }
+  },
+  "events": {
+    "title": "Événements",
+    "one": "Événement",
+    "intro": "Formations, salons et webinaires. Une fois la date passée, un événement rejoint seul les événements passés.",
+    "durationReminder": "Le nombre de jours a changé : vérifiez aussi la durée.",
+    "articlesNote": "Pour raconter un événement avec un texte et des photos, créez plutôt un article de type événement.",
+    "new": "Nouvel événement",
+    "newIntro": "Commencez par le titre. Vous compléterez le reste ensuite, et rien n’est visible avant la publication.",
+    "back": "Tous les événements",
+    "search": "Titre, lieu ou marque",
+    "when": "Moment",
+    "allTimes": "À venir et passés",
+    "times": {
+      "upcoming": "À venir",
+      "past": "Passés"
+    },
+    "empty": "Aucun événement pour le moment.",
+    "noMatch": "Aucun événement ne correspond à ces filtres.",
+    "columns": {
+      "title": "Titre",
+      "date": "Date",
+      "when": "Moment",
+      "status": "État"
+    },
+    "status": "État",
+    "allStatuses": "Tous les états",
+    "statuses": {
+      "published": "Publié",
+      "changed": "Modifications non publiées",
+      "draft": "Brouillon"
+    },
+    "noEnglish": "Anglais incomplet",
+    "edit": "Modifier",
+    "editHelp": "Textes, photos et liens",
+    "preview": "Aperçu",
+    "previewHelp": "Dans un nouvel onglet",
+    "view": "Voir sur le site",
+    "viewHelp": "La version publiée",
+    "unpublish": "Dépublier",
+    "unpublishHelp": "Le retirer du site, sans le supprimer",
+    "discard": "Abandonner les modifications",
+    "discardHelp": "Revenir à la version publiée",
+    "discardTitle": "Abandonner les modifications non publiées ?",
+    "discardText": "La version publiée reste en ligne. Vos modifications seront perdues.",
+    "discardConfirm": "Abandonner",
+    "deleteHelp": "Définitivement",
+    "create": "Créer le brouillon",
+    "unpublishTitle": "Retirer « {name} » du site ?",
+    "unpublishText": "Il disparaîtra de la page Événements. Le contenu est gardé comme brouillon.",
+    "deleteTitle": "Supprimer « {name} » ?",
+    "deleteText": "L’événement sera effacé définitivement, avec ses deux langues.",
+    "panels": {
+      "main": "L’essentiel",
+      "practical": "Informations pratiques",
+      "photo": "Photo",
+      "button": "Bouton"
+    },
+    "intros": {
+      "photo": "Facultatif. Tant que l’événement est à venir, elle s’affiche derrière la date et le lieu ; ses bords peuvent être coupés. Sans photo, la page du blog et les événements passés affichent celle de la marque.",
+      "button": "Facultatif. Sans lien, les visiteurs s’inscrivent par WhatsApp."
+    },
+    "fields": {
+      "title": "Titre",
+      "type": "Type",
+      "typeHelp": "Exemple : Masterclass présentielle.",
+      "dateStart": "Premier jour",
+      "dateEnd": "Dernier jour",
+      "dateEndHelp": "Vide si l’événement dure un seul jour.",
+      "startTime": "Heure de début",
+      "startTimeHelp": "Vide : aucune heure n’est affichée.",
+      "description": "Description",
+      "location": "Lieu",
+      "duration": "Durée",
+      "durationHelp": "Facultatif. Les jours sont déjà affichés avec la date. Exemple : 16 heures de pratique, de 9h à 17h.",
+      "instructor": "Intervenant",
+      "seatsLeft": "Places restantes",
+      "seatsHelp": "Vide : rien n’est affiché. 0 : « complet ».",
+      "brand": "Marque",
+      "noBrand": "Aucune",
+      "imageAlt": "Description de la photo",
+      "ctaLabel": "Texte du bouton",
+      "ctaUrl": "Lien du bouton"
+    }
+  },
+  "live": {
+    "title": "Aperçu en direct",
+    "device": "Taille de l’écran",
+    "computer": "Ordinateur",
+    "phone": "Téléphone",
+    "tab": "Ouvrir en grand",
+    "tabHelp": "Enregistre le brouillon, puis l’ouvre dans un nouvel onglet",
+    "hide": "Masquer l’aperçu",
+    "back": "Revenir au texte",
+    "loading": "Chargement de l’aperçu…",
+    "failed": "L’aperçu n’a pas pu être mis à jour. Votre texte est toujours là."
+  },
+  "preview": {
+    "title": "Aperçu",
+    "waiting": "Aperçu : les visiteurs ne voient pas encore cette version.",
+    "same": "Aperçu : cette version est celle en ligne.",
+    "back": "Retour à l’éditeur",
+    "language": "Langue de l’aperçu",
+    "past": "Une fois passé, et sur la page du blog"
   }
 }

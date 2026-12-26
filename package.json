@@ -14,6 +14,9 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
     "@types/pg": "^8.23.1",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",

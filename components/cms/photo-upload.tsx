@@ -9,9 +9,9 @@ import { PHOTO_MAX_MB, PHOTO_TYPES } from '@/lib/cms/upload-rules';
 import t from '@/locales/fr/cms.json';
 
 const texts = t.media.upload;
-interface Result { name: string; id?: string; error?: string }
+interface Result { name: string; id?: string; url?: string; error?: string }
 
-async function send(file: File, folder: string): Promise<Result> {
+export async function sendPhoto(file: File, folder: string): Promise<Result> {
   const { name } = file;
   if (file.size > PHOTO_MAX_MB * 1024 * 1024) return { name, error: t.form.errors.fileTooLarge.replace('{max}', String(PHOTO_MAX_MB)) };
   const form = new FormData();
@@ -40,7 +40,7 @@ export function PhotoUpload({ path }: { path: string }) {
     setResults([]);
     for (const [index, file] of files.entries()) {
       setProgress({ index: index + 1, total: files.length });
-      const result = await send(file, folder);
+      const result = await sendPhoto(file, folder);
       setResults((before) => [...before, result]);
     }
     setProgress(null);

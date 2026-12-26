@@ -66,7 +66,7 @@ export default async function CmsLayout({ children }: { children: React.ReactNod
             <ThemeSwitch labels={login.theme} />
           </div>
         </header>
-        <main id="contenu" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 focus:outline-none lg:px-8 lg:py-8">{children}</main>
+        <main id="contenu" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 data-live:max-w-none px-4 py-6 focus:outline-none lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>
   );

@@ -5,12 +5,14 @@ import { BUTTON_DANGER, BUTTON_SECONDARY } from '@/lib/button-styles';
 import t from '@/locales/fr/cms.json';
 
 /** Asks before a permanent deletion. `action` receives the hidden `fields`. */
-export function DeleteButton({ action, fields, title, text, className, children }: {
+export function DeleteButton({ action, fields, title, text, className, confirm = t.form.delete, children }: {
   action: (form: FormData) => Promise<void>;
   fields: Record<string, string>;
   title: string;
   text: string;
   className: string;
+  /** What the confirmation button says, for something other than a deletion. */
+  confirm?: string;
   children: React.ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -34,7 +36,7 @@ export function DeleteButton({ action, fields, title, text, className, children 
         <form action={action} className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           {Object.entries(fields).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
           <button type="button" onClick={() => dialog.current?.close()} className={`${BUTTON_SECONDARY} !px-4`}>{t.form.cancel}</button>
-          <button type="submit" className={`${BUTTON_DANGER} !px-4`}>{t.form.delete}</button>
+          <button type="submit" className={`${BUTTON_DANGER} !px-4`}>{confirm}</button>
         </form>
       </dialog>
     </>

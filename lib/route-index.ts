@@ -59,8 +59,8 @@ async function load(): Promise<RouteIndex> {
 }
 
 /** Every address the database knows, kept in memory so the proxy stays fast. */
-export async function getRouteIndex(): Promise<RouteIndex> {
-  if (cached && Date.now() - cached.at < TTL_MS) return cached.index;
+export async function getRouteIndex(maxAge = TTL_MS): Promise<RouteIndex> {
+  if (cached && Date.now() - cached.at < maxAge) return cached.index;
   loading ??= load()
     .then((index) => {
       cached = { index, at: Date.now() };

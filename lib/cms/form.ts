@@ -2,9 +2,13 @@ import t from '@/locales/fr/cms.json';
 
 /** What a CMS form's action answers. The typed values always come back, so nothing is lost on an error. */
 export interface FormState {
-  status?: 'saved' | 'unchanged' | 'invalid' | 'failed' | 'signedOut' | 'forbidden';
+  status?: 'saved' | 'unchanged' | 'invalid' | 'failed' | 'signedOut' | 'forbidden' | 'conflict';
   errors?: Record<string, string>;
   values?: Record<string, string>;
+  /** Said instead of the usual text once saved. */
+  message?: string;
+  /** The preview to show in the tab opened by the Preview button. */
+  preview?: string;
 }
 
 type Problem = keyof typeof t.form.errors;
