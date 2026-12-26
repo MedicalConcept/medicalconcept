@@ -5,6 +5,8 @@ import { ArrowLeft, BookOpen } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { allCategories, articleCategories } from '@/lib/articles';
 import { getAllArticles, getContact, getMediaVariants, getPageBySystemKey } from '@/lib/queries';
+import { blockPhotos, blockText, readBlocks } from '@/lib/blocks';
+import { plainText } from '@/lib/rich-text';
 import { articleTime } from '@/lib/events';
 import { mediaSrcSet } from '@/lib/media';
 import { pick } from '@/lib/i18n/pick';
@@ -41,7 +43,8 @@ export default async function ArticlesPage({ params, searchParams }: { params: P
   const items: ArticleListItem[] = articles.map((a) => {
     const image = a.coverImageUrl || a.imageUrl;
     const title = pick(a.titleFr, a.titleEn, loc);
-    const gallery = (Array.isArray(a.gallery) ? a.gallery : []) as { url?: string }[];
+    const blocks = readBlocks(a.blocks);
+    const opening = blocks.find(({ type }) => type === 'text');
     return {
       id: a.id,
       href: entityHref('article', a.slugFr, a.slugEn, loc),
@@ -54,9 +57,9 @@ export default async function ArticlesPage({ params, searchParams }: { params: P
       image,
       imageSrcSet: mediaSrcSet(image, variants),
       imageAlt: pick(a.imageAltFr, a.imageAltEn, loc) || title,
-      thumbs: gallery.flatMap((g) => g.url ?? []).slice(0, 3),
+      thumbs: blocks.flatMap(blockPhotos).map(({ url }) => url).slice(0, 3),
       searchText: [
-        a.titleFr, a.titleEn, a.subtitleFr, a.subtitleEn, a.introFr, a.introEn, a.metaFr, a.metaEn,
+        a.titleFr, a.titleEn, a.subtitleFr, a.subtitleEn, ...(opening ? [plainText(blockText(opening, 'htmlFr')), plainText(blockText(opening, 'htmlEn'))] : []), a.metaFr, a.metaEn,
         ...a.tagsFr, ...a.tagsEn, ...a.categoriesFr, ...a.categoriesEn,
       ].join(' '),
     };

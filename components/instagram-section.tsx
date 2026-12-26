@@ -1,15 +1,22 @@
 import { getT } from '@/i18n/server';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { SocialIcon } from '@/components/common/social-icons';
+import { Link } from '@/i18n/navigation';
+import { blockText, instagramCode, readBlocks } from '@/lib/blocks';
+import { entityHref } from '@/lib/i18n/paths';
 import { getInstagramFeed } from '@/lib/instagram';
+import { getAllArticles } from '@/lib/queries';
 import type { AppLocale } from '@/i18n/routing';
 
 /** Latest Instagram posts. Renders nothing until the account is connected. */
 export async function InstagramSection({ locale }: { locale: AppLocale }) {
-  const feed = await getInstagramFeed();
+  const [feed, articles] = await Promise.all([getInstagramFeed(), getAllArticles()]);
   if (!feed) return null;
   const isEn = locale === 'en';
   const t = await getT(locale);
+  /** The most recent article that shows this post. */
+  const articleOf = (permalink: string) =>
+    articles.find(({ blocks }) => readBlocks(blocks).some((block) => block.type === 'instagram' && instagramCode(blockText(block, 'url')) === instagramCode(permalink)));
   const date = new Intl.DateTimeFormat(isEn ? 'en-GB' : 'fr-FR', { dateStyle: 'long', timeZone: 'Africa/Tunis' });
 
   return (
@@ -36,13 +43,12 @@ export async function InstagramSection({ locale }: { locale: AppLocale }) {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-        {feed.posts.map((post) => (
-          <a
+        {feed.posts.map((post) => {
+          const article = articleOf(post.permalink);
+          return (
+          <div
             key={post.id}
-            href={post.permalink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col overflow-hidden rounded-2xl border border-line/90 bg-surface shadow-xs transition-shadow hover:shadow-md"
+            className="group relative flex flex-col overflow-hidden rounded-2xl border border-line/90 bg-surface shadow-xs transition-shadow hover:shadow-md"
           >
             <div className="relative aspect-[4/5] overflow-hidden bg-accent">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -69,13 +75,29 @@ export async function InstagramSection({ locale }: { locale: AppLocale }) {
                 {/* Captions are written in French. */}
                 <p lang="fr" className="line-clamp-3 text-sm font-medium leading-relaxed text-heading">{post.caption}</p>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand group-hover:underline">
-                {t('blog.viewPost')}
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                {/* Covers the whole card, except the link to the article. */}
+                <a
+                  href={post.permalink} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand after:absolute after:inset-0 after:rounded-2xl group-hover:underline"
+                >
+                  {t('blog.viewPost')}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                {article && (
+                  <Link
+                    href={entityHref('article', article.slugFr, article.slugEn, locale)}
+                    className="relative z-10 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-brand hover:underline"
+                  >
+                    {t('blog.readArticle')}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             </div>
-          </a>
-        ))}
+          </div>
+          );
+        })}
       </div>
     </section>
   );

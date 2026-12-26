@@ -1,5 +1,6 @@
 import type { PrismaClient } from '../../generated/prisma/client';
-import { collectionItems, str, strOrNull, bool, num, strArr, jsonOrDbNull, jsonArr, dateOrNull } from './helpers';
+import { collectionItems, str, strOrNull, bool, num, strArr, jsonOrDbNull, dateOrNull } from './helpers';
+import { articleBlocks } from './article-blocks';
 
 import restored from '../content/articles-restored.json';
 
@@ -14,6 +15,11 @@ const ARTICLE_TYPES = new Set(['article', 'event', 'congres']);
 const ARTICLE_STATUSES = new Set(['published', 'draft', 'archived', 'scheduled', 'trash']);
 
 export async function seedArticles(prisma: PrismaClient) {
+  // Managed in the CMS from now on: importing again must not undo what the team wrote.
+  if (await prisma.auditLog.count({ where: { entity: 'article' } })) {
+    console.log('  Article: already managed in the CMS, skipped');
+    return;
+  }
   // The CMS export holds shortened articles. The full texts, recovered from the
   // old site's source code, are laid over it.
   const items = collectionItems<LegacyArticle>('articles.json').map((a) => ({
@@ -56,18 +62,8 @@ export async function seedArticles(prisma: PrismaClient) {
       coverImageUrl: strOrNull(a.coverImageUrl),
       imageAltFr: str(a.imageAltFr),
       imageAltEn: str(a.imageAltEn),
-      gallery: jsonArr(a.gallery),
-      pdfUrl: strOrNull(a.pdfUrl),
-      videoUrl: strOrNull(a.videoUrl),
 
-      introFr: str(a.introFr),
-      introEn: str(a.introEn),
-      // Legacy articles are structured (sections/callout), no raw bodyHtml.
-      bodyHtmlFr: strOrNull(a.bodyHtmlFr),
-      bodyHtmlEn: strOrNull(a.bodyHtmlEn),
-      sections: jsonArr(a.sections),
-      callout: jsonOrDbNull(a.callout),
-      ctaButtons: jsonOrDbNull(a.ctaButtons),
+      blocks: articleBlocks(a),
 
       sidebarTitleFr: str(a.sidebarTitleFr),
       sidebarTitleEn: str(a.sidebarTitleEn),

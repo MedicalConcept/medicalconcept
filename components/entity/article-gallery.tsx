@@ -11,14 +11,15 @@ export interface ArticlePhoto {
 }
 
 /** Article photos: main preview, thumbnails and a full-screen viewer. */
-export function ArticleGallery({ photos }: { photos: ArticlePhoto[] }) {
+export function ArticleGallery({ photos, isMain = true }: { photos: ArticlePhoto[]; isMain?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
-  const photo = photos[index];
+  // One may have been removed since, in the live preview of the CMS.
+  const photo = photos[index] ?? photos[0];
   const t = useTranslations();
   const move = (step: number) => setIndex((i) => (i + step + photos.length) % photos.length);
 
-  const arrows = (
+  const arrows = photos.length > 1 && (
     <>
       <button
         type="button"
@@ -40,11 +41,11 @@ export function ArticleGallery({ photos }: { photos: ArticlePhoto[] }) {
   );
 
   return (
-    <div id="galerie-photos" className="scroll-mt-28 space-y-4">
-      <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-heading sm:text-2xl">
+    <div id={isMain ? 'galerie-photos' : undefined} className="scroll-mt-28 space-y-4">
+      {isMain && <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-heading sm:text-2xl">
         <Images className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
         {t('article.photoGallery')}
-      </h2>
+      </h2>}
       <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-accent">
         <button
           type="button"
@@ -59,10 +60,10 @@ export function ArticleGallery({ photos }: { photos: ArticlePhoto[] }) {
         {arrows}
       </div>
 
-      <div className="flex gap-3 overflow-x-auto p-1">
+      {photos.length > 1 && <div className="flex gap-3 overflow-x-auto p-1">
         {photos.map((p, i) => (
           <button
-            key={p.url}
+            key={`${i}-${p.url}`}
             type="button"
             onClick={() => setIndex(i)}
             aria-label={`Photo ${i + 1}`}
@@ -75,7 +76,7 @@ export function ArticleGallery({ photos }: { photos: ArticlePhoto[] }) {
             <img src={p.url} alt="" loading="lazy" className="h-full w-full object-cover" />
           </button>
         ))}
-      </div>
+      </div>}
 
       <dialog
         ref={dialog}

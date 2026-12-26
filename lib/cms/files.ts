@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import { dataPath } from '@/lib/data-path';
 
 /** Uploaded files on the disk. Also used by scripts/import-media.ts, outside Next. */
-export type Library = 'media' | 'brochures';
+export type Library = 'media' | 'brochures' | 'documents';
 
 const FORMATS = new Set(['jpeg', 'png', 'webp', 'heif']);
 /** Larger than any phone photo. Protects the server from small files that unpack into gigantic images. */

@@ -11,7 +11,7 @@ import { ArticleGrid } from '@/components/listing/article-grid';
 import { FeaturedArticles } from '@/components/listing/featured-articles';
 import { EventCard } from '@/components/listing/event-card';
 import { articleTime, getEventsTimeline } from '@/lib/events';
-import { getAllArticles, getContact, getMediaVariants, getPageBySystemKey } from '@/lib/queries';
+import { getAllArticles, getBlog, getContact, getMediaVariants, getPageBySystemKey } from '@/lib/queries';
 import { pick } from '@/lib/i18n/pick';
 import type { AppLocale } from '@/i18n/routing';
 
@@ -38,18 +38,20 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const loc = locale as AppLocale;
   const t = await getT(loc);
-  const [allArticles, { upcoming, past }, page, contact, variants] = await Promise.all([
+  const [allArticles, { upcoming, past }, page, contact, variants, blog] = await Promise.all([
     getAllArticles(),
     getEventsTimeline(),
     getPageBySystemKey('blog-overview'),
     getContact(),
     getMediaVariants(),
+    getBlog(),
   ]);
 
   // Event recaps have their own section below.
   const articles = allArticles.filter((a) => a.type === 'article').sort((a, b) => articleTime(b) - articleTime(a));
-  // Articles marked as featured come first; recent ones fill the four places.
-  const featured = [...articles.filter((a) => a.featured), ...articles.filter((a) => !a.featured)].slice(0, 4);
+  // The article chosen as the large one, then those marked as featured; recent ones fill the four places.
+  const rank = (a: (typeof articles)[number]) => (a.id === blog?.leadId ? 0 : a.featured ? 1 : 2);
+  const featured = articles.toSorted((a, b) => rank(a) - rank(b)).slice(0, 4);
   const latest = articles.filter((a) => !featured.includes(a)).slice(0, 3);
   const events = [...upcoming, ...past].slice(0, 3);
 

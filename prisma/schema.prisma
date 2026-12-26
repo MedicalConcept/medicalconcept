@@ -447,17 +447,8 @@ model Article {
   coverImageUrl String?
   imageAltFr    String  @default("")
   imageAltEn    String  @default("")
-  gallery       Json    @default("[]") // { url, altFr, altEn, captionFr?, captionEn? }[]
-  pdfUrl        String?
-  videoUrl      String?
 
-  introFr    String  @default("")
-  introEn    String  @default("")
-  bodyHtmlFr String? // sanitize on write AND on render (see validators)
-  bodyHtmlEn String?
-  sections   Json    @default("[]") // CmsArticleSection[]
-  callout    Json?
-  ctaButtons Json?
+  blocks Json @default("[]") // Block[] of lib/blocks.ts: the content, in order
 
   sidebarTitleFr String   @default("")
   sidebarTitleEn String   @default("")
@@ -477,6 +468,7 @@ model Article {
   ogImage          String?
   robotsIndex      Boolean @default(true)
 
+  draft     Json? // changes to a published article that visitors don't see yet
   order     Int      @default(0)
   updatedAt DateTime @updatedAt
 
@@ -522,6 +514,7 @@ model Event {
   ctaLabelEn       String?
   ctaUrl           String?
 
+  draft     Json? // same as Article.draft
   status    PublishStatus @default(published)
   order     Int           @default(0)
   updatedAt DateTime      @updatedAt

@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { articleCategories } from '@/lib/articles';
 import { pick } from '@/lib/i18n/pick';
 import { entityHref } from '@/lib/i18n/paths';
 import { mediaSrcSet } from '@/lib/media';
@@ -58,9 +59,9 @@ export function ArticleGrid({ articles, locale, variants = {}, showType = false,
                     {t(`articles.types.${type}`)}
                   </span>
                 )}
-                {pick(a.categoryFr, a.categoryEn, locale) && (
+                {articleCategories(a, locale)[0] && (
                   <span className="font-bold uppercase tracking-wider text-brand">
-                    {pick(a.categoryFr, a.categoryEn, locale)}
+                    {articleCategories(a, locale)[0].label}
                   </span>
                 )}
               </div>

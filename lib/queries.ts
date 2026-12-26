@@ -26,6 +26,8 @@ export const getFooter = () => siteConfig<Record<string, any>>('footer');
 export const getNavigation = () => siteConfig<Record<string, any>>('navigation');
 export const getContact = () => siteConfig<Record<string, any>>('contact');
 export const getSettings = () => siteConfig<Record<string, any>>('settings');
+/** The blog's own choices: `leadId` is the article shown large. */
+export const getBlog = () => siteConfig<{ leadId?: string }>('blog');
 export const getSeo = () => siteConfig<Record<string, any>>('seo');
 
 export async function getHeroSlider() {
@@ -82,8 +84,8 @@ export async function getAllArticles() {
       id: true, slugFr: true, slugEn: true, type: true,
       titleFr: true, titleEn: true, subtitleFr: true, subtitleEn: true,
       categoryFr: true, categoryEn: true, categoriesFr: true, categoriesEn: true,
-      tagsFr: true, tagsEn: true, introFr: true, introEn: true,
-      imageUrl: true, coverImageUrl: true, imageAltFr: true, imageAltEn: true, gallery: true,
+      tagsFr: true, tagsEn: true, blocks: true,
+      imageUrl: true, coverImageUrl: true, imageAltFr: true, imageAltEn: true,
       metaFr: true, metaEn: true,
       publishedAt: true, publishedDateLabelFr: true, publishedDateLabelEn: true,
       featured: true,
@@ -188,6 +190,7 @@ export async function findArticleBySlug(slug: string) {
         status: 'published',
         OR: [{ slugFr: slug }, { slugEn: slug }, { aliases: { has: slug } }],
       },
+      omit: { draft: true },
     })) ?? null
   );
 }
@@ -241,6 +244,7 @@ export async function getArticlesBySlugs(slugs: string[]) {
   if (!slugs.length) return [];
   return getPrisma().article.findMany({
     where: { status: 'published', OR: [{ slugFr: { in: slugs } }, { slugEn: { in: slugs } }] },
+    omit: { draft: true },
   });
 }
 

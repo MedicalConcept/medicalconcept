@@ -3,7 +3,9 @@ import { mkdir, readFile, readdir, rename, stat, unlink, writeFile } from 'node:
 import path from 'node:path';
 import { cacheLife } from 'next/cache';
 import sharp from 'sharp';
+import { instagramCode } from './blocks';
 import { dataPath } from './data-path';
+import { storeCover } from './embeds';
 
 /**
  * Latest posts of the company's Instagram account (Instagram API with Instagram
@@ -170,4 +172,70 @@ export async function getInstagramFeed(): Promise<InstagramFeed | null> {
   }
 
   return state.posts.length ? { username: state.username, posts: state.posts } : null;
+}
+
+/** What an article keeps of a post, so that it survives the four latest ones shown on the blog. */
+export type LinkedPost = InstagramPost;
+
+const LIST_FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
+const LIST_MS = 60_000;
+let latest: { at: number; media: ApiMedia[] } | null = null;
+/** Answers to pasted links, including "not ours", so that typing doesn't call Instagram each time. */
+const asked = new Map<string, { at: number; media: ApiMedia | null }>();
+
+async function currentToken() {
+  const envToken = process.env.INSTAGRAM_ACCESS_TOKEN?.trim();
+  if (!envToken) return null;
+  const saved = await readFile(stateFile(), 'utf8').then((s) => JSON.parse(s) as State, () => null);
+  return saved?.source === createHash('sha256').update(envToken).digest('hex') ? saved.token : envToken;
+}
+
+const toPost = (m: ApiMedia): LinkedPost => ({
+  id: m.id, caption: (m.caption ?? '').replace(/\s+/g, ' ').trim().slice(0, 300), permalink: m.permalink, timestamp: m.timestamp, isVideo: m.media_type === 'VIDEO',
+});
+
+async function latestMedia() {
+  if (latest && Date.now() - latest.at < LIST_MS) return latest.media;
+  const token = await currentToken();
+  if (!token) return [];
+  const { data } = await callApi<{ data: ApiMedia[] }>('me/media', { fields: LIST_FIELDS, limit: '24' }, token);
+  latest = { at: Date.now(), media: data };
+  return data;
+}
+
+/** The account's recent posts, for choosing one in the editor. */
+export async function getRecentPosts(): Promise<LinkedPost[]> {
+  const media = await latestMedia();
+  await mkdir(dataDir(), { recursive: true });
+  const stored = await Promise.all(media.map(storeImage));
+  return media.filter((_, index) => stored[index]).map(toPost);
+}
+
+/** The post at this address, if it is one of the account's. Keeps its picture for the article. */
+export async function findPost(url: string): Promise<LinkedPost | null> {
+  const code = instagramCode(url);
+  if (!code) return null;
+  const known = asked.get(code);
+  let media = known && Date.now() - known.at < 5 * LIST_MS ? known.media : undefined;
+  if (media === undefined) {
+    const isIt = (m: ApiMedia) => instagramCode(m.permalink) === code;
+    media = (await latestMedia()).find(isIt) ?? null;
+    const token = media ? null : await currentToken();
+    let after = '';
+    for (let page = 0; token && !media && page < 10; page++) {
+      const answer = await callApi<{ data: ApiMedia[]; paging?: { cursors?: { after?: string }; next?: string } }>(
+        'me/media', { fields: LIST_FIELDS, limit: '100', ...(after && { after }) }, token
+      );
+      media = answer.data.find(isIt) ?? null;
+      after = answer.paging?.next ? answer.paging.cursors?.after ?? '' : '';
+      if (!after) break;
+    }
+    if (asked.size > 200) asked.clear();
+    asked.set(code, { at: Date.now(), media });
+  }
+  if (!media) return null;
+  const found = media;
+  await mkdir(dataDir(), { recursive: true });
+  await storeCover(`ig-${found.id}`, async () => ((await storeImage(found)) ? readInstagramImage(found.id) : null));
+  return toPost(found);
 }

@@ -1,21 +1,19 @@
 import { getT } from '@/i18n/server';
 import type { ReactNode } from 'react';
-import sanitizeHtml from 'sanitize-html';
-import { Download } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { CmsLink } from '@/components/cms-link';
 import { CtaBanner } from '@/components/common/cta-banner';
 import { PageHero } from '@/components/common/page-hero';
-import { ArticleGallery, type ArticlePhoto } from '@/components/entity/article-gallery';
+import { ArticleBlocks, blockIn, galleryPhotos } from '@/components/entity/article-blocks';
+import { ArticleGallery } from '@/components/entity/article-gallery';
 import { allCategories, articleCategories } from '@/lib/articles';
+import { blockPhotos, blockText, readBlocks } from '@/lib/blocks';
 import { getAllArticles, getArticlesBySlugs, getContact, getMediaVariants } from '@/lib/queries';
 import { mediaSrcSet } from '@/lib/media';
 import { pick } from '@/lib/i18n/pick';
-import { localizePath, entityHref, entityUrl } from '@/lib/i18n/paths';
+import { entityHref, entityUrl } from '@/lib/i18n/paths';
 import type { AppLocale } from '@/i18n/routing';
 
 type Json = Record<string, any>;
-const arr = (v: unknown): Json[] => (Array.isArray(v) ? v : []);
 const strArr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 
 function SideCard({ title, children }: { title: string; children: ReactNode }) {
@@ -45,7 +43,8 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
   const title = pick(a.titleFr, a.titleEn, locale);
   // The meta line normally already contains the date.
   const meta =
-    pick(a.metaFr, a.metaEn, locale) || pick(a.publishedDateLabelFr, a.publishedDateLabelEn, locale);
+    pick(a.metaFr, a.metaEn, locale) ||
+    [articleCategories(a, locale)[0]?.label, pick(a.publishedDateLabelFr, a.publishedDateLabelEn, locale)].filter(Boolean).join(' · ');
   const tagsEn = strArr(a.tagsEn);
   const tags = isEn && tagsEn.length ? tagsEn : strArr(a.tagsFr);
   const categories = articleCategories(a, locale);
@@ -53,30 +52,11 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
 
   const image = a.coverImageUrl || a.imageUrl;
   const imageAlt = pick(a.imageAltFr, a.imageAltEn, locale) || title;
-  const gallery: ArticlePhoto[] = arr(a.gallery).map((g) => ({
-    url: g.url,
-    alt: pick(g.altFr, g.altEn, locale) || title,
-    caption: pick(g.captionFr, g.captionEn, locale) || undefined,
-  }));
-
-  const sections = arr(a.sections).map((sec, i) => {
-    const bulletsEn = strArr(sec.bulletsEn);
-    return {
-      id: String(sec.id ?? `section-${i + 1}`),
-      title: pick(sec.titleFr, sec.titleEn, locale),
-      paragraphs: pick(sec.contentFr, sec.contentEn, locale).split(/\n{2,}/).filter(Boolean),
-      bullets: isEn && bulletsEn.length ? bulletsEn : strArr(sec.bulletsFr),
-    };
-  });
-  const bodyHtml = pick(a.bodyHtmlFr, a.bodyHtmlEn, locale);
-  const intro = pick(a.introFr, a.introEn, locale);
-
-  const callout = a.callout as Json | null;
-  const calloutTitle = pick(callout?.titleFr, callout?.titleEn, locale);
-  const calloutLink = (pick(callout?.linkTextFr, callout?.linkTextEn, locale) || t('article.learnMore')).replace(/\s*→\s*$/, '');
-  const cta = a.ctaButtons as Json | null;
-  const primaryCta = pick(cta?.primaryTextFr, cta?.primaryTextEn, locale);
-  const secondaryCta = pick(cta?.secondaryTextFr, cta?.secondaryTextEn, locale);
+  const blocks = readBlocks(a.blocks);
+  // A gallery at the very beginning opens the article together with the main photo.
+  const opening = blocks[0] && blockPhotos(blocks[0]).length ? galleryPhotos(blocks[0], title, locale) : [];
+  const parts = blocks.filter((block) => block.type === 'text' && blockText(block, 'anchor')).map((block) => ({ id: blockText(block, 'anchor'), title: blockIn(block, 'title', locale) }));
+  const hasGallery = blocks.some((block) => blockPhotos(block).length > 0);
 
   const banner = a.bottomBanner as Json | null;
   const shareUrl = encodeURIComponent(
@@ -87,8 +67,6 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
     { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`, className: 'bg-blue-50 text-blue-700 dark:text-blue-300 hover:bg-blue-100' },
     { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`, className: 'bg-sky-50 text-sky-800 hover:bg-sky-100' },
   ];
-
-  const text = 'text-base leading-relaxed text-ink';
 
   return (
     <>
@@ -120,9 +98,11 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
         </PageHero>
 
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-12">
-          <div className="min-w-0 space-y-10 lg:col-span-8">
-            {gallery.length > 0 ? (
-              <ArticleGallery photos={[...(image ? [{ url: image, alt: imageAlt }] : []), ...gallery]} />
+          <div data-part="start" className="min-w-0 scroll-mt-28 space-y-10 lg:col-span-8">
+            {opening.length > 0 ? (
+              <div data-part="block-0" className="scroll-mt-28">
+                <ArticleGallery photos={[...(image ? [{ url: image, alt: imageAlt }] : []), ...opening]} />
+              </div>
             ) : (
               image && (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -137,90 +117,17 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
               )
             )}
 
-            {intro && <p className={text}>{intro}</p>}
-            {bodyHtml && (
-              <div className="prose prose-slate max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(bodyHtml) }} />
-            )}
-
-            {sections.map((sec) => (
-              <section key={sec.id} id={sec.id} className="scroll-mt-28 space-y-3">
-                {sec.title && (
-                  <h2 className="text-xl font-extrabold tracking-tight text-heading sm:text-2xl">{sec.title}</h2>
-                )}
-                {sec.paragraphs.map((para, i) => (
-                  <p key={i} className={text}>{para}</p>
-                ))}
-                {sec.bullets.length > 0 && (
-                  <ul className={`list-disc space-y-2 pl-6 marker:text-brand ${text}`}>
-                    {sec.bullets.map((bullet, i) => (
-                      <li key={i}>{bullet}</li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            ))}
-
-            {a.videoUrl && <video src={a.videoUrl} controls preload="metadata" className="w-full rounded-2xl bg-black" />}
-
-            {a.pdfUrl && (
-              <a
-                href={a.pdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 font-bold text-brand hover:underline"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                {t('article.downloadDocumentPdf')}
-              </a>
-            )}
-
-            {calloutTitle && (
-              <aside className="space-y-2.5 rounded-2xl border border-line/80 bg-tint p-6 sm:p-7">
-                <h2 className="text-lg font-bold text-heading">{calloutTitle}</h2>
-                <p className="text-sm leading-relaxed text-ink-soft">
-                  {pick(callout?.descriptionFr, callout?.descriptionEn, locale)}
-                </p>
-                {callout?.linkUrl && (
-                  <CmsLink
-                    href={localizePath(callout.linkUrl, locale)}
-                    className="inline-flex min-h-[36px] items-center text-sm font-bold text-brand hover:underline"
-                  >
-                    {calloutLink} →
-                  </CmsLink>
-                )}
-              </aside>
-            )}
-
-            {(primaryCta || secondaryCta) && (
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                {primaryCta && (
-                  <CmsLink
-                    href={localizePath(cta?.primaryUrl || '/contact?type=demo', locale)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#007DA5] px-6 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#006589]"
-                  >
-                    {primaryCta}
-                  </CmsLink>
-                )}
-                {secondaryCta && (
-                  <CmsLink
-                    href={localizePath(cta?.secondaryUrl || '/marques', locale)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-line-strong bg-soft px-6 py-3 text-sm font-bold text-heading transition-colors hover:bg-muted"
-                  >
-                    {secondaryCta}
-                  </CmsLink>
-                )}
-              </div>
-            )}
+            <ArticleBlocks blocks={blocks} from={opening.length ? 1 : 0} title={title} locale={locale} variants={variants} />
           </div>
 
           <aside className="space-y-6 lg:col-span-4">
-            {sections.some((s) => s.title) && (
+            {parts.length > 0 && (
               <SideCard title={pick(a.sidebarTitleFr, a.sidebarTitleEn, locale) || t('article.thisArticle')}>
                 <nav aria-label={t('article.contents')} className="text-sm font-medium text-brand">
-                  {sections.filter((s) => s.title).map((s) => (
+                  {parts.map((s) => (
                     <a key={s.id} href={`#${s.id}`} className="block py-2 leading-snug hover:underline">{s.title}</a>
                   ))}
-                  {gallery.length > 0 && (
+                  {hasGallery && (
                     <a href="#galerie-photos" className="block py-2 font-semibold leading-snug hover:underline">{t('article.photoGallery')}</a>
                   )}
                 </nav>
@@ -321,7 +228,7 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
                     )}
                   </div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-brand">
-                    {pick(r.badgeFr, r.badgeEn, locale)}
+                    {pick(r.badgeFr, r.badgeEn, locale) || articleCategories(r, locale)[0]?.label}
                   </p>
                   <h3 className="mt-1.5 font-bold leading-snug text-heading transition-colors group-hover:text-brand">
                     {pick(r.titleFr, r.titleEn, locale)}
@@ -333,21 +240,23 @@ export async function ArticlePage({ article, locale }: { article: any; locale: A
         </section>
       )}
 
-      <CtaBanner
-        locale={locale}
-        title={pick(banner?.titleFr, banner?.titleEn, locale) || t('article.needAdviceDemonstration')}
-        text={
-          pick(banner?.descriptionFr, banner?.descriptionEn, locale) ||
-          t('article.teamSupportsYouAcrossTunisia')
-        }
-        primary={{
-          href: banner?.buttonUrl || '/contact?type=demo',
-          label: pick(banner?.buttonTextFr, banner?.buttonTextEn, locale) || t('common.requestDemo'),
-        }}
-        whatsapp={contact?.whatsapp}
-        whatsappDisplay={contact?.whatsappDisplay}
-        whatsappText={pick(banner?.whatsappMsgFr, banner?.whatsappMsgEn, locale) || t('common.whatsappMessage')}
-      />
+      <div data-part="banner">
+        <CtaBanner
+          locale={locale}
+          title={pick(banner?.titleFr, banner?.titleEn, locale) || t('article.needAdviceDemonstration')}
+          text={
+            pick(banner?.descriptionFr, banner?.descriptionEn, locale) ||
+            t('article.teamSupportsYouAcrossTunisia')
+          }
+          primary={{
+            href: banner?.buttonUrl || '/contact?type=demo',
+            label: pick(banner?.buttonTextFr, banner?.buttonTextEn, locale) || t('common.requestDemo'),
+          }}
+          whatsapp={contact?.whatsapp}
+          whatsappDisplay={contact?.whatsappDisplay}
+          whatsappText={pick(banner?.whatsappMsgFr, banner?.whatsappMsgEn, locale) || t('common.whatsappMessage')}
+        />
+      </div>
     </>
   );
 }
