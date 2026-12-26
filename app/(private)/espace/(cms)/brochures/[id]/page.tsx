@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { Download, Eye, Printer } from 'lucide-react';
 import { BackLink } from '@/components/cms/back-link';
 import { BrochureForm } from '@/components/cms/brochure-form';
-import { PageHeader, Panel } from '@/components/cms/parts';
+import { PageHeader } from '@/components/cms/parts';
 import { PreviewPdf, PrintPdf } from '@/components/cms/pdf-actions';
 import { requireUser } from '@/lib/auth/session';
 import { BUTTON_SECONDARY } from '@/lib/button-styles';
@@ -33,12 +33,10 @@ export default async function BrochurePage({ params }: { params: Promise<{ id: s
           <PrintPdf url={url} className={button}><Printer className="h-4 w-4" aria-hidden="true" />{t.brochures.print}</PrintPdf>
         </div>
       </PageHeader>
-      <Panel>
-        <BrochureForm
-          id={id} listPath={BROCHURES_PATH} subjects={await brochureSubjects()}
-          values={{ label, locale, subject: productId ? `product:${productId}` : `brand:${brandId}` }}
-        />
-      </Panel>
+      <BrochureForm
+        id={id} pdfUrl={`${url}?v=${encodeURIComponent(brochure.filename)}`} listPath={BROCHURES_PATH} subjects={await brochureSubjects()}
+        values={{ label, locale, subject: productId ? `product:${productId}` : `brand:${brandId}` }}
+      />
     </>
   );
 }

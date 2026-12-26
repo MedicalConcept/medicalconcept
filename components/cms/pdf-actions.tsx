@@ -8,7 +8,7 @@ const texts = t.brochures;
 const never = () => () => {};
 /** Phones and tablets show a PDF inside a page badly or not at all: they open it in a tab of its own instead. */
 const canEmbed = () => navigator.pdfViewerEnabled !== false && !window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-const useCanEmbed = () => useSyncExternalStore(never, canEmbed, () => true);
+export const useCanEmbed = () => useSyncExternalStore(never, canEmbed, () => true);
 
 const iconButton = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-soft transition-colors hover:bg-soft hover:text-brand';
 
